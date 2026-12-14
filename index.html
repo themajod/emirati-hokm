@@ -4,15 +4,15 @@
 <meta name="theme-color" content="#150d09"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="description" content="Emirati Hokm — 4 or 6 player trick-taking card game. Offline vs smart bots or online peer-to-peer with 6-character session codes.">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest">
-<title>Emirati Hokm v0.9</title>
-<link rel="stylesheet" href="css/hokm.css?v=51c00d3387">
+<title>Emirati Hokm v0.10</title>
+<link rel="stylesheet" href="css/hokm.css?v=75f06b42fd">
 <script defer src="config.js"></script>
-<script defer src="js/engine.js?v=2c376a8648"></script>
-<script defer src="js/art.js?v=2966c06480"></script>
+<script defer src="js/engine.js?v=2586ced194"></script>
+<script defer src="js/art.js?v=a6c21bc704"></script>
 <script defer src="js/audio.js?v=aaf3066f51"></script>
-<script defer src="js/ui.js?v=fe2b9a1f07"></script>
+<script defer src="js/ui.js?v=1187e08902"></script>
 <script defer src="js/fx.js?v=f4d5a66f16"></script>
-<script defer src="js/app.js?v=a20b3441ab"></script>
+<script defer src="js/app.js?v=a54a6e153b"></script>
 </head><body>
 <svg id="svgdefs" width="0" height="0" style="position:absolute;width:0;height:0" aria-hidden="true">
   <defs>
@@ -139,18 +139,19 @@
               <p id="profHint" class="prof-hint"></p>
               <p id="lbErr" class="lb-err" role="alert"></p>
               <div class="prof-btns">
-                <button id="btnLook" class="pill-btn" data-tip="Customize" data-desc="Your avatar — a ready-made portrait or one you design yourself — your table colour and your card deck.">🎨 Customize</button>
-                <button id="btnStats" class="pill-btn" data-tip="My Stats" data-desc="Your tricks, bids, rounds and games — won and played, with ratios and ratings, online and offline — plus your recent games.">📊 My Stats</button>
-                <button id="btnBoard" class="pill-btn" data-tip="Leaderboard" data-desc="Every player and bot, ranked — online and offline games on separate tabs. Tap a row for that player&#39;s scores and ratios.">🏆 Leaderboard</button>
+                <button id="btnLook" class="pill-btn" data-tip="Customize" data-desc="Your avatar — a ready-made portrait or one you design yourself — your table colour and pattern, your card deck and the colour of the game's accents.">🎨 Customize</button>
+                <button id="btnStats" class="pill-btn" data-tip="My Stats" data-desc="Your tricks, bids, rounds, games and matches — won and played, with ratios and ratings, for every game mode, online and offline — plus your recent games, your nemesis and your ally.">📊 My Stats</button>
+                <button id="btnBoard" class="pill-btn" data-tip="Leaderboard" data-desc="Every player and every bot, ranked — each game mode on its own tab, online and offline apart. Tap a row for that player&#39;s scores and ratios.">🏆 Leaderboard</button>
                 <button id="btnTut" class="pill-btn" data-tip="Tutorial" data-desc="Learn the rules in a guided round, or take a tour of the table, its controls and effects.">📖 Tutorial</button>
                 <button id="btnNews" class="pill-btn" data-tip="What's new" data-desc="Everything that changed in the game, version by version.">📰 What's new</button>
+                <button id="btnTrain" class="pill-btn hidden" data-tip="Bot training" data-desc="Watch the bots play a table of their own, read what each one is thinking, and mark their play round by round.">🧪 Bot training</button>
               </div>
             </div>
             <div class="lb-col">
               <div class="lb-modes">
-              <button class="mode-btn" data-mode="offline" data-tip="Offline Game" data-desc="Play right away against smart bots. No internet needed and no timers."><svg><use href="#i-solo"/></svg><span><b>Offline Game</b><small>Solo vs. Bots · no internet needed</small></span></button>
-              <button class="mode-btn" data-mode="host" data-tip="Create Online Table" data-desc="Open a room and share its 6-character code. Bots fill any empty seats when you start."><svg><use href="#i-wifi"/></svg><span><b>Create Online Table</b><small>Host a room · share a 6-character code</small></span></button>
-              <button class="mode-btn" data-mode="join" data-tip="Join Online Table" data-desc="Enter the 6-character code your host shared with you."><svg><use href="#i-join"/></svg><span><b>Join Online Table</b><small>Enter your host's Session Code</small></span></button>
+              <button class="mode-btn" data-mode="offline" data-tip="Offline Game" data-desc="Play against the bots. No internet needed, no timers, and a match you leave is kept so you can pick it up again."><svg><use href="#i-solo"/></svg><span><b>Offline Game</b><small>Solo vs. Bots · no internet needed</small></span></button>
+              <button class="mode-btn" data-mode="host" data-tip="Create Online Table" data-desc="Choose the game, open a table and share its 6-character Match Code. Bots keep the other seats until friends take them."><svg><use href="#i-wifi"/></svg><span><b>Create Online Table</b><small>Host a table · share a 6-character code</small></span></button>
+              <button class="mode-btn" data-mode="join" data-tip="Join Online Table" data-desc="Enter the 6-character Match Code your host shared with you."><svg><use href="#i-join"/></svg><span><b>Join Online Table</b><small>Enter your host's Match Code</small></span></button>
             </div>
             </div>
           </div>
@@ -166,9 +167,12 @@
               <button id="btnDesign" class="pill-btn design-btn" data-tip="Avatar designer" data-desc="Build your own portrait: skin tone, eyes, nose, mouth, hair, clothing and accessories.">✏️ Design your own avatar</button>
             </div>
             <div class="lb-col">
-              <div class="lb-label">Table colour</div>
+              <div class="lb-label">Table colour and pattern</div>
               <div id="feltRow" class="felt-row" role="listbox" aria-label="Table colour"></div>
               <p id="feltName" class="felt-name"></p>
+              <div class="lb-label">Menu accent</div>
+              <div id="accentRow" class="felt-row accent-row" role="listbox" aria-label="Menu accent"></div>
+              <p id="accentName" class="felt-name"></p>
               <div class="lb-label">Card decks</div>
               <div id="backRow" class="back-row" role="listbox" aria-label="Card decks"></div>
               <p id="backName" class="felt-name"></p>
@@ -179,33 +183,27 @@
           <button id="btnLookDone" class="gold-btn big">Continue</button>
         </div>
 
-        <!-- step 2: setup / host / join -->
+        <!-- step 2: the game's settings (offline, or a table to host) — or the code of a table to join. The table itself is the lobby. -->
         <div id="lb-setup" class="lb-card hidden">
           <div class="lb-row-head"><button class="lb-back" data-back>‹ Back</button><h2 id="setupTitle">Offline Game</h2></div>
-          <div id="hostBox" class="host-box hidden">
-            <div class="code-line"><span class="code-lab">Session Code</span><span id="codeText" class="code-text" data-tip="Session Code" data-desc="Friends type this code in Join Online Table to sit at your table.">······</span></div>
-            <div class="code-btns"><button id="btnCopyCode" class="pill-btn"><svg><use href="#i-copy"/></svg>Copy Session Code</button><button id="btnCopyLink" class="pill-btn"><svg><use href="#i-link"/></svg>Copy Invite Link</button></div>
-            <p id="netStatus" class="net-status">Connecting…</p>
-          </div>
           <div id="joinBox" class="join-box hidden">
-            <label class="lb-label" for="inpCode">Host's Session Code</label>
+            <label class="lb-label" for="inpCode">Host's Match Code</label>
             <div class="join-line"><input id="inpCode" class="lb-input code-input" maxlength="8" placeholder="e.g. K7Q2XM" spellcheck="false" autocomplete="off" autocapitalize="characters"><button id="btnJoin" class="gold-btn">Join</button></div>
             <p id="joinStatus" class="net-status"></p>
-            <button id="btnReady" class="pill-btn ready-btn hidden">I'm ready</button>
           </div>
+          <div id="settingsHome">
           <div id="settingsBox" class="settings">
             <div class="set-row"><span class="set-lab">Players</span><div class="seg" id="segPlayers"><button data-v="4" class="on">4 Players · 2v2</button><button data-v="6">6 Players · 3v3</button></div></div>
-            <div class="set-row"><span class="set-lab">Match</span><div class="seg" id="segMode"><button data-v="session" class="on" data-tip="Session" data-desc="Several Games in a row: the first team to win the chosen number of Games takes the Session.">Session</button><button data-v="quick" data-tip="Quick Friendly" data-desc="A single Game.">Quick Friendly</button></div></div>
-            <div class="set-row" id="rowGames"><span class="set-lab">Games to win the Session</span><div class="seg" id="segGames"><button data-v="3">3</button><button data-v="4" class="on">4</button><button data-v="5">5</button></div></div>
+            <div class="set-row"><span class="set-lab">Game mode</span><div class="seg" id="segVariant"><button data-v="standard" class="on" data-tip="Standard Hokm" data-desc="Nine cards each. Everyone bids, and the highest bidder — the Donald — names the Trump.">Standard Hokm</button><button data-v="fixed" data-tip="Fixed Hokm" data-desc="The same game, but Spades are always Trump — everyone bids knowing it.">Fixed Hokm</button><button data-v="k13" data-tip="13-card Hokm" data-desc="Four players, 13 cards each, no Jokers and no bidding: the player to the Dealer&#39;s right is the Donald, names the Trump after seeing only 4 cards, and must win 7 tricks. Dealer and Donald move on every round.">13-card Hokm</button></div></div>
+            <div class="set-row"><span class="set-lab">Format</span><div class="seg" id="segMode"><button data-v="session" class="on" data-tip="Match" data-desc="Several Games in a row: the first team to win the chosen number of Games takes the Match.">Match</button><button data-v="quick" data-tip="Quick Friendly" data-desc="A single Game.">Quick Friendly</button></div></div>
+            <div class="set-row" id="rowGames"><span class="set-lab">Games to win the Match</span><div class="seg" id="segGames"><button data-v="3">3</button><button data-v="4" class="on">4</button><button data-v="5">5</button></div></div>
             <div class="set-row"><span class="set-lab">Winning score</span><div class="seg" id="segTarget"><button data-v="26">26</button><button data-v="52" class="on">52</button><button data-v="76">76</button><button data-v="102">102</button></div></div>
-            <div class="set-row"><span class="set-lab">Bot skill</span><div class="seg wrap6" id="segLevel"><button data-v="beginner" data-tip="Beginner" data-desc="Bot Saif and Bot Moza: they remember little, bid shyly, often misjudge a card and rarely spot an illegal ruff.">Beginner</button><button data-v="intermediate" data-tip="Intermediate" data-desc="Bot Hamad and Bot Latifa: sensible play with a patchy memory and the odd misjudgement.">Intermediate</button><button data-v="professional" class="on" data-tip="Professional" data-desc="Bot Khalid and Bot Noura: they count cards and voids, think the last tricks through and almost never slip.">Professional</button><button data-v="expert" data-tip="Expert" data-desc="Bot Zayed and Bot Hessa: perfect memory, precise bids, and most of the hand thought through before each card.">Expert</button><button data-v="unforgiving" data-tip="Unforgiving" data-desc="Bot Sultan and Bot Shamma: every hand is played out in their heads before they move. They bid exactly and punish every mistake.">Unforgiving</button><button data-v="random" data-tip="Random" data-desc="Every seat draws its own skill — mostly Professional or Expert, sometimes Intermediate, very rarely Unforgiving — never more than two alike.">Random</button></div></div>
-            <p class="set-note" id="levelNote">The chosen skill&#39;s two bots sit against you; your other seats go to bots of the nearest skills.</p>
+            <div class="set-row"><span class="set-lab">Bot skill</span><div class="seg wrap6" id="segLevel"><button data-v="beginner" data-tip="Beginner" data-desc="Bot Saif, Bot Moza and Bot Jassim: they remember little, bid shyly, often misjudge a card and rarely spot an illegal ruff.">Beginner</button><button data-v="intermediate" data-tip="Intermediate" data-desc="Bot Hamad, Bot Latifa and Bot Mariam: sensible play with a patchy memory and the odd misjudgement.">Intermediate</button><button data-v="professional" class="on" data-tip="Professional" data-desc="Bot Khalid, Bot Noura and Bot Omar: they count cards and voids, think the last tricks through and almost never slip.">Professional</button><button data-v="expert" data-tip="Expert" data-desc="Bot Zayed, Bot Hessa and Bot Fatima: perfect memory, precise bids, and most of the hand thought through before each card.">Expert</button><button data-v="unforgiving" data-tip="Unforgiving" data-desc="Bot Sultan, Bot Shamma and Bot Hazza: every hand is played out in their heads before they move. They bid exactly and punish every mistake.">Unforgiving</button><button data-v="random" data-tip="Random" data-desc="Every seat draws its own skill — mostly Professional or Expert, sometimes Intermediate, very rarely Unforgiving — never more than two alike.">Random</button></div></div>
+            <p class="set-note" id="levelNote">The chosen skill&#39;s bots sit against you; your other seats go to bots of the nearest skills.</p>
           </div>
-          <div id="seatList" class="seat-list hidden"></div>
-          <p id="waitList" class="wait-list hidden"></p>
-          <p id="seatHint" class="seat-hint hidden">Use ⇄ to switch a player's team, ✕ to remove them, or tap two seats to swap. Open seats get bots when you start.</p>
-          <button id="btnStart" class="gold-btn big">Start Game</button>
-          <p id="waitMsg" class="net-status hidden">Waiting for the host to start the game…</p>
+          </div>
+          <p id="setupStatus" class="net-status"></p>
+          <button id="btnStart" class="gold-btn big">Continue to the table</button>
         </div>
       </div>
     </div>
@@ -218,6 +216,25 @@
       <svg id="medallion" viewBox="-100 -100 200 200" aria-hidden="true"></svg>
       <div id="leadMotif" aria-hidden="true"></div>
       <div id="bjMotif" aria-hidden="true"><svg viewBox="0 0 100 100"><use href="#jester"/></svg></div>
+      <div id="lobbyLayer" class="hidden">
+        <div id="lobbySeats"></div>
+        <div id="lobbyBanner" role="group" aria-label="Table">
+          <div class="lbn-head"><b id="lobbyTitle">Your table</b><small id="lobbyMode"></small></div>
+          <div id="hostBox" class="code-box hidden">
+            <span class="code-lab">Match Code</span><span id="codeText" class="code-text" data-tip="Match Code" data-desc="Friends type this code in Join Online Table to sit at your table.">······</span>
+            <div class="code-btns"><button id="btnCopyCode" class="pill-btn"><svg><use href="#i-copy"/></svg>Copy code</button><button id="btnCopyLink" class="pill-btn"><svg><use href="#i-link"/></svg>Invite link</button></div>
+          </div>
+          <p id="netStatus" class="net-status"></p>
+          <p id="lobbyHint" class="lobby-hint hidden"></p>
+          <div class="lbn-btns">
+            <button id="btnLobbyStart" class="gold-btn big">Start Game</button>
+            <button id="btnReady" class="gold-btn big ready-btn hidden">I'm ready</button>
+            <button id="btnLobbySettings" class="pill-btn" data-tip="Table settings" data-desc="Players, game mode, format, winning score and bot skill.">⚙ Table settings</button>
+            <button id="btnLobbyQuit" class="ghost-btn">Quit table</button>
+          </div>
+          <p id="waitList" class="wait-list hidden"></p>
+        </div>
+      </div>
       <div id="pockets"></div>
       <div id="trickLayer"></div>
       <div id="revealLayer"></div>
@@ -230,23 +247,24 @@
       <div id="dots" aria-label="Trick counter"></div>
       <div id="icons">
         <button class="icon-btn" id="btnRules" aria-label="Rules" data-tip="Rules" data-desc="The full rulebook of Emirati Hokm."><svg><use href="#i-rules"/></svg></button>
-        <button class="icon-btn" id="btnLog" aria-label="Match Log" data-tip="Match Log" data-desc="Every bid, trick and score of this match. It opens between rounds."><svg><use href="#i-log"/></svg></button>
         <button class="icon-btn" id="btnMute" aria-label="Toggle sound" data-tip="Sound" data-desc="Turn the sound effects on or off."><svg><use href="#i-sound"/></svg></button>
-        <button class="icon-btn hidden" id="btnChat" aria-label="Chat" data-tip="Chat" data-desc="Talk to the table: messages, quick phrases and emoji reactions."><svg><use href="#i-chat"/></svg><span id="chatBadge" class="badge hidden">0</span></button>
-        <button class="icon-btn" id="btnMenu" aria-label="Settings" data-tip="Settings" data-desc="Table colour, card backs, scoreboard and leaving the table. The host can also pause, switch teams, kick players and end the game here."><svg><use href="#i-menu"/></svg></button>
+        <button class="icon-btn" id="btnMenu" aria-label="Settings" data-tip="Settings" data-desc="Your profile, the players, table colour, card decks and comfort settings — and leaving the table. The host can also pause, switch teams, replace bots, remove players and end the game here."><svg><use href="#i-menu"/></svg></button>
       </div>
-      <button id="btnCS" class="corner-btn cs hidden" data-tip="Clean Sweep" data-desc="Raise your bid to 8 of the 9 tricks. Make it and your team wins the Game on the spot; miss it and your team loses the Game on the spot. No points change hands. Only on a bid under 8, before Trick 6, while the opponents have no trick.">✦ Clean Sweep</button>
+      <div id="icons2"><button class="icon-btn hidden" id="btnChat" aria-label="Chat" data-tip="Chat" data-desc="Talk to the table: messages, quick phrases and emoji reactions."><svg><use href="#i-chat"/></svg><span id="chatBadge" class="badge hidden">0</span></button></div>
+      <button id="btnCS" class="corner-btn cs hidden" data-tip="Clean Sweep" data-desc="Raise your bid to every trick but one. Make it and your team wins the Game on the spot; miss it and your team loses the Game on the spot. No points change hands. Only on a bid under 8, early in the round, while the opponents have no trick.">✦ Clean Sweep</button>
       <button id="btnForfeit" class="corner-btn ff hidden" data-tip="Forfeit" data-desc="Concede this round for your team: the Donald's bid is scored as made and everyone's remaining cards are shown.">🏳 Forfeit</button>
       <button id="btnChal" class="corner-btn chal hidden" data-tip="Challenge Ruff" data-desc="Accuse an opponent of playing off-suit while still holding the lead suit. Guilty: your team +18. Innocent: their team +18.">⚖️ Challenge Ruff</button>
       <div id="center"></div>
       <div id="banner"></div>
-      <div id="undoBar" class="hidden"><span id="undoText"></span><button id="btnUndoOk" data-tip="Play it" data-desc="Commit this card now instead of waiting.">Play it</button><button id="btnUndo" data-tip="Undo" data-desc="Take the card back before it is played.">Undo (5s)</button><i id="undoProg"></i></div>
+      <div id="undoBar" class="hidden"><span id="undoText"></span><button id="btnUndoOk" data-tip="Play it" data-desc="Commit this card now instead of waiting.">Play it</button><button id="btnUndo" data-tip="Undo" data-desc="Take the card back before it is played.">Undo</button><i id="undoProg"></i></div>
       <div id="fx"></div>
       <div id="bubbles"></div>
       <div id="spectRibbon" class="hidden">👀 Watching this game · the host can give you a seat</div>
       <div id="afkOverlay" class="hidden" role="alertdialog" aria-live="assertive"><b>You're away from the table</b><span>You missed three turns in a row, so a bot is playing your seat.</span><button id="btnBack" class="gold-btn">I'm back</button></div>
       <div id="pauseOverlay" class="hidden"><div class="po-box"><b>⏸ Game paused</b><span id="pauseWho"></span><button id="btnResume" class="gold-btn hidden">▶ Resume</button></div></div>
       <aside id="chatPanel" aria-label="Table chat"></aside>
+      <div id="netAlert" class="hidden" role="alert"><b id="netAlertTitle"></b><span id="netAlertText"></span><button id="netAlertOk" class="pill-btn">OK</button></div>
+      <div id="relPop" class="hidden" role="status"></div>
       <div id="netOverlay" class="hidden" role="alertdialog"><div class="no-box"><div class="spin"></div><b id="netTitle">Reconnecting…</b><span id="netText"></span><div class="btn-row"><button id="netRetry" class="gold-btn">Try again</button><button id="netLeave" class="ghost-btn">Leave table</button></div></div></div>
     </div>
   </section>
