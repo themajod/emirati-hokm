@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#150d09"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="description" content="Emirati Hokm — 4 or 6 player trick-taking card game. Offline vs smart bots or online peer-to-peer with 6-character session codes.">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest">
+<title>Emirati Hokm v0.11</title>
+<link rel="stylesheet" href="css/hokm.css?v=69b4f04ca7">
+<script defer src="config.js"></script>
+<script defer src="js/engine.js?v=2a0d05130e"></script>
+<script defer src="js/art.js?v=57a4903ce4"></script>
+<script defer src="js/audio.js?v=93ab27c8be"></script>
+<script defer src="js/ui.js?v=65ada04e36"></script>
+<script defer src="js/fx.js?v=f4d5a66f16"></script>
+<script defer src="js/app.js?v=83f442a994"></script>
+</head><body>
+<svg id="svgdefs" width="0" height="0" style="position:absolute;width:0;height:0" aria-hidden="true">
+  <defs>
+    <symbol id="s-S" viewBox="0 0 100 100"><path d="M50 5C58 19 90 37 90 60C90 76 72 82 56 72C58 82 62 90 71 95L29 95C38 90 42 82 44 72C28 82 10 76 10 60C10 37 42 19 50 5Z"/></symbol>
+    <symbol id="s-H" viewBox="0 0 100 100"><path d="M50 92C50 92 5 63 7 34C8 17 21 8 33 9C42 10 48 16 50 24C52 16 58 10 67 9C79 8 92 17 93 34C95 63 50 92 50 92Z"/></symbol>
+    <symbol id="s-C" viewBox="0 0 100 100"><path d="M34.12 38.48A18 18 0 1 1 65.88 38.48A18 18 0 1 1 54 64.25Q56 84 67 94L33 94Q44 84 46 64.25A18 18 0 1 1 34.12 38.48Z"/></symbol>
+    <symbol id="s-D" viewBox="0 0 100 100"><path d="M50 3C60 22 72 36 89 50C72 64 60 78 50 97C40 78 28 64 11 50C28 36 40 22 50 3Z"/></symbol>
+    <symbol id="jester" viewBox="0 0 100 100"><path d="M21 58C19 44 15 36 8 31C21 30 31 38 37 50C39 36 43 22 50 11C57 22 61 36 63 50C69 38 79 30 92 31C85 36 81 44 79 58Z"/><circle cx="8" cy="28" r="5.4"/><circle cx="50" cy="8.5" r="5.4"/><circle cx="92" cy="28" r="5.4"/><rect x="18" y="56" width="64" height="10" rx="5"/><path fill-rule="evenodd" d="M27 68L73 68Q73 93 50 96Q27 93 27 68ZM35.5 75.5a4 4 0 1 0 8 0a4 4 0 1 0-8 0ZM56.5 75.5a4 4 0 1 0 8 0a4 4 0 1 0-8 0ZM39 84Q50 92 61 84Q50 88 39 84Z"/></symbol>
+    <symbol id="crown" viewBox="0 0 100 100"><path d="M10 72L16 28L35 50L50 16L65 50L84 28L90 72Z"/><rect x="10" y="76" width="80" height="11" rx="3"/><circle cx="16" cy="26" r="6"/><circle cx="50" cy="13" r="6"/><circle cx="84" cy="26" r="6"/></symbol>
+    <symbol id="star8" viewBox="0 0 100 100"><rect x="21" y="21" width="58" height="58"/><rect x="21" y="21" width="58" height="58" transform="rotate(45 50 50)"/></symbol>
+    <symbol id="court-K" viewBox="0 0 66 50">
+      <path d="M0 50V40Q2 31 14 28.6Q22 27 27 26.4H39Q44 27 52 28.6Q64 31 66 40V50Z" fill="currentColor"/>
+      <path d="M0 40Q2 31 14 28.6Q22 27 27 26.4M66 40Q64 31 52 28.6Q44 27 39 26.4" fill="none" stroke="#e2b34a" stroke-width="1.3"/>
+      <path d="M26 26.6L33 50L40 26.6Z" fill="#2a4a9a"/>
+      <path d="M26 26.6L33 50L40 26.6" fill="none" stroke="#e2b34a" stroke-width="1.5"/>
+      <path d="M33 33.5l1.8 2.6-1.8 2.6-1.8-2.6zM33 41l1.4 2-1.4 2-1.4-2z" fill="#e2b34a"/>
+      <g fill="#e2b34a"><circle cx="8" cy="42" r="1.1"/><circle cx="14" cy="36.5" r="1.1"/><circle cx="20" cy="44" r="1.1"/><circle cx="58" cy="42" r="1.1"/><circle cx="52" cy="36.5" r="1.1"/><circle cx="46" cy="44" r="1.1"/></g>
+      <path d="M15 28.8Q33 38 51 28.8Q49 34 33 37.4Q17 34 15 28.8Z" fill="#fbf7ee" stroke="#c9a24a" stroke-width=".6"/>
+      <g fill="#1a1a1a"><circle cx="20.5" cy="32" r=".65"/><circle cx="26.5" cy="34.4" r=".65"/><circle cx="33" cy="35.3" r=".65"/><circle cx="39.5" cy="34.4" r=".65"/><circle cx="45.5" cy="32" r=".65"/></g>
+      <rect x="29.6" y="22.4" width="6.8" height="5.6" fill="#e3b28c"/>
+      <path d="M24.4 18.5Q24 9.8 33 9.6Q42 9.8 41.6 18.5V23Q39.8 17 33 16.8Q26.2 17 24.4 23Z" fill="#4a2c18"/>
+      <ellipse cx="33" cy="17.6" rx="7.1" ry="8.1" fill="#f3cfae"/>
+      <path d="M25.9 18.6Q25.7 28.8 33 30.6Q40.3 28.8 40.1 18.6Q38.4 24.4 33 24.8Q27.6 24.4 25.9 18.6Z" fill="#4a2c18"/>
+      <path d="M28.4 21.9Q33 19.8 37.6 21.9Q33 23.3 28.4 21.9Z" fill="#331d0e"/>
+      <path d="M28.3 15.1Q30.1 14.1 31.9 14.9M34.1 14.9Q35.9 14.1 37.7 15.1" stroke="#331d0e" stroke-width=".85" fill="none" stroke-linecap="round"/>
+      <ellipse cx="30.2" cy="16.9" rx="1.05" ry=".8" fill="#1d1d1d"/><ellipse cx="35.8" cy="16.9" rx="1.05" ry=".8" fill="#1d1d1d"/>
+      <path d="M33 17.2L32.1 20.4Q33 21 33.9 20.4" stroke="#c98f68" stroke-width=".6" fill="none"/>
+      <path d="M24.2 11.6V4.2L28.6 8.4L33 1.8L37.4 8.4L41.8 4.2V11.6Z" fill="#e2b34a" stroke="#a77a22" stroke-width=".6" stroke-linejoin="round"/>
+      <rect x="24" y="10.8" width="18" height="2.8" rx=".6" fill="#c99a2e" stroke="#a77a22" stroke-width=".4"/>
+      <circle cx="33" cy="6.6" r="1.25" fill="currentColor"/><circle cx="28.4" cy="12.2" r=".75" fill="#2a4a9a"/><circle cx="33" cy="12.2" r=".75" fill="currentColor"/><circle cx="37.6" cy="12.2" r=".75" fill="#2a4a9a"/>
+      <g fill="#fbf7ee"><circle cx="24.2" cy="4" r=".9"/><circle cx="33" cy="1.6" r=".9"/><circle cx="41.8" cy="4" r=".9"/></g>
+      <path d="M51 49.4L55.4 11" stroke="#e2b34a" stroke-width="1.9" stroke-linecap="round"/>
+      <circle cx="55.7" cy="8.6" r="2.9" fill="#e2b34a" stroke="#a77a22" stroke-width=".6"/>
+      <path d="M55.7 4.6V1.6M54.3 3H57.1" stroke="#a77a22" stroke-width=".85" stroke-linecap="round"/>
+      <path d="M47.6 41.4Q50 35.6 55.4 36.6L55.2 40.2Q51.4 41.4 47.6 41.4Z" fill="#e2b34a"/>
+      <ellipse cx="53" cy="37.8" rx="2.9" ry="2.3" fill="#f3cfae"/>
+    </symbol>
+    <symbol id="court-Q" viewBox="0 0 66 50">
+      <path d="M23.6 17Q23 8.2 33 7.8Q43 8.2 42.4 17Q44.4 27.6 41.2 32H24.8Q21.6 27.6 23.6 17Z" fill="#2d1a10"/>
+      <path d="M1 50V41Q3 31.4 15 29.2Q24 27.4 33 27.4Q42 27.4 51 29.2Q63 31.4 65 41V50Z" fill="currentColor"/>
+      <path d="M1 41Q3 31.4 15 29.2Q24 27.4 33 27.4Q42 27.4 51 29.2Q63 31.4 65 41" fill="none" stroke="#e2b34a" stroke-width="1.3"/>
+      <path d="M25.6 28.6Q33 35 40.4 28.6L38.4 50H27.6Z" fill="#2a4a9a"/>
+      <path d="M28.8 36.4L37.2 40.4M37.2 36.4L28.8 40.4M29.4 43.2L36.6 47M36.6 43.2L29.4 47" stroke="#e2b34a" stroke-width=".75"/>
+      <path d="M25.6 28.6Q33 34.6 40.4 28.6" stroke="#e2b34a" stroke-width="1.5" fill="none"/>
+      <circle cx="33" cy="33.4" r="1.4" fill="#fbf7ee" stroke="#e2b34a" stroke-width=".5"/>
+      <g fill="#e2b34a"><circle cx="9" cy="43" r="1"/><circle cx="16" cy="38" r="1"/><circle cx="57" cy="43" r="1"/><circle cx="50" cy="38" r="1"/></g>
+      <path d="M24.4 11.6Q17.6 23 19.6 35L23.4 33.6Q22.6 22.6 26.6 12.8Z" fill="#fbf7ee" opacity=".9"/>
+      <path d="M41.6 11.6Q48.4 23 46.4 35L42.6 33.6Q43.4 22.6 39.4 12.8Z" fill="#fbf7ee" opacity=".9"/>
+      <rect x="30" y="22.6" width="6" height="5.8" fill="#e8bb98"/>
+      <ellipse cx="33" cy="17.6" rx="6.8" ry="7.8" fill="#f6d3b3"/>
+      <path d="M26.2 17.8Q26 10.8 33 10.4Q40 10.8 39.8 17.8Q38.2 12.8 33.6 12.6L33 11.4L32.4 12.6Q27.8 12.8 26.2 17.8Z" fill="#2d1a10"/>
+      <path d="M29.2 15.6Q30.4 14.9 31.6 15.5M34.4 15.5Q35.6 14.9 36.8 15.6" stroke="#2d1a10" stroke-width=".6" fill="none" stroke-linecap="round"/>
+      <ellipse cx="30.4" cy="17.3" rx="1" ry=".78" fill="#1d1d1d"/><ellipse cx="35.6" cy="17.3" rx="1" ry=".78" fill="#1d1d1d"/>
+      <path d="M29.3 16.6L28.6 16.1M36.7 16.6L37.4 16.1" stroke="#1d1d1d" stroke-width=".45"/>
+      <path d="M33 18L32.4 20.2Q33 20.6 33.6 20.2" stroke="#d59c76" stroke-width=".5" fill="none"/>
+      <path d="M31.2 22Q33 23.3 34.8 22Q33 22.6 31.2 22Z" fill="#c0304a"/>
+      <circle cx="29" cy="20.2" r="1.4" fill="#f28b8b" opacity=".35"/><circle cx="37" cy="20.2" r="1.4" fill="#f28b8b" opacity=".35"/>
+      <path d="M26.2 11.4Q33 7.2 39.8 11.4L38.6 7.8L36 9.2L33 3.6L30 9.2L27.4 7.8Z" fill="#e2b34a" stroke="#a77a22" stroke-width=".5" stroke-linejoin="round"/>
+      <circle cx="33" cy="6.8" r="1.15" fill="currentColor"/><circle cx="33" cy="3.4" r=".7" fill="#fbf7ee"/>
+      <circle cx="27.4" cy="7.6" r=".55" fill="#fbf7ee"/><circle cx="38.6" cy="7.6" r=".55" fill="#fbf7ee"/>
+      <path d="M14.4 48.6Q12.4 38.6 10.8 31" stroke="#2f6b34" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+      <path d="M12.2 39Q7.8 37.2 8 33.8Q11.6 35.4 12.2 39Z" fill="#3c8a44"/>
+      <circle cx="10.6" cy="28.4" r="3.6" fill="currentColor"/>
+      <path d="M10.6 26.6Q12.4 27.2 11.8 29Q10.2 30.4 9 28.8Q8.8 27 10.6 26.6Z" fill="none" stroke="#000" stroke-opacity=".3" stroke-width=".6"/>
+      <ellipse cx="13.4" cy="39.6" rx="2.7" ry="2.1" fill="#f6d3b3"/>
+    </symbol>
+    <symbol id="court-J" viewBox="0 0 66 50">
+      <path d="M3 50V42Q5 32.4 16 30Q25 28.6 33 28.6Q41 28.6 50 30Q61 32.4 63 42V50Z" fill="#2a4a9a"/>
+      <path d="M3 50V42Q5 32.4 16 30L24.4 29.2Q22 40 26 50Z" fill="currentColor"/>
+      <path d="M63 42Q61 32.4 50 30L44 29.4M24.4 29.2Q22 40 26 50" fill="none" stroke="#e2b34a" stroke-width="1.2"/>
+      <path d="M40 34h12M42 38.4h12M44 42.8h11" stroke="#e2b34a" stroke-width=".7" stroke-dasharray="1.4 1.4"/>
+      <path d="M24 29.4Q33 36 42 29.4L41 33Q33 38 25 33Z" fill="#e2b34a" stroke="#a77a22" stroke-width=".5"/>
+      <g fill="currentColor"><circle cx="28" cy="32.4" r=".7"/><circle cx="33" cy="34" r=".7"/><circle cx="38" cy="32.4" r=".7"/></g>
+      <rect x="30" y="23.6" width="6" height="5.6" fill="#e3b28c"/>
+      <path d="M25.6 19.8Q24.8 12.4 33 12Q41.2 12.4 40.4 19.8Q42.6 24.4 40.6 27.6Q39.8 22.4 38.8 19.8Q37.2 15.6 33 15.4Q28.8 15.6 27.2 19.8Q26.2 22.4 25.4 27.6Q23.4 24.4 25.6 19.8Z" fill="#b9762b"/>
+      <ellipse cx="33" cy="18.8" rx="6.6" ry="7.6" fill="#f3cfae"/>
+      <path d="M28.6 16.4Q30.4 15.6 32 16.2M34 16.2Q35.6 15.6 37.4 16.4" stroke="#8a5a24" stroke-width=".75" fill="none" stroke-linecap="round"/>
+      <ellipse cx="30.4" cy="18.2" rx="1" ry=".78" fill="#1d1d1d"/><ellipse cx="35.6" cy="18.2" rx="1" ry=".78" fill="#1d1d1d"/>
+      <path d="M33 18.6L32.2 21.4Q33 22 33.8 21.4" stroke="#c98f68" stroke-width=".55" fill="none"/>
+      <path d="M30.4 22.8Q33 21.6 35.6 22.8" stroke="#8a5a24" stroke-width=".8" fill="none" stroke-linecap="round"/>
+      <path d="M31.4 24.3Q33 25.1 34.6 24.3" stroke="#a0523a" stroke-width=".6" fill="none" stroke-linecap="round"/>
+      <path d="M24.6 14Q24.4 6.6 33.6 6Q43 6.4 42.2 13.2Q33 11 24.6 14Z" fill="currentColor"/>
+      <path d="M24.6 14Q33 11 42.2 13.2L42.2 14.8Q33 12.6 24.6 15.6Z" fill="#e2b34a"/>
+      <path d="M39.4 8Q47.6 1.2 56.4 3.4Q50.6 4.4 46.4 6.6Q43.2 8.6 41.2 9.8Z" fill="#fbf7ee" stroke="#b8b8b8" stroke-width=".4"/>
+      <path d="M41 9Q48 3.8 55.6 3.6" stroke="#b8b8b8" stroke-width=".4" fill="none"/>
+      <path d="M10 50V6" stroke="#7a4f24" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M10 1.6L7.4 8L10 6.6L12.6 8Z" fill="#cfd4dc" stroke="#808890" stroke-width=".5" stroke-linejoin="round"/>
+      <path d="M10 9.4Q4.4 10.4 4.4 14.6Q7.6 13.2 10 14Z" fill="#cfd4dc" stroke="#808890" stroke-width=".5"/>
+      <ellipse cx="10.6" cy="38.8" rx="2.7" ry="2.1" fill="#f3cfae"/>
+    </symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
+    <symbol id="i-rules" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5M8 7h8M8 11h6"/></symbol>
+    <symbol id="i-log" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M8 6h12M8 12h12M8 18h12M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></symbol>
+    <symbol id="i-sound" viewBox="0 0 24 24"><path fill="currentColor" d="M3 9v6h4l5 4V5L7 9z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M16 8.5a5 5 0 0 1 0 7M18.8 5.5a9 9 0 0 1 0 13"/></symbol>
+    <symbol id="i-mute" viewBox="0 0 24 24"><path fill="currentColor" d="M3 9v6h4l5 4V5L7 9z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M16 9l6 6M22 9l-6 6"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M9 9h11v11H9zM5 15H4V4h11v1"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
+    <symbol id="i-bot" viewBox="0 0 24 24"><path fill="currentColor" d="M11 2h2v3h4a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3h4zM8.5 10a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3m7 0a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3M9 15.5h6v1.5H9zM1 10h2v5H1zm20 0h2v5h-2z"/></symbol>
+    <symbol id="i-wifi" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1.6" fill="currentColor"/></symbol>
+    <symbol id="i-solo" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M5 4h9l5 5v11H5zM14 4v5h5"/><path fill="currentColor" d="M12 11.5c1 1.6 3.4 2.4 3.4 4.2 0 1-.8 1.8-1.8 1.8-.6 0-1-.3-1.3-.7.1.8.4 1.4 1 1.7h-2.6c.6-.3.9-.9 1-1.7-.3.4-.7.7-1.3.7-1 0-1.8-.8-1.8-1.8 0-1.8 2.4-2.6 3.4-4.2z"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M4 5h16v11H9l-5 4z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M8 9.5h8M8 12.5h5"/></symbol>
+    <symbol id="i-join" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M14 4h5v16h-5M3 12h11M10 8l4 4-4 4"/></symbol>
+  </defs>
+</svg>
+
+<div id="app">
+  <!-- ======================= LOBBY ======================= -->
+  <section id="lobby" class="screen">
+    <div class="lb-scroll">
+      <div class="lb-wrap">
+        <header class="lb-head">
+          <div class="lb-crest"><svg viewBox="0 0 100 100"><use href="#star8"/></svg><div class="lb-crest-suits"><svg><use href="#s-S"/></svg><svg class="r"><use href="#s-H"/></svg><svg><use href="#s-C"/></svg><svg class="r"><use href="#s-D"/></svg></div></div>
+          <h1 class="lb-title">Emirati Hokm</h1>
+          <p class="lb-tag">The standard for Emirati Majlis card games. 4 or 6 players · <span id="verTag"></span></p>
+        </header>
+
+        <!-- step 1: who you are, and what to play -->
+        <div id="lb-home" class="lb-card">
+          <div id="resumeBox" class="resume-box hidden"></div>
+          <div class="lb-cols">
+            <div class="lb-col">
+              <label class="lb-label" for="inpName">Username</label>
+              <input id="inpName" class="lb-input" maxlength="16" autocomplete="username" placeholder="Enter a unique username" spellcheck="false">
+              <div class="pin-line"><input id="inpPin" class="lb-input pin" type="password" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="PIN" aria-label="PIN" disabled><input id="inpPin2" class="lb-input pin gone" type="password" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="Repeat PIN" aria-label="Repeat the PIN" disabled><span id="signedAs" class="signed-as gone"></span><button id="btnSignIn" class="gold-btn sign-btn" disabled data-tip="Sign in" data-desc="Sign in with your username and PIN — or create the account if the username is new. Your stats, avatar and settings come with you.">Sign in</button></div>
+              <p id="profHint" class="prof-hint"></p>
+              <p id="lbErr" class="lb-err" role="alert"></p>
+              <div class="prof-btns">
+                <button id="btnLook" class="pill-btn" data-tip="Customize" data-desc="Your avatar — a ready-made portrait or one you design yourself — your table colour and pattern, your card deck and the colour of the game's accents.">🎨 Customize</button>
+                <button id="btnStats" class="pill-btn" data-tip="My Stats" data-desc="Your tricks, bids, rounds, games and matches — won and played, with ratios and ratings, for every game mode, online and offline — plus your recent games, your nemesis and your ally.">📊 My Stats</button>
+                <button id="btnBoard" class="pill-btn" data-tip="Leaderboard" data-desc="Every player and every bot, ranked — each game mode on its own tab, online and offline apart. Tap a row for that player&#39;s scores and ratios.">🏆 Leaderboard</button>
+                <button id="btnTut" class="pill-btn" data-tip="Tutorial" data-desc="Learn the rules in a guided round, or take a tour of the table, its controls and effects.">📖 Tutorial</button>
+                <button id="btnNews" class="pill-btn" data-tip="What's new" data-desc="Everything that changed in the game, version by version.">📰 What's new</button>
+                <button id="btnTrain" class="pill-btn hidden" data-tip="Bot training" data-desc="Watch the bots play a table of their own, read what each one is thinking, and mark their play round by round.">🧪 Bot training</button>
+              </div>
+            </div>
+            <div class="lb-col">
+              <div class="lb-label">Play</div>
+              <div class="lb-modes">
+              <button class="mode-btn" data-mode="offline" data-tip="Offline Game" data-desc="Play against the bots. No internet needed, no timers, and a match you leave is kept so you can pick it up again."><svg><use href="#i-solo"/></svg><span><b>Offline Game</b><small>Play against the bots. No internet needed.</small></span></button>
+              <button class="mode-btn" data-mode="host" data-tip="Create Online Table" data-desc="Choose the game, open a table and share its 6-character Match Code. Bots keep the other seats until friends take them."><svg><use href="#i-wifi"/></svg><span><b>Create Online Table</b><small>Open a table and share its 6-character code.</small></span></button>
+              <button class="mode-btn" data-mode="join" data-tip="Join Online Table" data-desc="Enter the 6-character Match Code your host shared with you."><svg><use href="#i-join"/></svg><span><b>Join Online Table</b><small>Enter the Match Code your host shared.</small></span></button>
+            </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- step 1½: how you and your table look — shown once to each player; 🎨 Customize opens it again -->
+        <div id="lb-look" class="lb-card hidden">
+          <div class="lb-row-head"><button class="lb-back" data-lookback>‹ Back</button><h2>Make it yours</h2></div>
+          <div class="lb-cols">
+            <div class="lb-col">
+              <div class="lb-label">Ready-made avatars</div>
+              <div id="avGrid" class="av-grid" role="listbox" aria-label="Ready-made avatars"></div>
+              <div class="lb-label">Your own avatar</div>
+              <div class="my-av">
+                <button id="btnMyAv" type="button" class="av-opt mine" aria-label="Wear my own avatar"></button>
+                <div class="my-av-text"><b id="myAvTitle"></b><small id="myAvNote"></small></div>
+                <button id="btnDesign" type="button" class="pill-btn design-btn" data-tip="Avatar designer" data-desc="Build your own portrait: skin tone, eyes, nose, mouth, hair, clothing, accessories and background.">Design it</button>
+              </div>
+            </div>
+            <div class="lb-col">
+              <div class="lb-label">Table colour and pattern</div>
+              <div id="feltRow" class="felt-row" role="listbox" aria-label="Table colour"></div>
+              <p id="feltName" class="felt-name"></p>
+              <div class="lb-label">Menu accent</div>
+              <div id="accentRow" class="felt-row accent-row" role="listbox" aria-label="Menu accent"></div>
+              <p id="accentName" class="felt-name"></p>
+              <div class="lb-label">Card decks</div>
+              <div id="backRow" class="back-row" role="listbox" aria-label="Card decks"></div>
+              <p id="backName" class="felt-name"></p>
+              <div id="deckPreview" class="deck-prev" aria-hidden="true"></div>
+            </div>
+          </div>
+          <p id="lookNote" class="look-note"></p>
+          <button id="btnLookDone" class="gold-btn big">Continue</button>
+        </div>
+
+        <!-- step 2: the game's settings (offline, or a table to host) — or the code of a table to join. The table itself is the lobby. -->
+        <div id="lb-setup" class="lb-card hidden">
+          <div class="lb-row-head"><button class="lb-back" data-back>‹ Back</button><h2 id="setupTitle">Offline Game</h2></div>
+          <div id="joinBox" class="join-box hidden">
+            <label class="lb-label" for="inpCode">Host's Match Code</label>
+            <div class="join-line"><input id="inpCode" class="lb-input code-input" maxlength="8" placeholder="e.g. K7Q2XM" spellcheck="false" autocomplete="off" autocapitalize="characters"><button id="btnJoin" class="gold-btn">Join</button></div>
+            <p id="joinStatus" class="net-status"></p>
+          </div>
+          <div id="settingsHome">
+          <div id="settingsBox" class="settings">
+            <div class="set-row"><span class="set-lab">Players</span><div class="seg" id="segPlayers"><button data-v="4" class="on">4 players, 2 v 2</button><button data-v="6">6 players, 3 v 3</button></div></div>
+            <div class="set-row"><span class="set-lab">Game mode</span><div class="seg" id="segVariant"><button data-v="standard" class="on" data-tip="Standard Hokm" data-desc="Nine cards each. Everyone bids, and the highest bidder — the Donald — names the Trump.">Standard Hokm</button><button data-v="fixed" data-tip="Fixed Hokm" data-desc="The same game, but Spades are always Trump — everyone bids knowing it.">Fixed Hokm</button><button data-v="k13" data-tip="13-card Hokm" data-desc="Four players, 13 cards each, no Jokers and no bidding: the player to the Dealer&#39;s right is the Donald, names the Trump after seeing only 4 cards, and must win 7 tricks. Dealer and Donald move on every round.">13-card Hokm</button></div></div>
+            <div class="set-row"><span class="set-lab">Format</span><div class="seg" id="segMode"><button data-v="session" class="on" data-tip="Match" data-desc="Several Games in a row: the first team to win the chosen number of Games takes the Match.">Match</button><button data-v="quick" data-tip="Quick Friendly" data-desc="A single Game.">Quick Friendly</button></div></div>
+            <div class="set-row" id="rowGames"><span class="set-lab">Games to win the Match</span><div class="seg" id="segGames"><button data-v="3">3</button><button data-v="4" class="on">4</button><button data-v="5">5</button></div></div>
+            <div class="set-row"><span class="set-lab">Winning score</span><div class="seg" id="segTarget"><button data-v="26">26</button><button data-v="52" class="on">52</button><button data-v="76">76</button><button data-v="102">102</button></div></div>
+            <div class="set-row"><span class="set-lab">Bot skill</span><div class="seg wrap6" id="segLevel"><button data-v="beginner" data-tip="Beginner" data-desc="Bot Saif, Bot Moza and Bot Jassim: they remember little, bid shyly, often misjudge a card and rarely spot an illegal ruff.">Beginner</button><button data-v="intermediate" data-tip="Intermediate" data-desc="Bot Hamad, Bot Latifa and Bot Mariam: sensible play with a patchy memory and the odd misjudgement.">Intermediate</button><button data-v="professional" class="on" data-tip="Professional" data-desc="Bot Khalid, Bot Noura and Bot Omar: they count cards and voids, think the last tricks through and almost never slip.">Professional</button><button data-v="expert" data-tip="Expert" data-desc="Bot Zayed, Bot Hessa and Bot Fatima: perfect memory, precise bids, and most of the hand thought through before each card.">Expert</button><button data-v="unforgiving" data-tip="Unforgiving" data-desc="Bot Sultan, Bot Shamma and Bot Hazza: every hand is played out in their heads before they move. They bid exactly and punish every mistake.">Unforgiving</button><button data-v="random" data-tip="Random" data-desc="Every seat draws its own skill — mostly Professional or Expert, sometimes Intermediate, very rarely Unforgiving — never more than two alike.">Random</button></div><p class="set-note" id="levelNote">The chosen skill&#39;s bots sit against you; your other seats go to bots of the nearest skills.</p></div>
+          </div>
+          </div>
+          <p id="setupStatus" class="net-status"></p>
+          <button id="btnStart" class="gold-btn big">Continue to the table</button>
+        </div>
+        <p class="made-by">Made for Emiratis. Developed by themajod, an Emirati.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= GAME ======================= -->
+  <section id="game" class="screen hidden">
+    <div id="stage">
+      <div id="table"><div id="feltWeave"></div></div>
+      <svg id="medallion" viewBox="-100 -100 200 200" aria-hidden="true"></svg>
+      <div id="leadMotif" aria-hidden="true"></div>
+      <div id="bjMotif" aria-hidden="true"><svg viewBox="0 0 100 100"><use href="#jester"/></svg></div>
+      <div id="lobbyLayer" class="hidden">
+        <div id="lobbySeats"></div>
+        <div id="lobbyBanner" role="group" aria-label="Table">
+          <div class="lbn-head"><b id="lobbyTitle">Your table</b><small id="lobbyMode"></small></div>
+          <div id="hostBox" class="code-box hidden">
+            <span class="code-lab">Match Code</span><span id="codeText" class="code-text" data-tip="Match Code" data-desc="Friends type this code in Join Online Table to sit at your table.">······</span>
+            <div class="code-btns"><button id="btnCopyCode" class="pill-btn"><svg><use href="#i-copy"/></svg>Copy code</button><button id="btnCopyLink" class="pill-btn"><svg><use href="#i-link"/></svg>Invite link</button></div>
+          </div>
+          <p id="netStatus" class="net-status"></p>
+          <p id="lobbyHint" class="lobby-hint hidden"></p>
+          <div class="lbn-btns">
+            <button id="btnLobbyStart" class="gold-btn big">Start Game</button>
+            <button id="btnReady" class="gold-btn big ready-btn hidden">I'm ready</button>
+            <button id="btnLobbySettings" class="pill-btn" data-tip="Table settings" data-desc="Players, game mode, format, winning score and bot skill.">⚙ Table settings</button>
+            <button id="btnLobbyQuit" class="ghost-btn">Quit table</button>
+          </div>
+          <p id="waitList" class="wait-list hidden"></p>
+        </div>
+      </div>
+      <div id="pockets"></div>
+      <div id="trickLayer"></div>
+      <div id="revealLayer"></div>
+      <div id="seats"></div>
+      <div id="bidPops"></div>
+      <div id="hand"></div>
+      <div id="fxTint" aria-hidden="true"></div>
+      <button id="slamBtn" class="hidden" type="button" aria-label="Slam this card" data-tip="Slam" data-desc="Slam this card onto the table. Hold to charge it up — a Joker or the Ace of Trump cracks the whole table.">Slam</button>
+      <div id="hub"></div>
+      <div id="dots" aria-label="Trick counter"></div>
+      <div id="icons">
+        <button class="icon-btn" id="btnRules" aria-label="Rules" data-tip="Rules" data-desc="The full rulebook of Emirati Hokm."><svg><use href="#i-rules"/></svg></button>
+        <button class="icon-btn" id="btnMute" aria-label="Toggle sound" data-tip="Sound" data-desc="Turn the sound effects on or off."><svg><use href="#i-sound"/></svg></button>
+        <button class="icon-btn" id="btnMenu" aria-label="Settings" data-tip="Settings" data-desc="Your profile, the players, table colour, card decks and comfort settings — and leaving the table. The host can also pause, switch teams, replace bots, remove players and end the game here."><svg><use href="#i-menu"/></svg></button>
+      </div>
+      <div id="icons2"><button class="icon-btn hidden" id="btnChat" aria-label="Chat" data-tip="Chat" data-desc="Talk to the table: messages, quick phrases and emoji reactions."><svg><use href="#i-chat"/></svg><span id="chatBadge" class="badge hidden">0</span></button></div>
+      <button id="btnCS" class="corner-btn cs hidden" data-tip="Clean Sweep" data-desc="Raise your bid to every trick but one. Make it and your team wins the Game on the spot; miss it and your team loses the Game on the spot. No points change hands. Only on a bid under 8, early in the round, while the opponents have no trick.">✦ Clean Sweep</button>
+      <button id="btnForfeit" class="corner-btn ff hidden" data-tip="Forfeit" data-desc="Concede this round for your team: the Donald's bid is scored as made and everyone's remaining cards are shown.">🏳 Forfeit</button>
+      <button id="btnChal" class="corner-btn chal hidden" data-tip="Challenge Ruff" data-desc="Accuse an opponent of playing off-suit while still holding the lead suit. Guilty: your team +18. Innocent: their team +18.">⚖️ Challenge Ruff</button>
+      <div id="center"></div>
+      <div id="banner"></div>
+      <div id="undoBar" class="hidden"><span id="undoText"></span><button id="btnUndoOk" data-tip="Play it" data-desc="Commit this card now instead of waiting.">Play it</button><button id="btnUndo" data-tip="Undo" data-desc="Take the card back before it is played.">Undo</button><i id="undoProg"></i></div>
+      <div id="fx"></div>
+      <div id="bubbles"></div>
+      <div id="spectRibbon" class="hidden">👀 Watching this game · the host can give you a seat</div>
+      <div id="afkOverlay" class="hidden" role="alertdialog" aria-live="assertive"><b>You're away from the table</b><span>You missed three turns in a row, so a bot is playing your seat.</span><button id="btnBack" class="gold-btn">I'm back</button></div>
+      <div id="pauseOverlay" class="hidden"><div class="po-box"><b>⏸ Game paused</b><span id="pauseWho"></span><button id="btnResume" class="gold-btn hidden">▶ Resume</button></div></div>
+      <aside id="chatPanel" aria-label="Table chat"></aside>
+      <div id="netAlert" class="hidden" role="alert"><b id="netAlertTitle"></b><span id="netAlertText"></span><button id="netAlertOk" class="pill-btn">OK</button></div>
+      <div id="relPop" class="hidden" role="status"></div>
+      <div id="netOverlay" class="hidden" role="alertdialog"><div class="no-box"><div class="spin"></div><b id="netTitle">Reconnecting…</b><span id="netText"></span><div class="btn-row"><button id="netRetry" class="gold-btn">Try again</button><button id="netLeave" class="ghost-btn">Leave table</button></div></div></div>
+    </div>
+  </section>
+
+  <div id="modalRoot"></div>
+  <div id="toasts" aria-live="polite"></div>
+</div>
+
+</body></html>

@@ -1,0 +1,12 @@
+{
+  // Emirati Hokm on Cloudflare: the page (public/) and the game's server (worker/index.js), deployed together.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "emirati-hokm",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-10-01",
+  "assets": { "directory": "./public", "binding": "ASSETS" },
+  // every table is one Durable Object (SQLite storage: the kind the free plan offers)
+  "durable_objects": { "bindings": [{ "name": "TABLES", "class_name": "HokmTable" }] },
+  "exports": { "HokmTable": { "type": "durable-object", "storage": "sqlite" } },
+  "observability": { "enabled": true }
+}
