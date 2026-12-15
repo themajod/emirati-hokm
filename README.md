@@ -1,4 +1,4 @@
-# Emirati Hokm v0.14.1
+# Emirati Hokm v0.15
 
 Emirati Majlis card games: Hokm for four or six players, and Trix for four.
 
