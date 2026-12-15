@@ -4,15 +4,15 @@
 <meta name="theme-color" content="#150d09"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="description" content="Emirati Hokm — 4 or 6 player trick-taking card game. Offline vs smart bots or online peer-to-peer with 6-character session codes.">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest">
-<title>Emirati Hokm v0.12</title>
-<link rel="stylesheet" href="css/hokm.css?v=306127baca">
+<title>Emirati Hokm v0.13</title>
+<link rel="stylesheet" href="css/hokm.css?v=2a30ed78de">
 <script defer src="config.js"></script>
-<script defer src="js/engine.js?v=a76dfddd52"></script>
+<script defer src="js/engine.js?v=7642d9e70c"></script>
 <script defer src="js/art.js?v=57a4903ce4"></script>
 <script defer src="js/audio.js?v=41456b6927"></script>
-<script defer src="js/ui.js?v=6432320ece"></script>
+<script defer src="js/ui.js?v=50ebfa9640"></script>
 <script defer src="js/fx.js?v=9bc7379f08"></script>
-<script defer src="js/app.js?v=07fbfaaeb2"></script>
+<script defer src="js/app.js?v=2a5d8c6683"></script>
 </head><body>
 <svg id="svgdefs" width="0" height="0" style="position:absolute;width:0;height:0" aria-hidden="true">
   <defs>
@@ -208,11 +208,22 @@
           </div>
           <div id="settingsHome">
           <div id="settingsBox" class="settings">
+            <div class="game-tabs" id="gameTabs" role="tablist" aria-label="Game"><button role="tab" data-g="hokm" class="on" aria-selected="true">Hokm</button><button role="tab" data-g="trix" aria-selected="false" data-tip="Trix" data-desc="Four players, four Kingdoms, five contracts: King of Hearts, Queens, Diamonds, Collections and Trix. The highest total wins.">Trix</button></div>
+            <div class="tab-stack">
+            <div class="tab-pane" id="paneHokm" role="tabpanel">
             <div class="set-row"><span class="set-lab">Players</span><div class="seg" id="segPlayers"><button data-v="4" class="on">4 players, 2 v 2</button><button data-v="6">6 players, 3 v 3</button></div></div>
             <div class="set-row"><span class="set-lab">Game mode</span><div class="seg" id="segVariant"><button data-v="standard" class="on" data-tip="Standard Hokm" data-desc="Nine cards each. Everyone bids, and the highest bidder — the Donald — names the Trump.">Standard Hokm</button><button data-v="fixed" data-tip="Fixed Hokm" data-desc="The same game, but Spades are always Trump — everyone bids knowing it.">Fixed Hokm</button><button data-v="k13" data-tip="13-card Hokm" data-desc="Four players, 13 cards each, no Jokers and no bidding: the player to the Dealer&#39;s right is the Donald, names the Trump after seeing only 4 cards, and must win 7 tricks. Dealer and Donald move on every round.">13-card Hokm</button></div></div>
             <div class="set-row"><span class="set-lab">Format</span><div class="seg" id="segMode"><button data-v="session" class="on" data-tip="Match" data-desc="Several Games in a row: the first team to win the chosen number of Games takes the Match.">Match</button><button data-v="quick" data-tip="Quick Friendly" data-desc="A single Game.">Quick Friendly</button></div></div>
             <div class="set-row" id="rowGames"><span class="set-lab">Games to win the Match</span><div class="seg" id="segGames"><button data-v="3">3</button><button data-v="4" class="on">4</button><button data-v="5">5</button></div></div>
             <div class="set-row"><span class="set-lab">Winning score</span><div class="seg" id="segTarget"><button data-v="26">26</button><button data-v="52" class="on">52</button><button data-v="76">76</button><button data-v="102">102</button></div></div>
+            </div>
+            <div class="tab-pane off" id="paneTrix" role="tabpanel">
+            <div class="set-row"><span class="set-lab">Players</span><div class="seg" id="segTrixTeams"><button data-v="0" class="on" data-tip="Everyone for themselves" data-desc="Four players, each with a total of their own. The highest total wins.">Everyone for themselves</button><button data-v="1" data-tip="Teams" data-desc="The players opposite each other are partners and their points are added together. In Trix, every 2 still in hand is shown once everyone has had a turn.">Teams, 2 v 2</button></div></div>
+            <div class="set-row"><span class="set-lab">Contracts</span><div class="seg" id="segTrixComplex"><button data-v="0" class="on" data-tip="Five contracts" data-desc="Every Kingdom is five deals: King of Hearts, Queens, Diamonds, Collections and Trix, each once.">Five contracts</button><button data-v="1" data-tip="Complex" data-desc="King of Hearts, Queens, Diamonds and Collections are played as one contract, everything counting at once. A Kingdom is then two deals: Complex and Trix. Harder, and much quicker.">Complex</button></div></div>
+            <div class="set-row"><span class="set-lab">Doubling</span><div class="seg" id="segTrixDoubling"><button data-v="0" class="on" data-tip="No Doubling" data-desc="The King of Hearts costs 75 and a Queen 25, whoever holds them.">Off</button><button data-v="1" data-tip="Doubling" data-desc="Before the first card, whoever holds the King of Hearts or a Queen may show it: it then costs double to take, and pays its plain value to the one who showed it.">On</button></div></div>
+            <div class="tx-sum" id="trixNote" aria-live="polite"></div>
+            </div>
+            </div>
             <div class="set-row"><span class="set-lab">Bot skill</span><div class="seg wrap6" id="segLevel"><button data-v="beginner" data-tip="Beginner" data-desc="Bot Saif, Bot Moza and Bot Jassim: they remember little, bid shyly, often misjudge a card and rarely spot an illegal ruff.">Beginner</button><button data-v="intermediate" data-tip="Intermediate" data-desc="Bot Hamad, Bot Latifa and Bot Mariam: sensible play with a patchy memory and the odd misjudgement.">Intermediate</button><button data-v="professional" class="on" data-tip="Professional" data-desc="Bot Khalid, Bot Noura and Bot Omar: they count cards and voids, think the last tricks through and almost never slip.">Professional</button><button data-v="expert" data-tip="Expert" data-desc="Bot Zayed, Bot Hessa and Bot Fatima: perfect memory, precise bids, and most of the hand thought through before each card.">Expert</button><button data-v="unforgiving" data-tip="Unforgiving" data-desc="Bot Sultan, Bot Shamma and Bot Hazza: every hand is played out in their heads before they move. They bid exactly and punish every mistake.">Unforgiving</button><button data-v="random" data-tip="Random" data-desc="Every seat draws its own skill — mostly Professional or Expert, sometimes Intermediate, very rarely Unforgiving — never more than two alike.">Random</button></div><p class="set-note" id="levelNote">The chosen skill&#39;s bots sit against you; your other seats go to bots of the nearest skills.</p></div>
           </div>
           </div>

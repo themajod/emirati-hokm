@@ -1,6 +1,6 @@
-# Emirati Hokm v0.12
+# Emirati Hokm v0.13
 
-A 4 or 6 player Emirati trick-taking card game.
+Emirati Majlis card games: Hokm for four or six players, and Trix for four.
 
 - `public/` — the game itself (a static page)
 - `worker/index.js` — the game's server: every online table is one Cloudflare Durable Object
