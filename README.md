@@ -1,4 +1,4 @@
-# Emirati Hokm v0.11
+# Emirati Hokm v0.12
 
 A 4 or 6 player Emirati trick-taking card game.
 
