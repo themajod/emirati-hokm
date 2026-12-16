@@ -87,3 +87,16 @@ A table nobody is connected to is kept for 10 minutes in the lobby and 60 minute
 
 Add the domain to Cloudflare, then **Workers & Pages → emirati-hokm → Settings → Domains & Routes → Add →
 Custom domain**. Nothing in the game needs changing: it works at whatever address it is opened from.
+
+## Optional: a relay for games hosted from a device (v0.16)
+
+Phones on mobile data often can't connect to each other directly, which makes "Host from this device" games drop or
+fail to connect. A TURN relay near the players fixes that. Cloudflare's TURN service has a generous free allowance.
+
+1. In the Cloudflare dashboard open **Realtime → TURN Server** and create a TURN key. Copy its **Token ID** and
+   **API Token**.
+2. Open **Workers & Pages → emirati-hokm → Settings → Variables and Secrets** and add two **secrets**:
+   `TURN_KEY_ID` (the Token ID) and `TURN_KEY_TOKEN` (the API Token).
+3. Check: `/api/ice` should answer `{"ok":true,"iceServers":[…]}`.
+
+Without these secrets everything works as before, using the network library's own relays.

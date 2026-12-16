@@ -4,15 +4,45 @@
 <meta name="theme-color" content="#150d09"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="description" content="Emirati Hokm — 4 or 6 player trick-taking card game. Offline vs smart bots or online peer-to-peer with 6-character session codes.">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest">
-<title>Emirati Hokm v0.15.5</title>
-<link rel="stylesheet" href="css/hokm.css?v=eeabc7b8e6">
+<title>Emirati Hokm v0.16</title>
+<script>(function () {
+  var HOME = "https://emiratihokm.app", d = document.documentElement;
+  function b64(s) { return btoa(unescape(encodeURIComponent(s))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
+  function unb64(s) { s = s.replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '='; return decodeURIComponent(escape(atob(s))); }
+  try {
+    /* arriving from the old address: keep what came along (never over anything this address already has) */
+    var m = /[#&]ehmove=([^&]*)/.exec(location.hash);
+    if (m) {
+      try { var o = JSON.parse(unb64(m[1])); for (var k in o) if (/^eh_/.test(k) && localStorage.getItem(k) === null) localStorage.setItem(k, o[k]); } catch (e) { }
+      var h = location.hash.replace(/[#&]ehmove=[^&]*/, '').replace(/^&/, '#');
+      history.replaceState(null, '', location.pathname + location.search + (h && h !== '#' ? h : ''));
+    }
+    /* at the old address: once the new one answers, go there — and take this browser's game data along */
+    if (HOME && /\.workers\.dev$/.test(location.hostname) && !sessionStorage.getItem('eh_stay')) {
+      d.style.visibility = 'hidden';
+      var show = function () { try { sessionStorage.setItem('eh_stay', '1'); } catch (e) { } d.style.visibility = ''; };
+      var x = new XMLHttpRequest(); x.open('GET', HOME + '/api/ping', true); x.timeout = 3500;
+      x.onload = function () {
+        var ok = false; try { ok = JSON.parse(x.responseText).ok === true; } catch (e) { }
+        if (!ok) return show();
+        var keys = [], o = {}, n = 0, first = ['eh_profiles', 'eh_devk', 'eh_offline', 'eh_cfg', 'eh_table'];
+        for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (/^eh_/.test(k)) keys.push(k); }
+        keys.sort(function (a, b) { var x1 = first.indexOf(a), x2 = first.indexOf(b); return (x1 < 0 ? 99 : x1) - (x2 < 0 ? 99 : x2); });
+        keys.forEach(function (k) { var v = localStorage.getItem(k); if (v != null && n + v.length < 60000) { o[k] = v; n += v.length + k.length; } });
+        location.replace(HOME + '/' + location.search + (location.hash ? location.hash + '&' : '#') + 'ehmove=' + b64(JSON.stringify(o)));
+      };
+      x.onerror = x.ontimeout = show; x.send();
+    }
+  } catch (e) { d.style.visibility = ''; }
+})();</script>
+<link rel="stylesheet" href="css/hokm.css?v=2355f98aee">
 <script defer src="config.js"></script>
-<script defer src="js/engine.js?v=40f1fea645"></script>
-<script defer src="js/art.js?v=9a5df5efc4"></script>
+<script defer src="js/engine.js?v=4aea82d89a"></script>
+<script defer src="js/art.js?v=5c5811b9a3"></script>
 <script defer src="js/audio.js?v=41ac407861"></script>
-<script defer src="js/ui.js?v=26288b5e72"></script>
+<script defer src="js/ui.js?v=cc717e7605"></script>
 <script defer src="js/fx.js?v=9bc7379f08"></script>
-<script defer src="js/app.js?v=bc5c5b450a"></script>
+<script defer src="js/app.js?v=d94bbc206e"></script>
 </head><body>
 <svg id="svgdefs" width="0" height="0" style="position:absolute;width:0;height:0" aria-hidden="true">
   <defs>
@@ -210,19 +240,20 @@
             <div class="tab-pane" id="paneHokm" role="tabpanel">
             <div class="set-row"><span class="set-lab">Players</span><div class="seg" id="segPlayers"><button data-v="4" class="on">4 players, 2 v 2</button><button data-v="6">6 players, 3 v 3</button></div></div>
             <div class="set-row"><span class="set-lab">Game mode</span><div class="seg" id="segVariant"><button data-v="standard" class="on" data-tip="Standard Hokm" data-desc="Nine cards each. Everyone bids, and the highest bidder — the Donald — names the Trump.">Standard</button><button data-v="fixed" data-tip="Fixed Hokm" data-desc="The same game, but Spades are always Trump — everyone bids knowing it.">Fixed</button><button data-v="k13" data-tip="13-card Hokm" data-desc="Four players, 13 cards each, no Jokers and no bidding: the player to the Dealer&#39;s right is the Donald, names the Trump after seeing only 4 cards, and must win 7 tricks. Dealer and Donald move on every round.">13-card</button></div></div>
-            <div class="set-row"><span class="set-lab">Format</span><div class="seg" id="segMode"><button data-v="session" class="on" data-tip="Match" data-desc="Several Games in a row: the first team to win the chosen number of Games takes the Match.">Match</button><button data-v="quick" data-tip="Quick Friendly" data-desc="A single Game.">Quick Friendly</button></div></div>
+            <div class="set-row"><span class="set-lab">Format</span><div class="seg" id="segMode"><button data-v="quick" class="on" data-tip="Quick Game" data-desc="A single Game.">Quick Game</button><button data-v="session" data-tip="Match" data-desc="Several Games in a row: the first team to win the chosen number of Games takes the Match.">Match</button></div></div>
             <div class="set-row" id="rowGames"><span class="set-lab">Games to win the Match</span><div class="seg" id="segGames"><button data-v="3">3</button><button data-v="4" class="on">4</button><button data-v="5">5</button></div></div>
             <div class="set-row"><span class="set-lab">Winning score</span><div class="seg" id="segTarget"><button data-v="26">26</button><button data-v="52" class="on">52</button><button data-v="76">76</button><button data-v="102">102</button></div></div>
             <div class="set-row"><span class="set-lab">Bawen (Clean Sweep)</span><div class="seg" id="segBawen"><button data-v="8" class="on" data-tip="Bawen: every trick but one" data-desc="A team that raises its bid to a Bawen (Clean Sweep) must win every trick but one.">8 tricks</button><button data-v="9" data-tip="Bawen: every trick" data-desc="A team that raises its bid to a Bawen (Clean Sweep) must win every trick: the first one it loses breaks it.">9 tricks</button></div></div>
+            <div class="set-row"><span class="set-lab">Illegal ruffs</span><div class="seg" id="segRuffs"><button data-v="1" class="on" data-tip="Allowed" data-desc="A card of another suit may be played while you still hold the suit led — an illegal ruff. It stands unless someone challenges it, and a caught ruff costs the round.">Allowed</button><button data-v="0" data-tip="Not allowed" data-desc="Everyone must follow suit when they can: the table refuses any other card, and there is nothing to challenge.">Not allowed</button></div></div>
             </div>
             <div class="tab-pane off" id="paneTrix" role="tabpanel">
             <div class="set-row"><span class="set-lab">Players</span><div class="seg" id="segTrixTeams"><button data-v="0" class="on" data-tip="Solo" data-desc="Four players, each with a total of their own. The highest total wins.">Solo</button><button data-v="1" data-tip="Teams 2v2" data-desc="The players opposite each other are partners and their points are added together. In Trix, every 2 still in hand is shown once everyone has had a turn.">Teams 2v2</button></div></div>
-            <div class="set-row"><span class="set-lab">Contracts</span><div class="seg" id="segTrixComplex"><button data-v="0" class="on" data-tip="Five contracts" data-desc="Every Kingdom is five deals: King of Hearts, Queens, Diamonds, Collections and Trix, each once.">Five contracts</button><button data-v="1" data-tip="Complex" data-desc="King of Hearts, Queens, Diamonds and Collections are played as one contract, everything counting at once. A Kingdom is then two deals: Complex and Trix. Harder, and much quicker.">Complex</button></div></div>
+            <div class="set-row"><span class="set-lab">Contracts</span><div class="seg" id="segTrixComplex"><button data-v="1" class="on" data-tip="Complex" data-desc="King of Hearts, Queens, Diamonds and Collections are played as one contract, everything counting at once. A Kingdom is then two deals: Complex and Trix. Harder, and much quicker.">Complex</button><button data-v="0" data-tip="Five contracts" data-desc="Every Kingdom is five deals: King of Hearts, Queens, Diamonds, Collections and Trix, each once.">Five contracts</button></div></div>
             <div class="set-row"><span class="set-lab">Doubling</span><div class="seg" id="segTrixDoubling"><button data-v="0" class="on" data-tip="No Doubling" data-desc="The King of Hearts costs 75 and a Queen 25, whoever holds them.">Off</button><button data-v="1" data-tip="Doubling" data-desc="Before the first card, whoever holds the King of Hearts or a Queen may show it: it then costs double to take, and pays its plain value to the one who showed it.">On</button></div></div>
             <div class="tx-sum" id="trixNote" aria-live="polite"></div>
             </div>
             </div>
-            <div class="set-row"><span class="set-lab">Bot skill</span><div class="seg wrap6" id="segLevel"><button data-v="beginner" data-tip="Beginner" data-desc="Bot Saif, Bot Moza and Bot Jassim: they remember little, bid shyly, often misjudge a card and rarely spot an illegal ruff.">Beginner</button><button data-v="intermediate" data-tip="Intermediate" data-desc="Bot Hamad, Bot Latifa and Bot Mariam: sensible play with a patchy memory and the odd misjudgement.">Intermediate</button><button data-v="professional" class="on" data-tip="Professional" data-desc="Bot Khalid, Bot Noura and Bot Omar: they count cards and voids, think the last tricks through and almost never slip.">Professional</button><button data-v="expert" data-tip="Expert" data-desc="Bot Zayed, Bot Hessa and Bot Fatima: perfect memory, precise bids, and most of the hand thought through before each card.">Expert</button><button data-v="unforgiving" data-tip="Unforgiving" data-desc="Bot Sultan, Bot Shamma and Bot Hazza: every hand is played out in their heads before they move. They bid exactly and punish every mistake.">Unforgiving</button><button data-v="random" data-tip="Random" data-desc="Every seat draws its own skill — mostly Professional or Expert, sometimes Intermediate, very rarely Unforgiving — never more than two alike.">Random</button></div><p class="set-note" id="levelNote">The chosen skill&#39;s bots sit against you; your other seats go to bots of the nearest skills.</p></div>
+            <div class="set-row"><span class="set-lab">Bot skill</span><div class="seg wrap6" id="segLevel"><button data-v="beginner" data-tip="Beginner" data-desc="Bot Saif, Bot Moza and Bot Jassim: they remember little, bid shyly, often misjudge a card and rarely spot an illegal ruff.">Beginner</button><button data-v="intermediate" data-tip="Intermediate" data-desc="Bot Hamad, Bot Latifa and Bot Mariam: sensible play with a patchy memory and the odd misjudgement.">Intermediate</button><button data-v="professional" data-tip="Professional" data-desc="Bot Khalid, Bot Noura and Bot Omar: they count cards and voids, think the last tricks through and almost never slip.">Professional</button><button data-v="expert" class="on" data-tip="Expert" data-desc="Bot Zayed, Bot Hessa and Bot Fatima: perfect memory, precise bids, and most of the hand thought through before each card.">Expert</button><button data-v="unforgiving" data-tip="Unforgiving" data-desc="Bot Sultan, Bot Shamma and Bot Hazza: every hand is played out in their heads before they move. They bid exactly and punish every mistake.">Unforgiving</button><button data-v="random" data-tip="Random" data-desc="Every seat draws its own skill — mostly Professional or Expert, sometimes Intermediate, very rarely Unforgiving — never more than two alike.">Random</button></div><p class="set-note" id="levelNote">The chosen skill&#39;s bots sit against you; your other seats go to bots of the nearest skills.</p></div>
           </div>
           </div>
           <p id="setupStatus" class="net-status"></p>

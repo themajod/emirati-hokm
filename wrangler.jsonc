@@ -8,5 +8,8 @@
   // every table is one Durable Object (SQLite storage: the kind the free plan offers)
   "durable_objects": { "bindings": [{ "name": "TABLES", "class_name": "HokmTable" }] },
   "exports": { "HokmTable": { "type": "durable-object", "storage": "sqlite" } },
-  "observability": { "enabled": true }
+  "observability": { "enabled": true },
+  // (v0.16) the game's own address — and the old workers.dev one keeps answering, so nothing in progress breaks
+  "workers_dev": true,
+  "routes": [{ "pattern": "emiratihokm.app", "custom_domain": true }]
 }
