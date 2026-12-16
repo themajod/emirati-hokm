@@ -4,7 +4,7 @@
 <meta name="theme-color" content="#150d09"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="description" content="Emirati Hokm — 4 or 6 player trick-taking card game. Offline vs smart bots or online peer-to-peer with 6-character session codes.">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest">
-<title>Emirati Hokm v0.16.1</title>
+<title>Emirati Hokm v0.16.2</title>
 <script>(function () {
   var HOME = "https://emiratihokm.app", d = document.documentElement;
   function b64(s) { return btoa(unescape(encodeURIComponent(s))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
@@ -35,14 +35,14 @@
     }
   } catch (e) { d.style.visibility = ''; }
 })();</script>
-<link rel="stylesheet" href="css/hokm.css?v=5240d0b3fc">
+<link rel="stylesheet" href="css/hokm.css?v=9f72787f3c">
 <script defer src="config.js"></script>
-<script defer src="js/engine.js?v=49e555f09a"></script>
+<script defer src="js/engine.js?v=687755646d"></script>
 <script defer src="js/art.js?v=2e564c2990"></script>
 <script defer src="js/audio.js?v=41ac407861"></script>
-<script defer src="js/ui.js?v=93cc20dcd6"></script>
+<script defer src="js/ui.js?v=005bd49fe1"></script>
 <script defer src="js/fx.js?v=9bc7379f08"></script>
-<script defer src="js/app.js?v=9b8cb5b47d"></script>
+<script defer src="js/app.js?v=966f530662"></script>
 </head><body>
 <svg id="svgdefs" width="0" height="0" style="position:absolute;width:0;height:0" aria-hidden="true">
   <defs>
@@ -308,7 +308,7 @@
         <button class="icon-btn" id="btnMute" aria-label="Toggle sound" data-tip="Sound" data-desc="Turn the sound effects on or off."><svg><use href="#i-sound"/></svg></button>
         <button class="icon-btn" id="btnMenu" aria-label="Settings" data-tip="Settings" data-desc="Your profile, the players, table colour, card decks and comfort settings — and leaving the table. The host can also pause, switch teams, replace bots, remove players and end the game here."><svg><use href="#i-menu"/></svg></button>
       </div>
-      <div id="icons2"><button class="icon-btn hidden" id="btnChat" aria-label="Chat" data-tip="Chat" data-desc="Talk to the table: messages, quick phrases and emoji reactions."><svg><use href="#i-chat"/></svg><span id="chatBadge" class="badge hidden">0</span></button><button class="icon-btn hidden" id="btnPause" aria-label="Pause the game" data-tip="Pause" data-desc="Only the host has this button. It stops the game for everyone — timers and bots too — and turns every card face down until the host resumes."><svg><use href="#i-pause"/></svg></button></div>
+      <div id="icons2"><button class="icon-btn hidden" id="btnCoachLog" aria-label="Coach" data-tip="Coach" data-desc="Every critique from your coach this game."><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" d="M2 9.5L12 4.5L22 9.5L12 14.5Z M6 11.5V16.5C9 19 15 19 18 16.5V11.5 M22 9.5V14"/></svg></button><button class="icon-btn hidden" id="btnChat" aria-label="Chat" data-tip="Chat" data-desc="Talk to the table: messages, quick phrases and emoji reactions."><svg><use href="#i-chat"/></svg><span id="chatBadge" class="badge hidden">0</span></button><button class="icon-btn hidden" id="btnPause" aria-label="Pause the game" data-tip="Pause" data-desc="Only the host has this button. It stops the game for everyone — timers and bots too — and turns every card face down until the host resumes."><svg><use href="#i-pause"/></svg></button></div>
       <button id="btnCS" class="corner-btn cs hidden" data-tip="Bawen (Clean Sweep)" data-desc="Raise your bid to a Bawen. Make it and your team wins the Game on the spot; miss it and your team loses the Game on the spot. No points change hands. Only on a bid under 8, early in the round, while the opponents have no trick.">✦ Bawen (Clean Sweep)</button>
       <button id="btnForfeit" class="corner-btn ff hidden" data-tip="Forfeit" data-desc="Concede this round for your team: the Donald's bid is scored as made and everyone's remaining cards are shown.">🏳 Forfeit</button>
       <button id="btnChal" class="corner-btn chal hidden" data-tip="Challenge Ruff" data-desc="Accuse an opponent of playing off-suit while still holding the lead suit. Guilty: your team +18. Innocent: their team +18.">⚖️ Challenge Ruff</button>
