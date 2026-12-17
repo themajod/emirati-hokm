@@ -1,6 +1,6 @@
-/* Emirati Hokm v0.18.2 — offline cache */
-const CACHE = 'eh-v0.18.2-0b45849045';
-const FILES = ["./","js/lang.js?v=2dcd2d7015","js/engine.js?v=213ca60791","js/art.js?v=2b44d6a477","js/audio.js?v=41ac407861","js/ui.js?v=17a53c845d","js/fx.js?v=ca2fc6d2b5","js/app.js?v=19bcdded8b","config.js","css/hokm.css?v=07f824ddbc","icons/icon.svg","icons/icon-192.png","icons/icon-512.png","icons/apple-touch-icon.png","manifest.webmanifest"];
+/* Emirati Hokm v0.18.3 — offline cache */
+const CACHE = 'eh-v0.18.3-25e192a4a6';
+const FILES = ["./","js/lang.js?v=6ab2184dfc","js/engine.js?v=427ca90c29","js/art.js?v=2b44d6a477","js/audio.js?v=41ac407861","js/ui.js?v=9cea2cf5ed","js/fx.js?v=ca2fc6d2b5","js/app.js?v=27887af912","config.js","css/hokm.css?v=07f824ddbc","icons/icon.svg","icons/icon-192.png","icons/icon-512.png","icons/apple-touch-icon.png","manifest.webmanifest"];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('eh-') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {
