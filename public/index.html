@@ -4,7 +4,7 @@
 <meta name="theme-color" content="#150d09"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="description" content="Emirati Hokm — 4 or 6 player trick-taking card game. Offline vs smart bots or online peer-to-peer with 6-character session codes.">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest">
-<title>Emirati Hokm v0.17.6</title>
+<title>Emirati Hokm v0.17.7</title>
 <script>(function () {
   var HOME = "https://emiratihokm.app", d = document.documentElement;
   function b64(s) { return btoa(unescape(encodeURIComponent(s))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
@@ -37,13 +37,13 @@
 })();</script>
 <link rel="stylesheet" href="css/hokm.css?v=38e1d8befc">
 <script defer src="config.js"></script>
-<script defer src="js/lang.js?v=0a687f95f4"></script>
-<script defer src="js/engine.js?v=d889282494"></script>
+<script defer src="js/lang.js?v=11fd7e77a6"></script>
+<script defer src="js/engine.js?v=ea76caebed"></script>
 <script defer src="js/art.js?v=6f6d42699e"></script>
 <script defer src="js/audio.js?v=41ac407861"></script>
-<script defer src="js/ui.js?v=dc2dfed3f7"></script>
+<script defer src="js/ui.js?v=9e7e2f70b0"></script>
 <script defer src="js/fx.js?v=ca2fc6d2b5"></script>
-<script defer src="js/app.js?v=c167e2fd04"></script>
+<script defer src="js/app.js?v=c22c770852"></script>
 </head><body>
 <svg id="svgdefs" width="0" height="0" style="position:absolute;width:0;height:0" aria-hidden="true">
   <defs>
@@ -171,7 +171,7 @@
           <div class="lb-cols">
             <div class="lb-col">
               <label class="lb-label" for="inpName">Username</label>
-              <input id="inpName" class="lb-input" maxlength="16" autocomplete="username" placeholder="Enter a unique username" spellcheck="false">
+              <input id="inpName" class="lb-input" maxlength="16" autocomplete="username" placeholder="Enter a unique username" spellcheck="false" lang="en" dir="ltr" inputmode="email" autocapitalize="off" autocorrect="off">
               <div class="pin-line"><input id="inpPin" class="lb-input pin" type="password" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="PIN" aria-label="PIN" disabled><input id="inpPin2" class="lb-input pin gone" type="password" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="Repeat PIN" aria-label="Repeat the PIN" disabled><span id="signedAs" class="signed-as gone"></span><button id="btnSignIn" class="gold-btn sign-btn" disabled data-tip="Sign in" data-desc="Sign in with your username and PIN — or create the account if the username is new. Your stats, avatar and settings come with you.">Sign in</button></div>
               <p id="profHint" class="prof-hint"></p>
               <p id="lbErr" class="lb-err" role="alert"></p>
