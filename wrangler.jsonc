@@ -6,8 +6,9 @@
   "compatibility_date": "2026-10-01",
   "assets": { "directory": "./public", "binding": "ASSETS" },
   // every table is one Durable Object (SQLite storage: the kind the free plan offers)
-  "durable_objects": { "bindings": [{ "name": "TABLES", "class_name": "HokmTable" }] },
-  "exports": { "HokmTable": { "type": "durable-object", "storage": "sqlite" } },
+  // (v0.18) and one more, the hub: the game's accounts and data, friends, invites, public games and photos
+  "durable_objects": { "bindings": [{ "name": "TABLES", "class_name": "HokmTable" }, { "name": "HUB", "class_name": "HokmHub" }] },
+  "exports": { "HokmTable": { "type": "durable-object", "storage": "sqlite" }, "HokmHub": { "type": "durable-object", "storage": "sqlite" } },
   "observability": { "enabled": true },
   // (v0.16) the game's own address — and the old workers.dev one keeps answering, so nothing in progress breaks
   "workers_dev": true,

@@ -4,7 +4,7 @@
 <meta name="theme-color" content="#150d09"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="description" content="Emirati Hokm — 4 or 6 player trick-taking card game. Offline vs smart bots or online peer-to-peer with 6-character session codes.">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest">
-<title>Emirati Hokm v0.17.7</title>
+<title>Emirati Hokm v0.18</title>
 <script>(function () {
   var HOME = "https://emiratihokm.app", d = document.documentElement;
   function b64(s) { return btoa(unescape(encodeURIComponent(s))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
@@ -35,15 +35,15 @@
     }
   } catch (e) { d.style.visibility = ''; }
 })();</script>
-<link rel="stylesheet" href="css/hokm.css?v=38e1d8befc">
+<link rel="stylesheet" href="css/hokm.css?v=01b0228e11">
 <script defer src="config.js"></script>
-<script defer src="js/lang.js?v=11fd7e77a6"></script>
-<script defer src="js/engine.js?v=ea76caebed"></script>
-<script defer src="js/art.js?v=6f6d42699e"></script>
+<script defer src="js/lang.js?v=5376018231"></script>
+<script defer src="js/engine.js?v=457edd3f22"></script>
+<script defer src="js/art.js?v=2b44d6a477"></script>
 <script defer src="js/audio.js?v=41ac407861"></script>
-<script defer src="js/ui.js?v=9e7e2f70b0"></script>
+<script defer src="js/ui.js?v=1ed4a042f2"></script>
 <script defer src="js/fx.js?v=ca2fc6d2b5"></script>
-<script defer src="js/app.js?v=c22c770852"></script>
+<script defer src="js/app.js?v=60735a2556"></script>
 </head><body>
 <svg id="svgdefs" width="0" height="0" style="position:absolute;width:0;height:0" aria-hidden="true">
   <defs>
@@ -177,6 +177,8 @@
               <p id="lbErr" class="lb-err" role="alert"></p>
               <div class="prof-btns">
                 <button id="btnLook" class="pill-btn" data-tip="Customize" data-desc="Your avatar — a ready-made portrait or one you design yourself — your table colour and pattern, your card deck and the colour of the game's accents.">🎨 Customize</button>
+                <button id="btnAccount" class="pill-btn hidden" data-tip="Account" data-desc="Your linked email, for resetting a forgotten PIN — and a new PIN.">👤 Account</button>
+                <button id="btnFriends" class="pill-btn hidden" data-tip="Friends" data-desc="Add friends by username, answer friend requests, and see the invites you were sent.">👥 Friends<span id="friendsDot" class="dot-n hidden"></span></button>
                 <button id="btnStats" class="pill-btn" data-tip="My Stats" data-desc="Your tricks, bids, rounds, games and matches — won and played, with ratios and ratings, for every game mode, online and offline — plus your recent games, your nemesis and your ally.">📊 My Stats</button>
                 <button id="btnBoard" class="pill-btn" data-tip="Leaderboard" data-desc="Every player and every bot, ranked — each game mode on its own tab, online and offline apart. Tap a row for that player&#39;s scores and ratios.">🏆 Leaderboard</button>
                 <button id="btnTut" class="pill-btn" data-tip="Tutorial" data-desc="Learn the rules in a guided round, or take a tour of the table, its controls and effects.">📖 Tutorial</button>
@@ -188,9 +190,12 @@
             <div class="lb-col">
               <div class="lb-label">Play</div>
               <div class="lb-modes">
-              <button class="mode-btn" data-mode="offline" data-tip="Offline Game" data-desc="Play against the bots. No internet needed, no timers, and a match you leave is kept so you can pick it up again."><svg><use href="#i-solo"/></svg><span><b>Offline Game</b><small>Play against the bots. No internet needed.</small></span></button>
-              <button class="mode-btn" data-mode="host" data-tip="Create Online Table" data-desc="Choose the game, open a table and share its 6-character Match Code. Bots keep the other seats until friends take them."><svg><use href="#i-wifi"/></svg><span><b>Create Online Table</b><small>Open a table and share its 6-character code.</small></span></button>
-              <button class="mode-btn" data-mode="join" data-tip="Join Online Table" data-desc="Enter the 6-character Match Code your host shared with you."><svg><use href="#i-join"/></svg><span><b>Join Online Table</b><small>Enter the Match Code your host shared.</small></span></button>
+              <div class="mode-pair">
+                <button class="mode-btn half" data-mode="browse" data-tip="Join Online Game" data-desc="Browse the public games waiting for players — Hokm and Trix — and take a free seat."><svg><use href="#i-wifi"/></svg><span><b>Join Online Game</b><small>Pick a public game.</small></span></button>
+                <button class="mode-btn half" data-mode="join" data-tip="Join Using Code" data-desc="Enter the 6-character Match Code of a private game your host shared with you."><svg><use href="#i-join"/></svg><span><b>Join Using Code</b><small>Enter a Match Code.</small></span></button>
+              </div>
+              <button class="mode-btn" data-mode="host" data-tip="Host Online Game" data-desc="Choose the game and open it — public, for anyone to join from the list, or private, with a Match Code to share."><svg><use href="#i-wifi"/></svg><span><b>Host Online Game</b><small>Public for anyone, or private with a code.</small></span></button>
+              <button class="mode-btn" data-mode="offline" data-tip="Play Offline Game with Bots" data-desc="Play against the bots. No internet needed, no timers, and a match you leave is kept so you can pick it up again."><svg><use href="#i-solo"/></svg><span><b>Play Offline Game with Bots</b><small>No internet needed.</small></span></button>
             </div>
             </div>
           </div>
@@ -207,7 +212,11 @@
               <div class="my-av">
                 <button id="btnMyAv" type="button" class="av-opt mine" aria-label="Wear my own avatar"></button>
                 <div class="my-av-text"><b id="myAvTitle"></b><small id="myAvNote"></small></div>
-                <button id="btnDesign" type="button" class="pill-btn design-btn" data-tip="Avatar designer" data-desc="Build your own portrait: skin tone, eyes, nose, mouth, hair, clothing, accessories and background.">Design it</button>
+                <button id="btnDesign" type="button" class="pill-btn design-btn" data-tip="Avatar designer" data-desc="Build your own portrait: skin tone, eyes, nose, mouth, hair, makeup, clothing, accessories and background.">Design it</button>
+              </div>
+              <div id="photoRow" class="photo-row hidden">
+                <button id="btnPhoto" type="button" class="pill-btn" data-tip="Use a photo" data-desc="Upload a photo of your own and crop it to a circle. It is resized to at most 1000 × 1000 and only the cropped picture is kept.">📷 Use a photo</button>
+                <div class="set-row"><span class="set-lab">Other players' photos</span><div class="seg" id="segPhotos"><button data-v="1" class="on">Show</button><button data-v="0">Hide</button></div></div>
               </div>
             </div>
             <div class="lb-col">
@@ -227,6 +236,22 @@
           <button id="btnLookDone" class="gold-btn big">Continue</button>
         </div>
 
+        <!-- (v0.18) the public games waiting for players: Hokm and Trix, five a page each -->
+        <div id="lb-browse" class="lb-card hidden">
+          <div class="lb-row-head"><button class="lb-back" data-back>‹ Back</button><h2>Join Online Game</h2><button id="btnBrowseRefresh" class="pill-btn br-refresh" data-tip="Refresh" data-desc="Look for public games again.">↻</button></div>
+          <div class="br-filters" id="brFilters">
+            <label><span>Players</span><select id="brfPlayers"><option value="">Any</option><option value="4">4 players</option><option value="6">6 players</option><option value="solo">Trix solo</option><option value="teams">Trix teams</option></select></label>
+            <label><span>Mode</span><select id="brfMode"><option value="">Any</option><option value="standard">Standard</option><option value="fixed">Fixed</option><option value="k13">13-card</option><option value="complex">Complex</option><option value="five">5 Contracts</option></select></label>
+            <label><span>Format</span><select id="brfFormat"><option value="">Any</option><option value="quick">Quick Game</option><option value="session">Match</option></select></label>
+            <label><span>Illegal moves</span><select id="brfStrict"><option value="">Any</option><option value="0">Allowed</option><option value="1">Not allowed</option></select></label>
+          </div>
+          <div class="br-halves">
+            <section class="br-half" data-g="hokm"><header><h3>Hokm</h3><div class="br-pager"><button data-p="-1" aria-label="Previous page">‹</button><span class="br-page">1 / 1</span><button data-p="1" aria-label="Next page">›</button></div></header><div class="br-list"></div></section>
+            <section class="br-half" data-g="trix"><header><h3>Trix</h3><div class="br-pager"><button data-p="-1" aria-label="Previous page">‹</button><span class="br-page">1 / 1</span><button data-p="1" aria-label="Next page">›</button></div></header><div class="br-list"></div></section>
+          </div>
+          <p id="browseStatus" class="net-status"></p>
+        </div>
+
         <!-- step 2: the game's settings (offline, or a table to host) — or the code of a table to join. The table itself is the lobby. -->
         <div id="lb-setup" class="lb-card hidden">
           <div class="lb-row-head"><button class="lb-back" data-back>‹ Back</button><h2 id="setupTitle">Offline Game</h2></div>
@@ -237,6 +262,10 @@
           </div>
           <div id="settingsHome">
           <div id="settingsBox" class="settings">
+            <div id="hostRows" class="host-rows hidden">
+              <div class="set-row"><span class="set-lab">Who can join</span><div class="seg" id="segPublic"><button data-v="1" data-tip="Public" data-desc="Your game is listed under Join Online Game for anyone to join. It starts once every seat is taken — bots only step in for someone who leaves.">Public</button><button data-v="0" class="on" data-tip="Private" data-desc="Only players with your Match Code can join. Bots keep the other seats until friends take them.">Private</button></div></div>
+              <div class="set-row"><span class="set-lab">Friend invites</span><div class="seg" id="segInvites"><button data-v="1" class="on" data-tip="Allowed" data-desc="Players at your table may invite their friends to join it.">Allowed</button><button data-v="0" data-tip="Off" data-desc="Only you can bring players in.">Off</button></div></div>
+            </div>
             <div class="game-tabs" id="gameTabs" role="tablist" aria-label="Game"><button role="tab" data-g="hokm" class="on" aria-selected="true">Hokm</button><button role="tab" data-g="trix" aria-selected="false" data-tip="Trix" data-desc="Four players, four Kingdoms, five contracts: King of Hearts, Queens, Diamonds, Collections and Trix. The highest total wins.">Trix</button></div>
             <div class="tab-stack">
             <div class="tab-pane" id="paneHokm" role="tabpanel">
@@ -252,6 +281,7 @@
             <div class="set-row"><span class="set-lab">Players</span><div class="seg" id="segTrixTeams"><button data-v="0" class="on" data-tip="Solo" data-desc="Four players, each with a total of their own. The highest total wins.">Solo</button><button data-v="1" data-tip="Teams 2v2" data-desc="The players opposite each other are partners and their points are added together. In Trix, every 2 still in hand is shown once everyone has had a turn.">Teams 2v2</button></div></div>
             <div class="set-row"><span class="set-lab">Contracts</span><div class="seg" id="segTrixComplex"><button data-v="1" class="on" data-tip="Complex" data-desc="King of Hearts, Queens, Diamonds and Collections are played as one contract, everything counting at once. A Kingdom is then two deals: Complex and Trix. Harder, and much quicker.">Complex</button><button data-v="0" data-tip="Five contracts" data-desc="Every Kingdom is five deals: King of Hearts, Queens, Diamonds, Collections and Trix, each once.">Five contracts</button></div></div>
             <div class="set-row"><span class="set-lab">Doubling</span><div class="seg" id="segTrixDoubling"><button data-v="0" class="on" data-tip="No Doubling" data-desc="The King of Hearts costs 75 and a Queen 25, whoever holds them." data-ar="لا">Off</button><button data-v="1" data-tip="Doubling" data-desc="Before the first card, whoever holds the King of Hearts or a Queen may show it: it then costs double to take, and pays its plain value to the one who showed it." data-ar="هيه">On</button></div></div>
+            <div class="set-row"><span class="set-lab">Illegal moves</span><div class="seg" id="segTrixStrict"><button data-v="1" class="on" data-tip="Allowed" data-desc="A card of another suit may be played while you still hold the suit led, and a pass may be made while holding a card that fits. Either stands unless someone challenges it.">Allowed</button><button data-v="0" data-tip="Not allowed" data-desc="Everyone must follow suit, and nobody may pass while holding a card that fits. There is nothing to challenge.">Not allowed</button></div></div>
             <div class="tx-sum" id="trixNote" aria-live="polite"></div>
             </div>
             </div>
@@ -281,7 +311,7 @@
           <div class="lbn-head"><b id="lobbyTitle">Your table</b><small id="lobbyMode"></small></div>
           <div id="hostBox" class="code-box hidden">
             <span class="code-lab">Match Code</span><span id="codeText" class="code-text" data-tip="Match Code" data-desc="Friends type this code in Join Online Table to sit at your table.">······</span>
-            <div class="code-btns"><button id="btnCopyCode" class="pill-btn"><svg><use href="#i-copy"/></svg>Copy code</button><button id="btnCopyLink" class="pill-btn"><svg><use href="#i-link"/></svg>Invite link</button></div>
+            <div class="code-btns"><button id="btnCopyCode" class="pill-btn"><svg><use href="#i-copy"/></svg>Copy code</button><button id="btnCopyLink" class="pill-btn"><svg><use href="#i-link"/></svg>Invite link</button><button id="btnInviteFr" class="pill-btn hidden" data-tip="Invite friends" data-desc="Send an invite to friends of yours: it reaches them in the game, and by email if they don't answer within 3 minutes.">👥 Invite friends</button></div>
           </div>
           <p id="netStatus" class="net-status"></p>
           <p id="lobbyHint" class="lobby-hint hidden"></p>
@@ -333,6 +363,7 @@
 
   <div id="modalRoot"></div>
   <div id="toasts" aria-live="polite"></div>
+  <div id="notes" class="notes" aria-live="polite"></div>
 </div>
 
 </body></html>
