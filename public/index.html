@@ -4,7 +4,7 @@
 <meta name="theme-color" content="#150d09"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="description" content="Emirati Hokm — 4 or 6 player trick-taking card game. Offline vs smart bots or online peer-to-peer with 6-character session codes.">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest">
-<title>Emirati Hokm v0.17.5</title>
+<title>Emirati Hokm v0.17.6</title>
 <script>(function () {
   var HOME = "https://emiratihokm.app", d = document.documentElement;
   function b64(s) { return btoa(unescape(encodeURIComponent(s))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
@@ -35,13 +35,13 @@
     }
   } catch (e) { d.style.visibility = ''; }
 })();</script>
-<link rel="stylesheet" href="css/hokm.css?v=ee9a0e78d9">
+<link rel="stylesheet" href="css/hokm.css?v=38e1d8befc">
 <script defer src="config.js"></script>
-<script defer src="js/lang.js?v=acce01734c"></script>
-<script defer src="js/engine.js?v=e92a275ded"></script>
+<script defer src="js/lang.js?v=0a687f95f4"></script>
+<script defer src="js/engine.js?v=d889282494"></script>
 <script defer src="js/art.js?v=6f6d42699e"></script>
 <script defer src="js/audio.js?v=41ac407861"></script>
-<script defer src="js/ui.js?v=3e237adc91"></script>
+<script defer src="js/ui.js?v=dc2dfed3f7"></script>
 <script defer src="js/fx.js?v=ca2fc6d2b5"></script>
 <script defer src="js/app.js?v=c167e2fd04"></script>
 </head><body>
@@ -251,7 +251,7 @@
             <div class="tab-pane off" id="paneTrix" role="tabpanel">
             <div class="set-row"><span class="set-lab">Players</span><div class="seg" id="segTrixTeams"><button data-v="0" class="on" data-tip="Solo" data-desc="Four players, each with a total of their own. The highest total wins.">Solo</button><button data-v="1" data-tip="Teams 2v2" data-desc="The players opposite each other are partners and their points are added together. In Trix, every 2 still in hand is shown once everyone has had a turn.">Teams 2v2</button></div></div>
             <div class="set-row"><span class="set-lab">Contracts</span><div class="seg" id="segTrixComplex"><button data-v="1" class="on" data-tip="Complex" data-desc="King of Hearts, Queens, Diamonds and Collections are played as one contract, everything counting at once. A Kingdom is then two deals: Complex and Trix. Harder, and much quicker.">Complex</button><button data-v="0" data-tip="Five contracts" data-desc="Every Kingdom is five deals: King of Hearts, Queens, Diamonds, Collections and Trix, each once.">Five contracts</button></div></div>
-            <div class="set-row"><span class="set-lab">Doubling</span><div class="seg" id="segTrixDoubling"><button data-v="0" class="on" data-tip="No Doubling" data-desc="The King of Hearts costs 75 and a Queen 25, whoever holds them.">Off</button><button data-v="1" data-tip="Doubling" data-desc="Before the first card, whoever holds the King of Hearts or a Queen may show it: it then costs double to take, and pays its plain value to the one who showed it.">On</button></div></div>
+            <div class="set-row"><span class="set-lab">Doubling</span><div class="seg" id="segTrixDoubling"><button data-v="0" class="on" data-tip="No Doubling" data-desc="The King of Hearts costs 75 and a Queen 25, whoever holds them." data-ar="لا">Off</button><button data-v="1" data-tip="Doubling" data-desc="Before the first card, whoever holds the King of Hearts or a Queen may show it: it then costs double to take, and pays its plain value to the one who showed it." data-ar="هيه">On</button></div></div>
             <div class="tx-sum" id="trixNote" aria-live="polite"></div>
             </div>
             </div>
