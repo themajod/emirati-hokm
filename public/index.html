@@ -4,7 +4,7 @@
 <meta name="theme-color" content="#150d09"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="description" content="Emirati Hokm — 4 or 6 player trick-taking card game. Offline vs smart bots or online peer-to-peer with 6-character session codes.">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest">
-<title>Emirati Hokm v0.17</title>
+<title>Emirati Hokm v0.17.5</title>
 <script>(function () {
   var HOME = "https://emiratihokm.app", d = document.documentElement;
   function b64(s) { return btoa(unescape(encodeURIComponent(s))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
@@ -35,12 +35,13 @@
     }
   } catch (e) { d.style.visibility = ''; }
 })();</script>
-<link rel="stylesheet" href="css/hokm.css?v=6d2311feda">
+<link rel="stylesheet" href="css/hokm.css?v=ee9a0e78d9">
 <script defer src="config.js"></script>
-<script defer src="js/engine.js?v=68117d8129"></script>
+<script defer src="js/lang.js?v=acce01734c"></script>
+<script defer src="js/engine.js?v=e92a275ded"></script>
 <script defer src="js/art.js?v=6f6d42699e"></script>
 <script defer src="js/audio.js?v=41ac407861"></script>
-<script defer src="js/ui.js?v=c07918d994"></script>
+<script defer src="js/ui.js?v=3e237adc91"></script>
 <script defer src="js/fx.js?v=ca2fc6d2b5"></script>
 <script defer src="js/app.js?v=c167e2fd04"></script>
 </head><body>
@@ -180,6 +181,7 @@
                 <button id="btnBoard" class="pill-btn" data-tip="Leaderboard" data-desc="Every player and every bot, ranked — each game mode on its own tab, online and offline apart. Tap a row for that player&#39;s scores and ratios.">🏆 Leaderboard</button>
                 <button id="btnTut" class="pill-btn" data-tip="Tutorial" data-desc="Learn the rules in a guided round, or take a tour of the table, its controls and effects.">📖 Tutorial</button>
                 <button id="btnNews" class="pill-btn" data-tip="What's new" data-desc="Everything that changed in the game, version by version.">📰 What's new</button>
+                <button class="pill-btn lang-btn" type="button" data-noi18n data-tip="العربية / English" data-desc="Switch the game between Arabic and English.">العربية</button>
                 <button id="btnTrain" class="pill-btn hidden" data-tip="Bot training" data-desc="Watch the bots play a table of their own, read what each one is thinking, and mark their play round by round.">🧪 Bot training</button>
               </div>
             </div>
