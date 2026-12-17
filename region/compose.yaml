@@ -1,6 +1,8 @@
 # Emirati Hokm — UAE game server (paste into Dockge as a new stack; the values go in the stack's .env)
 services:
   hokm:
+    image: hokm-uae:2
+    pull_policy: build
     build:
       dockerfile_inline: |
         FROM node:22-slim

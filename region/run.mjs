@@ -48,6 +48,9 @@ async function update(first) {
   } catch (e) { log('update check failed:', e.message); if (first && fs.existsSync(DIR + '/worker.js')) { writeConfig(); start(); } }
 }
 fs.mkdirSync(DATA, { recursive: true });
+// the certificates the server needs for secure connections (in case the system has none)
+try { const ca = '/etc/ssl/certs/ca-certificates.crt'; if (!fs.existsSync(ca) || !fs.statSync(ca).size) { fs.mkdirSync('/etc/ssl/certs', { recursive: true }); fs.writeFileSync(ca, (await import('node:tls')).rootCertificates.join('\n') + '\n'); log('wrote certificates'); } } catch (e) { log('certificates:', e.message); }
+process.env.SSL_CERT_FILE = '/etc/ssl/certs/ca-certificates.crt';
 await update(true);
 if (!child && !fs.existsSync(DIR + '/worker.js')) { log('could not download the game; retrying'); }
 setInterval(() => update(false), 60000);
