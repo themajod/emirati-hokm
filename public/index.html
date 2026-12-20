@@ -7,7 +7,7 @@
 <meta property="og:description" content="Emirati Majlis card games: Hokm for 4 or 6 players, and Trix for 4. Play with friends online, or against smart bots offline.">
 <meta property="og:url" content="https://emiratihokm.app/"><meta property="og:image" content="https://emiratihokm.app/icons/icon-512.png"><meta name="twitter:card" content="summary">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml"><link rel="icon" href="favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest">
-<title>Emirati Hokm v0.21</title>
+<title>Emirati Hokm v0.21.1</title>
 <script>(function () {
   var HOME = "https://emiratihokm.app", d = document.documentElement;
   function b64(s) { return btoa(unescape(encodeURIComponent(s))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
@@ -43,15 +43,15 @@
   if (/^https?:$/.test(location.protocol)) { var s = document.createElement('style'); s.textContent = "@font-face { font-family: \"Readex Pro\"; font-style: normal; font-display: swap; font-weight: 160 700; src: url(fonts/readex-pro-latin-wght-normal.woff2) format(\"woff2\"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; } @font-face { font-family: \"Readex Pro\"; font-style: normal; font-display: swap; font-weight: 160 700; src: url(fonts/readex-pro-latin-ext-wght-normal.woff2) format(\"woff2\"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; } @font-face { font-family: \"Readex Pro\"; font-style: normal; font-display: swap; font-weight: 160 700; src: url(fonts/readex-pro-arabic-wght-normal.woff2) format(\"woff2\"); unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC; }"; document.head.appendChild(s);
     if (v !== 'classic') { var l = document.createElement('link'); l.rel = 'preload'; l.as = 'font'; l.type = 'font/woff2'; l.crossOrigin = 'anonymous'; l.href = 'fonts/readex-pro-latin-wght-normal.woff2'; document.head.appendChild(l); } }
 })();</script>
-<link rel="stylesheet" href="css/hokm.css?v=d85437d016">
+<link rel="stylesheet" href="css/hokm.css?v=9858764c8f">
 <script defer src="config.js"></script>
-<script defer src="js/lang.js?v=7120ed90c6"></script>
-<script defer src="js/engine.js?v=b474c8c97e"></script>
+<script defer src="js/lang.js?v=634769ca86"></script>
+<script defer src="js/engine.js?v=053c13385f"></script>
 <script defer src="js/art.js?v=55c7aef716"></script>
-<script defer src="js/audio.js?v=41ac407861"></script>
-<script defer src="js/ui.js?v=52023f2dc5"></script>
+<script defer src="js/audio.js?v=12f5709073"></script>
+<script defer src="js/ui.js?v=95bdadf079"></script>
 <script defer src="js/fx.js?v=e79dc62e54"></script>
-<script defer src="js/app.js?v=0562eb1516"></script>
+<script defer src="js/app.js?v=eedea41fb6"></script>
 </head><body>
 <svg id="svgdefs" width="0" height="0" style="position:absolute;width:0;height:0" aria-hidden="true">
   <defs>
@@ -372,14 +372,15 @@
             <div class="set-row"><span class="set-lab">Winning score</span><div class="seg" id="segTarget"><button data-v="26">26</button><button data-v="52" class="on">52</button><button data-v="76">76</button><button data-v="102">102</button></div></div>
             <div class="set-row"><span class="set-lab">Bawen (Clean Sweep)</span><div class="seg" id="segBawen"><button data-v="8" class="on" data-tip="Bawen: every trick but one" data-desc="A team that raises its bid to a Bawen (Clean Sweep) must win every trick but one.">8 tricks</button><button data-v="9" data-tip="Bawen: every trick" data-desc="A team that raises its bid to a Bawen (Clean Sweep) must win every trick: the first one it loses breaks it.">9 tricks</button></div></div>
             <div class="set-row"><span class="set-lab">Illegal ruffs</span><div class="seg" id="segRuffs"><button data-v="1" class="on" data-tip="Allowed" data-desc="A card of another suit may be played while you still hold the suit led — an illegal ruff. It stands unless someone challenges it, and a caught ruff costs the round.">Allowed</button><button data-v="0" data-tip="Not allowed" data-desc="Everyone must follow suit when they can: the table refuses any other card, and there is nothing to challenge.">Not allowed</button></div></div>
-            <div class="set-row"><span class="set-lab">Blind</span><div class="seg" id="segBlind"><button data-v="0" class="on" data-tip="Blind: Off" data-desc="Cards are played face up, as usual." data-ar="لا">Off</button><button data-v="1" data-tip="Blind: On" data-desc="Every card of a trick is played face down, the lead too. When the last card is in, they are all turned over together and the trick goes to whoever won it." data-ar="هيه">On</button></div></div>
+            <div class="set-row"><span class="set-lab">Blind card</span><div class="seg" id="segBlind"><button data-v="0" class="on" data-tip="Blind card: Off" data-desc="Cards are played face up, as usual." data-ar="لا">Off</button><button data-v="1" data-tip="Blind card: On" data-desc="Every card of a trick is played face down, the lead too. When the last card is in, they are all turned over together and the trick goes to whoever won it." data-ar="هيه">On</button></div></div>
+            <div class="set-row" id="rowNap"><span class="set-lab">Blind bid</span><div class="seg" id="segNap"><button data-v="0" data-tip="Blind bid: Off" data-desc="Nobody may bid before seeing their cards." data-ar="لا">Off</button><button data-v="1" class="on" data-tip="Blind bid: On" data-desc="Before each deal, everyone is asked for 5 seconds: bid blind? The first to say yes names a bid in 15 seconds, and must play it — no bidding. The others see their cards only once the Trump is named." data-ar="هيه">On</button></div></div>
             </div>
             <div class="tab-pane off" id="paneTrix" role="tabpanel">
             <div class="set-row"><span class="set-lab">Players</span><div class="seg" id="segTrixTeams"><button data-v="0" class="on" data-tip="Solo" data-desc="Four players, each with a total of their own. The highest total wins.">Solo</button><button data-v="1" data-tip="Teams 2v2" data-desc="The players opposite each other are partners and their points are added together. In Trix, every 2 still in hand is shown once everyone has had a turn.">Teams 2v2</button></div></div>
             <div class="set-row"><span class="set-lab">Contracts</span><div class="seg" id="segTrixComplex"><button data-v="1" class="on" data-tip="Complex" data-desc="King of Hearts, Queens, Diamonds and Collections are played as one contract, everything counting at once. A Kingdom is then two deals: Complex and Trix. Harder, and much quicker.">Complex</button><button data-v="0" data-tip="Five contracts" data-desc="Every Kingdom is five deals: King of Hearts, Queens, Diamonds, Collections and Trix, each once.">Five contracts</button></div></div>
             <div class="set-row"><span class="set-lab">Doubling</span><div class="seg" id="segTrixDoubling"><button data-v="0" class="on" data-tip="No Doubling" data-desc="The King of Hearts costs 75 and a Queen 25, whoever holds them." data-ar="لا">Off</button><button data-v="1" data-tip="Doubling" data-desc="Before the first card, whoever holds the King of Hearts or a Queen may show it: it then costs double to take, and pays its plain value to the one who showed it." data-ar="هيه">On</button></div></div>
             <div class="set-row"><span class="set-lab">Illegal moves</span><div class="seg" id="segTrixStrict"><button data-v="1" class="on" data-tip="Allowed" data-desc="A card of another suit may be played while you still hold the suit led, and a pass may be made while holding a card that fits. Either stands unless someone challenges it.">Allowed</button><button data-v="0" data-tip="Not allowed" data-desc="Everyone must follow suit, and nobody may pass while holding a card that fits. There is nothing to challenge.">Not allowed</button></div></div>
-            <div class="set-row"><span class="set-lab">Blind</span><div class="seg" id="segTrixBlind"><button data-v="0" class="on" data-tip="Blind: Off" data-desc="Cards are played face up, as usual." data-ar="لا">Off</button><button data-v="1" data-tip="Blind: On" data-desc="In King of Hearts, Queens, Diamonds and Collections every card is played face down, the lead too. When the last card is in, they are all turned over together and the collection goes to whoever took it. Trix itself is played face up." data-ar="هيه">On</button></div></div>
+            <div class="set-row"><span class="set-lab">Blind card</span><div class="seg" id="segTrixBlind"><button data-v="0" class="on" data-tip="Blind card: Off" data-desc="Cards are played face up, as usual." data-ar="لا">Off</button><button data-v="1" data-tip="Blind card: On" data-desc="In King of Hearts, Queens, Diamonds and Collections every card is played face down, the lead too. When the last card is in, they are all turned over together and the collection goes to whoever took it. Trix itself is played face up." data-ar="هيه">On</button></div></div>
             <div class="tx-sum" id="trixNote" aria-live="polite"></div>
             </div>
             </div>
