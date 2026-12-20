@@ -1,6 +1,6 @@
-/* Emirati Hokm v0.21.6 — offline cache */
-const CACHE = 'eh-v0.21.6-9e01f52528';
-const FILES = ["./","js/lang.js?v=5650963635","js/engine.js?v=a7632b9f9c","js/art.js?v=5f776538a1","js/audio.js?v=12f5709073","js/ui.js?v=a5ebacb709","js/fx.js?v=e79dc62e54","js/app.js?v=fa383d1c7c","config.js","css/hokm.css?v=f645957f6f","fonts/OFL.txt","fonts/readex-pro-arabic-wght-normal.woff2","fonts/readex-pro-latin-ext-wght-normal.woff2","fonts/readex-pro-latin-wght-normal.woff2","icons/icon.svg","icons/icon-192.png","icons/icon-512.png","icons/apple-touch-icon.png","favicon.ico","apple-touch-icon.png","manifest.webmanifest","404.html"];
+/* Emirati Hokm v0.21.7 — offline cache */
+const CACHE = 'eh-v0.21.7-54eaa16548';
+const FILES = ["./","js/lang.js?v=f01889a942","js/engine.js?v=040319fbc4","js/art.js?v=5f776538a1","js/audio.js?v=12f5709073","js/ui.js?v=975a5f7f68","js/fx.js?v=e79dc62e54","js/app.js?v=fa383d1c7c","config.js","css/hokm.css?v=8869cf66f4","fonts/OFL.txt","fonts/readex-pro-arabic-wght-normal.woff2","fonts/readex-pro-latin-ext-wght-normal.woff2","fonts/readex-pro-latin-wght-normal.woff2","icons/icon.svg","icons/icon-192.png","icons/icon-512.png","icons/apple-touch-icon.png","favicon.ico","apple-touch-icon.png","manifest.webmanifest","404.html"];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('eh-') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 /* (v0.20) the network, but never for long: with a copy on the device, a connection that carries nothing (no signal, a
