@@ -7,7 +7,7 @@
 <meta property="og:description" content="Emirati Majlis card games: Hokm for 4 or 6 players, and Trix for 4. Play with friends online, or against smart bots offline.">
 <meta property="og:url" content="https://emiratihokm.app/"><meta property="og:image" content="https://emiratihokm.app/icons/icon-512.png"><meta name="twitter:card" content="summary">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml"><link rel="icon" href="favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest">
-<title>Emirati Hokm v0.22</title>
+<title>Emirati Hokm v0.23</title>
 <script>(function () {
   var HOME = "https://emiratihokm.app", d = document.documentElement;
   function b64(s) { return btoa(unescape(encodeURIComponent(s))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
@@ -38,20 +38,20 @@
     }
   } catch (e) { d.style.visibility = ''; }
 })();</script>
-<script>(function () { var d = document.documentElement, v = null; try { v = localStorage.getItem('eh_ui'); } catch (e) { } if (v !== 'classic') d.classList.add('ui2');
+<script>(function () { document.documentElement.classList.add('ui2'); try { localStorage.removeItem('eh_ui'); } catch (e) { }
   /* (v0.19) the new interface's typeface, on the web only (a copy opened as a file can't load fonts: the system's are used) */
   if (/^https?:$/.test(location.protocol)) { var s = document.createElement('style'); s.textContent = "@font-face { font-family: \"Readex Pro\"; font-style: normal; font-display: swap; font-weight: 160 700; src: url(fonts/readex-pro-latin-wght-normal.woff2) format(\"woff2\"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; } @font-face { font-family: \"Readex Pro\"; font-style: normal; font-display: swap; font-weight: 160 700; src: url(fonts/readex-pro-latin-ext-wght-normal.woff2) format(\"woff2\"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; } @font-face { font-family: \"Readex Pro\"; font-style: normal; font-display: swap; font-weight: 160 700; src: url(fonts/readex-pro-arabic-wght-normal.woff2) format(\"woff2\"); unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC; }"; document.head.appendChild(s);
-    if (v !== 'classic') { var l = document.createElement('link'); l.rel = 'preload'; l.as = 'font'; l.type = 'font/woff2'; l.crossOrigin = 'anonymous'; l.href = 'fonts/readex-pro-latin-wght-normal.woff2'; document.head.appendChild(l); } }
+    var l = document.createElement('link'); l.rel = 'preload'; l.as = 'font'; l.type = 'font/woff2'; l.crossOrigin = 'anonymous'; l.href = 'fonts/readex-pro-latin-wght-normal.woff2'; document.head.appendChild(l); }
 })();</script>
-<link rel="stylesheet" href="css/hokm.css?v=7432162e7d">
+<link rel="stylesheet" href="css/hokm.css?v=084f6d096e">
 <script defer src="config.js"></script>
-<script defer src="js/lang.js?v=828add631a"></script>
-<script defer src="js/engine.js?v=40ea3a2118"></script>
+<script defer src="js/lang.js?v=26fcb46ac4"></script>
+<script defer src="js/engine.js?v=4f51abbdd1"></script>
 <script defer src="js/art.js?v=5f776538a1"></script>
 <script defer src="js/audio.js?v=12f5709073"></script>
-<script defer src="js/ui.js?v=738dc60b1d"></script>
+<script defer src="js/ui.js?v=2f24870ce0"></script>
 <script defer src="js/fx.js?v=e79dc62e54"></script>
-<script defer src="js/app.js?v=fbd632bd96"></script>
+<script defer src="js/app.js?v=0a62782e05"></script>
 </head><body>
 <svg id="svgdefs" width="0" height="0" style="position:absolute;width:0;height:0" aria-hidden="true">
   <defs>
@@ -179,7 +179,7 @@
 <symbol id="m-smart_toy" viewBox="0 -960 960 960"><path d="M147-376q-45 0-76-31.21T40-483q0-44.58 31.21-75.79Q102.42-590 147-590v-123q0-24 18-42t42-18h166q0-45 31-76t76-31q45 0 76 31.21T587-773h166q24 0 42 18t18 42v123q45 0 76 31.21T920-483q0 44.58-31.21 75.79Q857.58-376 813-376v196q0 24-18 42t-42 18H207q-24 0-42-18t-18-42v-196Zm224.5-111.74q11.5-11.73 11.5-28.5 0-16.76-11.74-28.26-11.73-11.5-28.5-11.5-16.76 0-28.26 11.74-11.5 11.73-11.5 28.5 0 16.76 11.74 28.26 11.73 11.5 28.5 11.5 16.76 0 28.26-11.74Zm274 0q11.5-11.73 11.5-28.5 0-16.76-11.74-28.26-11.73-11.5-28.5-11.5-16.76 0-28.26 11.74-11.5 11.73-11.5 28.5 0 16.76 11.74 28.26 11.73 11.5 28.5 11.5 16.76 0 28.26-11.74ZM342-285h276q12.75 0 21.38-8.68 8.62-8.67 8.62-21.5 0-12.82-8.62-21.32-8.63-8.5-21.38-8.5H342q-12.75 0-21.37 8.68-8.63 8.67-8.63 21.5 0 12.82 8.63 21.32 8.62 8.5 21.37 8.5ZM207-180h546v-533H207v533Zm273-267Z"/></symbol>
 <symbol id="m-stop_circle" viewBox="0 -960 960 960"><path d="M360-330h240q12.75 0 21.38-8.63Q630-347.25 630-360v-240q0-12.75-8.62-21.38Q612.75-630 600-630H360q-12.75 0-21.37 8.62Q330-612.75 330-600v240q0 12.75 8.63 21.37Q347.25-330 360-330ZM480.27-80q-82.74 0-155.5-31.5Q252-143 197.5-197.5t-86-127.34Q80-397.68 80-480.5t31.5-155.66Q143-709 197.5-763t127.34-85.5Q397.68-880 480.5-880t155.66 31.5Q709-817 763-763t85.5 127Q880-563 880-480.27q0 82.74-31.5 155.5Q817-252 763-197.68q-54 54.31-127 86Q563-80 480.27-80Zm.23-60Q622-140 721-239.5t99-241Q820-622 721.19-721T480-820q-141 0-240.5 98.81T140-480q0 141 99.5 240.5t241 99.5Zm-.5-340Z"/></symbol>
 <symbol id="m-trophy" viewBox="0 -960 960 960"><path d="M450-180v-148q-54-11-96-46.5T296-463q-74-8-125-60t-51-125v-44q0-24.75 17.63-42.38Q155.25-752 180-752h104v-28q0-24.75 17.63-42.38Q319.25-840 344-840h272q24.75 0 42.38 17.62Q676-804.75 676-780v28h104q24.75 0 42.38 17.62Q840-716.75 840-692v44q0 73-51 125t-125 60q-16 53-58 88.5T510-328v148h122q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H328q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h122ZM284-526v-166H180v44q0 45 29.5 78.5T284-526Zm292.5 101.04Q616-464.92 616-522v-258H344v258q0 57.08 39.74 97.04Q423.47-385 480.24-385q56.76 0 96.26-39.96ZM676-526q45-10 74.5-43.5T780-648v-44H676v166Zm-196-57Z"/></symbol>
-<symbol id="m-wifi" viewBox="0 -960 960 960"><path d="M417-154q-27-27-27-63t27-63q27-27 63-27t63 27q27 27 27 63t-27 63q-27 27-63 27t-63-27Zm209-378.5Q694-505 757-451q14 12 15 30.5T759-388q-14 14-32 13t-33-13q-53-44-106.5-63T480-470q-54 0-107.5 19T266-388q-15 12-33 13t-32-13q-14-14-13-32.5t15-30.5q63-54 131-81.5T480-560q78 0 146 27.5Zm95.5-219Q835-703 926-622q14 13 15.5 31.5T929-558q-14 14-33.5 13.5T861-558q-83-70-178-111t-203-41q-108 0-203 41T99-558q-15 13-34 13.5T32-558q-14-14-13-32.5T34-622q91-81 204.5-129.5T480-800q128 0 241.5 48.5Z"/></symbol>
+<symbol id="m-photo_camera" viewBox="0 0 24 24"><path d="M14.12 4l1.83 2H20v12H4V6h4.05l1.83-2h4.24M15 2H9L7.17 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2h-3.17L15 2zm-3 7c1.65 0 3 1.35 3 3s-1.35 3-3 3-3-1.35-3-3 1.35-3 3-3m0-2c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5z"/></symbol><symbol id="m-wifi" viewBox="0 -960 960 960"><path d="M417-154q-27-27-27-63t27-63q27-27 63-27t63 27q27 27 27 63t-27 63q-27 27-63 27t-63-27Zm209-378.5Q694-505 757-451q14 12 15 30.5T759-388q-14 14-32 13t-33-13q-53-44-106.5-63T480-470q-54 0-107.5 19T266-388q-15 12-33 13t-32-13q-14-14-13-32.5t15-30.5q63-54 131-81.5T480-560q78 0 146 27.5Zm95.5-219Q835-703 926-622q14 13 15.5 31.5T929-558q-14 14-33.5 13.5T861-558q-83-70-178-111t-203-41q-108 0-203 41T99-558q-15 13-34 13.5T32-558q-14-14-13-32.5T34-622q91-81 204.5-129.5T480-800q128 0 241.5 48.5Z"/></symbol>
 <symbol id="m-volume_up" viewBox="0 -960 960 960"><path d="M780-481q0-94-52.5-169T590-759q-12-5-17-16t0-22q5-12 17.5-16.5t25.5.5q101 41 162.5 131T840-481q0 111-61.5 201T616-149q-13 5-25.5.5T573-165q-5-11 0-22t17-16q85-34 137.5-109T780-481ZM280-360H150q-13 0-21.5-8.5T120-390v-180q0-13 8.5-21.5T150-600h130l149-149q14-14 32.5-6.5T480-728v496q0 20-18.5 27.5T429-211L280-360Zm380-120q0 52-26 94t-73 64q-8 4-14.5-1t-6.5-13v-289q0-8 6.5-13t14.5-1q47 22 73 65t26 94ZM420-648 307-540H180v120h127l113 109v-337ZM298-480Z"/></symbol>
 <symbol id="m-volume_off" viewBox="0 -960 960 960"><path d="M681-188q-17 12-35.5 22T607-148q-12 5-24.5 0T565-165q-5-11 .5-22t17.5-16q15-5 28.5-12t26.5-17L473-397v165q0 20-18.5 27.5T422-211L273-360H143q-13 0-21.5-8.5T113-390v-180q0-13 8.5-21.5T143-600h126L70-799q-9-9-8.5-21.5T71-842q9-9 21.5-9t21.5 9l721 721q9 9 9 21.5T835-78q-9 9-22 9t-22-9L681-188Zm92-293q0-93-52.5-168.5T583-759q-12-5-17-16t0-22q5-12 17.5-16.5t25.5.5q101 41 162.5 130.5T833-481q0 38-7.5 75T802-334q-8 17-19.5 20.5T760-315q-11-5-16.5-14.5t.5-20.5q15-30 22-63t7-68ZM576-628q38 23 57.5 63.5T653-480v15q0 7-2 15-2 10-11 13t-17-5l-61-61q-5-5-7-10t-2-11v-91q0-9 7.5-13.5t15.5.5Zm-196-57q-5-5-5-11t5-11l42-42q14-14 32.5-6.5T473-728v100q0 10-9.5 13.5T447-618l-67-67Zm33 379v-150l-84-84H173v120h126l114 114Zm-42-192Z"/></symbol>
 <symbol id="m-content_copy" viewBox="0 -960 960 960"><path d="M300-200q-24 0-42-18t-18-42v-560q0-24 18-42t42-18h440q24 0 42 18t18 42v560q0 24-18 42t-42 18H300Zm0-60h440v-560H300v560ZM180-80q-24 0-42-18t-18-42v-590q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v590h470q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32Q662.75-80 650-80H180Zm120-180v-560 560Z"/></symbol>
@@ -202,11 +202,6 @@
   <section id="lobby" class="screen">
     <div class="lb-scroll">
       <div class="lb-wrap">
-        <header class="lb-head">
-          <div class="lb-crest"><svg class="logo" viewBox="0 -20 100 140" role="img" aria-label="Emirati Hokm"><defs><linearGradient id="mkGoldC" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6dc9a"/><stop offset=".55" stop-color="#e2b75c"/><stop offset="1" stop-color="#b98a2e"/></linearGradient></defs><path d="M14 94V44C14 26 30 12.5 50 4C70 12.5 86 26 86 44V94Z M22 94V45.5C22 31.5 34.6 20.6 50 13.4C65.4 20.6 78 31.5 78 45.5V94Z" fill="url(#mkGoldC)" fill-rule="evenodd"/><path d="M8 94H92V98.5H8Z" fill="url(#mkGoldC)"/><path d="M50 5C58 19 90 37 90 60C90 76 72 82 56 72C58 82 62 90 71 95L29 95C38 90 42 82 44 72C28 82 10 76 10 60C10 37 42 19 50 5Z" fill="url(#mkGoldC)" transform="translate(24.44 33.44) scale(0.51)"/></svg></div>
-          <h1 class="lb-title">Emirati Hokm</h1>
-          <p class="lb-tag">The standard for Emirati Majlis card games. 4 or 6 players · <span id="verTag"></span></p>
-        </header>
 
         <!-- step 1: who you are, and what to play -->
         <div id="lb-home" class="lb-card">
@@ -219,9 +214,9 @@
             <div class="u2-sheet">
               <section class="u2-me" id="u2Me" data-pin="off" aria-label="You">
                 <button type="button" class="u2-av" id="u2Av" aria-label="Customize" data-go="#btnLook"></button>
-                <div class="u2-me-main" id="u2MeMain"><div class="u2-name" id="u2Name" data-noi18n></div></div>
+                <div class="u2-me-main" id="u2MeMain"><div class="u2-name" id="u2Name" data-noi18n></div><label class="lb-label" for="inpName">Username</label><input id="inpName" class="lb-input" maxlength="16" autocomplete="username" placeholder="Enter a unique username" spellcheck="false" lang="en" dir="ltr" inputmode="email" autocapitalize="off" autocorrect="off"><div class="pin-line"><input id="inpPin" class="lb-input pin" type="password" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="PIN" aria-label="PIN" disabled><input id="inpPin2" class="lb-input pin gone" type="password" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="Repeat PIN" aria-label="Repeat the PIN" disabled><span id="signedAs" class="signed-as gone"></span><button id="btnSignIn" class="gold-btn sign-btn" disabled data-tip="Sign in" data-desc="Sign in with your username and PIN — or create the account if the username is new. Your stats, avatar and settings come with you.">Sign in</button></div><p id="profHint" class="prof-hint"></p><p id="lbErr" class="lb-err" role="alert"></p></div>
               </section>
-              <div id="u2Resume" class="u2-resume"></div>
+              <div id="u2Resume" class="u2-resume"><div id="resumeBox" class="resume-box hidden"></div></div>
               <p class="u2-offline" id="u2Offline" role="status"><svg aria-hidden="true"><use href="#m-wifi_off"/></svg><span>You're offline. Games with bots, the tutorial and your avatar work as usual — online play comes back when you're connected.</span></p>
               <section class="u2-sec" aria-labelledby="u2hPlay">
                 <h2 class="u2-h" id="u2hPlay">Play</h2>
@@ -235,63 +230,29 @@
               <section class="u2-sec" aria-labelledby="u2hYou">
                 <h2 class="u2-h" id="u2hYou">You</h2>
                 <div class="u2-list">
-                  <button type="button" class="u2-row" data-go="#btnLook"><svg aria-hidden="true"><use href="#m-palette"/></svg><span><b>Customize</b><small>Avatar, table, card decks and colours</small></span></button>
-                  <button type="button" class="u2-row" data-go="#btnFriends" data-mirror="#btnFriends"><svg aria-hidden="true"><use href="#m-group"/></svg><span><b>Friends</b><small>Friends, requests and invites</small></span><i class="u2-badge hidden" id="u2FrDot"></i></button>
-                  <button type="button" class="u2-row" data-go="#btnStats"><svg aria-hidden="true"><use href="#m-bar_chart"/></svg><span><b>My stats</b><small>Every game mode, online and offline</small></span></button>
-                  <button type="button" class="u2-row" data-go="#btnAccount" data-mirror="#btnAccount"><svg aria-hidden="true"><use href="#m-manage_accounts"/></svg><span><b>Account</b><small>Email and PIN</small></span></button>
+                  <button type="button" class="u2-row" id="btnLook"><svg aria-hidden="true"><use href="#m-palette"/></svg><span><b>Customize</b><small>Avatar, table, card decks and colours</small></span></button>
+                  <button type="button" class="u2-row hidden" id="btnFriends"><svg aria-hidden="true"><use href="#m-group"/></svg><span><b>Friends</b><small>Friends, requests and invites</small></span><i class="u2-badge hidden" id="friendsDot"></i></button>
+                  <button type="button" class="u2-row" id="btnStats"><svg aria-hidden="true"><use href="#m-bar_chart"/></svg><span><b>My stats</b><small>Every game mode, online and offline</small></span></button>
+                  <button type="button" class="u2-row hidden" id="btnAccount"><svg aria-hidden="true"><use href="#m-manage_accounts"/></svg><span><b>Account</b><small>Email and PIN</small></span></button>
                 </div>
               </section>
               <section class="u2-sec" aria-labelledby="u2hMore">
                 <h2 class="u2-h" id="u2hMore">More</h2>
                 <div class="u2-list">
-                  <button type="button" class="u2-row" data-go="#btnBoard"><svg aria-hidden="true"><use href="#m-trophy"/></svg><span><b>Leaderboard</b><small>Every player and bot, ranked</small></span></button>
-                  <button type="button" class="u2-row" data-go="#btnTut"><svg aria-hidden="true"><use href="#m-school"/></svg><span><b>Tutorial</b><small>Learn the rules in a guided round</small></span></button>
-                  <button type="button" class="u2-row" data-go="#btnNews"><svg aria-hidden="true"><use href="#m-campaign"/></svg><span><b>What's new</b><small id="u2Ver"></small></span></button>
-                  <button type="button" class="u2-row hidden" data-install><svg aria-hidden="true"><use href="#m-mobile_arrow_down"/></svg><span><b>Install the app</b><small>It opens on its own, and plays with no internet</small></span></button>
-                  <button type="button" class="u2-row" data-go="settings"><svg aria-hidden="true"><use href="#m-settings"/></svg><span><b>Settings</b><small>Language, interface, effects and comfort</small></span></button>
-                  <button type="button" class="u2-row" data-go="#btnTrain" data-mirror="#btnTrain"><svg aria-hidden="true"><use href="#m-science"/></svg><span><b>Bot training</b><small>Watch the bots play and mark their moves</small></span></button>
+                  <button type="button" class="u2-row" id="btnBoard"><svg aria-hidden="true"><use href="#m-trophy"/></svg><span><b>Leaderboard</b><small>Every player and bot, ranked</small></span></button>
+                  <button type="button" class="u2-row" id="btnTut"><svg aria-hidden="true"><use href="#m-school"/></svg><span><b>Tutorial</b><small>Learn the rules in a guided round</small></span></button>
+                  <button type="button" class="u2-row" id="btnNews"><svg aria-hidden="true"><use href="#m-campaign"/></svg><span><b>What's new</b><small id="u2Ver"></small></span></button>
+                  <button type="button" class="u2-row hidden" id="btnInstall" data-install><svg aria-hidden="true"><use href="#m-mobile_arrow_down"/></svg><span><b>Install the app</b><small>It opens on its own, and plays with no internet</small></span></button>
+                  <button type="button" class="u2-row" data-go="settings"><svg aria-hidden="true"><use href="#m-settings"/></svg><span><b>Settings</b><small>Language, sound, effects and comfort</small></span></button>
+                  <button type="button" class="u2-row hidden" id="btnTrain"><svg aria-hidden="true"><use href="#m-science"/></svg><span><b>Bot training</b><small>Watch the bots play and mark their moves</small></span></button>
                 </div>
               </section>
               <p class="u2-foot">Made for Emiratis. Developed by themajod, an Emirati.</p>
             </div>
           </div>
-          <div id="resumeBox" class="resume-box hidden"></div>
-          <div class="lb-cols">
-            <div class="lb-col">
-              <label class="lb-label" for="inpName">Username</label>
-              <input id="inpName" class="lb-input" maxlength="16" autocomplete="username" placeholder="Enter a unique username" spellcheck="false" lang="en" dir="ltr" inputmode="email" autocapitalize="off" autocorrect="off">
-              <div class="pin-line"><input id="inpPin" class="lb-input pin" type="password" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="PIN" aria-label="PIN" disabled><input id="inpPin2" class="lb-input pin gone" type="password" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="Repeat PIN" aria-label="Repeat the PIN" disabled><span id="signedAs" class="signed-as gone"></span><button id="btnSignIn" class="gold-btn sign-btn" disabled data-tip="Sign in" data-desc="Sign in with your username and PIN — or create the account if the username is new. Your stats, avatar and settings come with you.">Sign in</button></div>
-              <p id="profHint" class="prof-hint"></p>
-              <p id="lbErr" class="lb-err" role="alert"></p>
-              <div class="prof-btns">
-                <button id="btnLook" class="pill-btn" data-tip="Customize" data-desc="Your avatar — a ready-made portrait or one you design yourself — your table colour and pattern, your card deck and the colour of the game's accents.">🎨 Customize</button>
-                <button id="btnAccount" class="pill-btn hidden" data-tip="Account" data-desc="Your linked email, for resetting a forgotten PIN — and a new PIN.">👤 Account</button>
-                <button id="btnFriends" class="pill-btn hidden" data-tip="Friends" data-desc="Add friends by username, answer friend requests, and see the invites you were sent.">👥 Friends<span id="friendsDot" class="dot-n hidden"></span></button>
-                <button id="btnStats" class="pill-btn" data-tip="My Stats" data-desc="Your tricks, bids, rounds, games and matches — won and played, with ratios and ratings, for every game mode, online and offline — plus your recent games, your nemesis and your ally.">📊 My Stats</button>
-                <button id="btnBoard" class="pill-btn" data-tip="Leaderboard" data-desc="Every player and every bot, ranked — each game mode on its own tab, online and offline apart. Tap a row for that player&#39;s scores and ratios.">🏆 Leaderboard</button>
-                <button id="btnTut" class="pill-btn" data-tip="Tutorial" data-desc="Learn the rules in a guided round, or take a tour of the table, its controls and effects.">📖 Tutorial</button>
-                <button id="btnNews" class="pill-btn" data-tip="What's new" data-desc="Everything that changed in the game, version by version.">📰 What's new</button>
-                <button id="btnInstall" class="pill-btn hidden" data-install data-tip="Install the app" data-desc="Put the game on your home screen: it opens on its own, and plays with no internet.">📲 Install the app</button>
-                <button class="pill-btn lang-btn" type="button" data-noi18n data-tip="العربية / English" data-desc="Switch the game between Arabic and English.">العربية</button>
-                <button id="btnTrain" class="pill-btn hidden" data-tip="Bot training" data-desc="Watch the bots play a table of their own, read what each one is thinking, and mark their play round by round.">🧪 Bot training</button>
-              </div>
-            </div>
-            <div class="lb-col">
-              <div class="lb-label">Play</div>
-              <p class="cl-offline" id="clOffline" role="status">You're offline. Games with bots, the tutorial and your avatar work as usual — online play comes back when you're connected.</p>
-              <div class="lb-modes">
-              <div class="mode-pair">
-                <button class="mode-btn half" data-mode="browse" data-tip="Join Online Game" data-desc="Browse the public games waiting for players — Hokm and Trix — and take a free seat."><svg><use href="#i-wifi"/></svg><span><b>Join Online Game</b><small>Pick a public game.</small></span><em class="need-net">Needs internet</em></button>
-                <button class="mode-btn half" data-mode="join" data-tip="Join Using Code" data-desc="Enter the 6-character Match Code of a private game your host shared with you."><svg><use href="#i-join"/></svg><span><b>Join Using Code</b><small>Enter a Match Code.</small></span><em class="need-net">Needs internet</em></button>
-              </div>
-              <button class="mode-btn" data-mode="host" data-tip="Host Online Game" data-desc="Choose the game and open it — public, for anyone to join from the list, or private, with a Match Code to share."><svg><use href="#i-wifi"/></svg><span><b>Host Online Game</b><small>Public for anyone, or private with a code.</small></span><em class="need-net">Needs internet</em></button>
-              <button class="mode-btn" data-mode="offline" data-tip="Play Offline Game with Bots" data-desc="Play against the bots. No internet needed, no timers, and a match you leave is kept so you can pick it up again."><svg><use href="#i-solo"/></svg><span><b>Play Offline Game with Bots</b><small>No internet needed.</small></span></button>
-            </div>
-            </div>
-          </div>
         </div>
 
-        <!-- step 1½: how you and your table look — shown once to each player; 🎨 Customize opens it again -->
+        <!-- step 1½: how you and your table look — shown once to each player; Customize opens it again -->
         <div id="lb-look" class="lb-card hidden">
           <div class="lb-row-head"><button class="lb-back" data-lookback>‹ Back</button><h2>Make it yours</h2></div>
           <div class="lb-cols">
@@ -305,7 +266,7 @@
                 <button id="btnDesign" type="button" class="pill-btn design-btn" data-tip="Avatar designer" data-desc="Build your own portrait: skin tone, eyes, nose, mouth, hair, makeup, clothing, accessories and background.">Design it</button>
               </div>
               <div id="photoRow" class="photo-row hidden">
-                <button id="btnPhoto" type="button" class="pill-btn" data-tip="Use a photo" data-desc="Upload a photo of your own and crop it to a circle. It is resized to at most 1000 × 1000 and only the cropped picture is kept.">📷 Use a photo</button>
+                <button id="btnPhoto" type="button" class="pill-btn" data-tip="Use a photo" data-desc="Upload a photo of your own and crop it to a circle. It is resized to at most 1000 × 1000 and only the cropped picture is kept."><svg class="u2-i" aria-hidden="true"><use href="#m-photo_camera"/></svg>Use a photo</button>
                 <div class="set-row"><span class="set-lab">Other players' photos</span><div class="seg" id="segPhotos"><button data-v="1" class="on">Show</button><button data-v="0">Hide</button></div></div>
               </div>
             </div>
@@ -320,8 +281,6 @@
               <div id="backRow" class="back-row" role="listbox" aria-label="Card decks"></div>
               <p id="backName" class="felt-name"></p>
               <div id="deckPreview" class="deck-prev" aria-hidden="true"></div>
-              <!-- (v0.19) the classic interface's way back to the new one (the new one has a Settings page for it) -->
-              <div class="set-row cl-only" id="rowUi"><span class="set-lab">Interface</span><div class="seg small" data-pref="ui"><button data-v="new" data-tip="New interface" data-desc="The menus as they are from v0.19 on." data-ar="الجديدة">New</button><button data-v="classic" data-tip="Classic interface" data-desc="The menus as they were before v0.19." data-ar="الكلاسيكية">Classic</button></div></div>
             </div>
           </div>
           <p id="lookNote" class="look-note"></p>
@@ -391,7 +350,6 @@
           <button id="btnStart" class="gold-btn big">Continue to the table</button>
           <button id="btnStartDev" class="ghost-btn hidden" data-tip="Host from this device" data-desc="The table runs in this browser and your friends connect straight to it, without the game's server. Keep this screen open while you play.">Host from this device</button>
         </div>
-        <p class="made-by">Made for Emiratis. Developed by themajod, an Emirati.</p>
       </div>
     </div>
   </section>
@@ -410,15 +368,15 @@
           <div class="lbn-head"><b id="lobbyTitle">Your table</b><small id="lobbyMode"></small></div>
           <div id="hostBox" class="code-box hidden">
             <span class="code-lab">Match Code</span><span id="codeText" class="code-text" data-noi18n data-tip="Match Code" data-desc="Friends type this code in Join Online Table to sit at your table.">······</span>
-            <div class="code-btns"><button id="btnCopyCode" class="pill-btn"><svg><use href="#i-copy"/></svg>Copy code</button><button id="btnCopyLink" class="pill-btn"><svg><use href="#i-link"/></svg>Invite link</button><button id="btnInviteFr" class="pill-btn hidden" data-tip="Invite friends" data-desc="Send an invite to friends of yours: it reaches them in the game, and by email if they don't answer within 3 minutes."><span class="cl-only" aria-hidden="true">👥 </span><svg class="u2-i u2-only" aria-hidden="true"><use href="#m-person_add"/></svg>Invite friends</button></div>
+            <div class="code-btns"><button id="btnCopyCode" class="pill-btn"><svg><use href="#i-copy"/></svg>Copy code</button><button id="btnCopyLink" class="pill-btn"><svg><use href="#i-link"/></svg>Invite link</button><button id="btnInviteFr" class="pill-btn hidden" data-tip="Invite friends" data-desc="Send an invite to friends of yours: it reaches them in the game, and by email if they don't answer within 3 minutes."><svg class="u2-i" aria-hidden="true"><use href="#m-person_add"/></svg>Invite friends</button></div>
           </div>
           <p id="netStatus" class="net-status"></p>
           <p id="lobbyHint" class="lobby-hint hidden"></p>
           <div class="lbn-btns">
             <button id="btnLobbyStart" class="gold-btn big">Start Game</button>
             <button id="btnReady" class="gold-btn big ready-btn hidden">I'm ready</button>
-            <button id="btnLobbySettings" class="pill-btn" data-tip="Table settings" data-desc="Players, game mode, format, winning score and bot skill."><span class="cl-only" aria-hidden="true">⚙ </span><svg class="u2-i u2-only" aria-hidden="true"><use href="#m-settings"/></svg>Table settings</button>
-            <button id="btnCoach" class="pill-btn coach-btn hidden" data-tip="Coach" data-desc="Claude critiques each move you make, once you have made it. Only you see this.">🎓 Coach: Off</button>
+            <button id="btnLobbySettings" class="pill-btn" data-tip="Table settings" data-desc="Players, game mode, format, winning score and bot skill."><svg class="u2-i" aria-hidden="true"><use href="#m-settings"/></svg>Table settings</button>
+            <button id="btnCoach" class="pill-btn coach-btn hidden" data-tip="Coach" data-desc="Claude critiques each move you make, once you have made it. Only you see this."><svg class="u2-i" aria-hidden="true"><use href="#m-school"/></svg>Coach: Off</button>
             <button id="btnLobbyQuit" class="ghost-btn">Quit table</button>
           </div>
           <p id="waitList" class="wait-list hidden"></p>
