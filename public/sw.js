@@ -1,6 +1,6 @@
-/* Emirati Hokm v0.26.5 — offline cache */
-const CACHE = 'eh-v0.26.5-888278c363';
-const FILES = ["./","js/lang.js?v=9ccf47fcf9","js/engine.js?v=8009176b58","js/art.js?v=53d999e4fb","js/audio.js?v=6701a2ab79","js/ui.js?v=57382279ba","js/fx.js?v=e79dc62e54","js/app.js?v=65dd71b83f","config.js","css/hokm.css?v=494ffd04fa","fonts/OFL.txt","fonts/readex-pro-arabic-wght-normal.woff2","fonts/readex-pro-latin-ext-wght-normal.woff2","fonts/readex-pro-latin-wght-normal.woff2","icons/icon.svg","icons/icon-192.png","icons/icon-512.png","icons/apple-touch-icon.png","favicon.ico","apple-touch-icon.png","manifest.webmanifest","404.html"];
+/* Emirati Hokm v0.27 — offline cache */
+const CACHE = 'eh-v0.27-bee50b6fa9';
+const FILES = ["./","js/lang.js?v=a5324a02da","js/engine.js?v=b2946b57bd","js/art.js?v=d098cc6f8e","js/audio.js?v=6701a2ab79","js/ui.js?v=6401e23938","js/fx.js?v=e79dc62e54","js/app.js?v=a3ee46a4ef","config.js","css/hokm.css?v=6bdc952a36","fonts/OFL.txt","fonts/readex-pro-arabic-wght-normal.woff2","fonts/readex-pro-latin-ext-wght-normal.woff2","fonts/readex-pro-latin-wght-normal.woff2","icons/icon.svg","icons/icon-192.png","icons/icon-512.png","icons/apple-touch-icon.png","favicon.ico","apple-touch-icon.png","manifest.webmanifest","404.html"];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('eh-') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 /* (v0.20) the network, but never for long: with a copy on the device, a connection that carries nothing (no signal, a
@@ -24,4 +24,24 @@ self.addEventListener('fetch', e => {
   if (u.pathname.endsWith('/config.js')) { e.respondWith(fresh(r, 'config.js', { cache: 'no-store' })); return; }      // the owner's settings: the newest copy when online
   if (r.mode === 'navigate') { e.respondWith(fresh(r, './')); return; }                                               // the page: fresh when online, the device's copy when not
   e.respondWith(caches.match(r).then(hit => hit || fetch(r).then(res => { if (res.ok) { const c = res.clone(); caches.open(CACHE).then(ca => ca.put(r, c)); } return res; })));   // exact address: a new build never mixes with an old one
+});
+/* (v0.27) notices from the game's server, shown while no page of the game is on the screen: an invite, your turn, a
+   friend's request or message, a friend's new table, a season's end. A tap brings the game to the front (or opens
+   it), where that notice leads. Every push is shown: a browser takes a device's permission away from a site whose
+   pushes show nothing — whether one is sent at all is decided by the server, which knows if a page is on screen. */
+self.addEventListener('push', e => {
+  let d = {}; try { d = e.data ? e.data.json() : {}; } catch (x) { d = {}; }
+  const rtl = d.lang === 'ar';
+  e.waitUntil(self.registration.showNotification(d.title || (rtl ? 'الحكم الإماراتي' : 'Emirati Hokm'), {
+    body: d.body || '', tag: d.tag || d.k || 'eh', renotify: true, icon: 'icons/icon-192.png', badge: 'icons/icon-192.png',
+    dir: rtl ? 'rtl' : 'ltr', lang: rtl ? 'ar' : 'en', data: { url: d.url || './', k: d.k || '', code: d.code || '', from: d.from || '' } }));
+});
+self.addEventListener('notificationclick', e => {
+  e.notification.close();
+  const D = e.notification.data || {}, url = new URL(D.url || './', self.registration.scope).href;
+  e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(cs => {
+    const c = cs.find(x => x.url.indexOf(self.registration.scope) === 0);
+    if (c && c.focus) return c.focus().then(w => { try { (w || c).postMessage({ t: 'pushOpen', k: D.k, code: D.code, from: D.from }); } catch (x) { } }).catch(() => self.clients.openWindow && self.clients.openWindow(url));
+    return self.clients.openWindow ? self.clients.openWindow(url) : null;
+  }));
 });
