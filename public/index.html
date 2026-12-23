@@ -7,7 +7,7 @@
 <meta property="og:description" content="Emirati Majlis card games: Hokm for 4 or 6 players, Trix for 4, and Check for 3 to 8. Play with friends online, or against smart bots offline.">
 <meta property="og:url" content="https://emiratihokm.app/"><meta property="og:image" content="https://emiratihokm.app/icons/icon-512.png"><meta name="twitter:card" content="summary">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml"><link rel="icon" href="favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest">
-<title>Emirati Hokm v0.28.4</title>
+<title>Emirati Hokm v0.28.5</title>
 <script>(function () {
   var HOME = "https://emiratihokm.app", d = document.documentElement;
   function b64(s) { return btoa(unescape(encodeURIComponent(s))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
@@ -43,8 +43,8 @@
   if (/^https?:$/.test(location.protocol)) { var s = document.createElement('style'); s.textContent = "@font-face { font-family: \"Readex Pro\"; font-style: normal; font-display: swap; font-weight: 160 700; src: url(fonts/readex-pro-latin-wght-normal.woff2) format(\"woff2\"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; } @font-face { font-family: \"Readex Pro\"; font-style: normal; font-display: swap; font-weight: 160 700; src: url(fonts/readex-pro-latin-ext-wght-normal.woff2) format(\"woff2\"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; } @font-face { font-family: \"Readex Pro\"; font-style: normal; font-display: swap; font-weight: 160 700; src: url(fonts/readex-pro-arabic-wght-normal.woff2) format(\"woff2\"); unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC; }"; document.head.appendChild(s);
     var l = document.createElement('link'); l.rel = 'preload'; l.as = 'font'; l.type = 'font/woff2'; l.crossOrigin = 'anonymous'; l.href = 'fonts/readex-pro-latin-wght-normal.woff2'; document.head.appendChild(l); }
 })();</script>
-<link rel="stylesheet" href="css/hokm.css?v=12478141d0">
-<script>(function () { var E = self.__EXP = {"lang":"3c3a4b0461","engine":"c535e44303","art":"f3b65c59d3","audio":"2642a88a73","ui":"2268d46cd6","fx":"622c8b808d","app":"ad0fb6c7f5","css":"3365879f17"}, n = 0, on = false; try { n = +sessionStorage.getItem('eh_mix') || 0; } catch (e) { }
+<link rel="stylesheet" href="css/hokm.css?v=7b969b83d5">
+<script>(function () { var E = self.__EXP = {"lang":"ab26858325","engine":"6f4e51b7c9","art":"e723fd89c6","audio":"bc26455758","ui":"692a125111","fx":"0b54043659","app":"33320f2e34","css":"2bff338ba3"}, n = 0, on = false; try { n = +sessionStorage.getItem('eh_mix') || 0; } catch (e) { }
   self.__MIX = function (w) { if (on) return; on = true; console.warn('mixed versions: ' + w); if (n >= 6 || !/^https?:$/.test(location.protocol)) return; try { sessionStorage.setItem('eh_mix', n + 1); } catch (e) { }
     var us = [].map.call(document.querySelectorAll('script[src*="?v="], link[href*="hokm.css"]'), function (x) { return x.src || x.href; });
     setTimeout(function () { var go = function () { location.reload(); }; var del = self.caches ? caches.keys().then(function (k) { return Promise.all(k.filter(function (x) { return /^eh-/.test(x); }).map(function (x) { return caches.open(x).then(function (c) { return Promise.all(us.map(function (u) { return c.delete(u); })); }); })); }) : Promise.resolve();
@@ -52,13 +52,13 @@
   addEventListener('DOMContentLoaded', function () { var G = self.__GOT || {}, c = getComputedStyle(document.documentElement).getPropertyValue('--build').trim(); for (var k in E) if (k !== 'css' && !G[k]) return self.__MIX(k); if (c && c !== E.css) return self.__MIX('css'); try { sessionStorage.removeItem('eh_mix'); } catch (e) { } });
 })();</script>
 <script defer src="config.js"></script>
-<script defer src="js/lang.js?v=c7e23be811"></script>
-<script defer src="js/engine.js?v=c0b9f4a9a7"></script>
-<script defer src="js/art.js?v=b810dddc98"></script>
-<script defer src="js/audio.js?v=2f6ab3f1de"></script>
-<script defer src="js/ui.js?v=f1ed08f500"></script>
-<script defer src="js/fx.js?v=14cdfa792e"></script>
-<script defer src="js/app.js?v=e9a7bfa33f"></script>
+<script defer src="js/lang.js?v=e9d27c3632"></script>
+<script defer src="js/engine.js?v=0951a300fe"></script>
+<script defer src="js/art.js?v=d4da9a10ac"></script>
+<script defer src="js/audio.js?v=076ddf3ba2"></script>
+<script defer src="js/ui.js?v=cec03dcf58"></script>
+<script defer src="js/fx.js?v=0dc1d0583f"></script>
+<script defer src="js/app.js?v=11075c6f7f"></script>
 </head><body>
 <svg id="svgdefs" width="0" height="0" style="position:absolute;width:0;height:0" aria-hidden="true">
   <defs>
@@ -217,6 +217,24 @@
 <symbol id="m-bookmark" viewBox="0 -960 960 960"><path d="m480-240-196 84q-30 13-57-4.76-27-17.75-27-50.24v-574q0-24 18-42t42-18h440q24 0 42 18t18 42v574q0 32.49-27 50.24Q706-143 676-156l-196-84Zm0-64 220 93v-574H260v574l220-93Zm0-481H260h440-220Z"/></symbol>
 <symbol id="m-replay" viewBox="0 -960 960 960"><path d="M339.5-108Q274-136 225-185t-77-114.5Q120-365 120-440q0-13 8.5-21.5T150-470q13 0 21.5 8.5T180-440q0 125 87.5 212.5T480-140q125 0 212.5-87.5T780-440q0-125-85-212.5T485-740h-22l52 52q9 9 9 21t-9 21q-9 9-21 9t-21-9L368-751q-9-9-9-21t9-21l106-106q8-8 20.5-8t20.5 8q8 8 8 20.5t-8 20.5l-58 58h23q75 0 140.5 28T735-695q49 49 77 114.5T840-440q0 75-28 140.5T735-185q-49 49-114.5 77T480-80q-75 0-140.5-28Z"/></symbol>
 <symbol id="m-timer" viewBox="0 -960 960 960"><path d="M390-860q-13 0-21.5-8.5T360-890q0-13 8.5-21.5T390-920h180q13 0 21.5 8.5T600-890q0 13-8.5 21.5T570-860H390Zm111.5 438.5Q510-430 510-443v-170q0-13-8.5-21.5T480-643q-13 0-21.5 8.5T450-613v170q0 13 8.5 21.5T480-413q13 0 21.5-8.5Zm-161 312Q275-138 226-187t-77.5-114.5Q120-367 120-441t28.5-139.5Q177-646 226-695t114.5-77.5Q406-801 480-801q67 0 126 22.5T711-716l30-30q9-9 21-9t21 9q9 9 9 21t-9 21l-30 30q36 40 61.5 97T840-441q0 74-28.5 139.5T734-187q-49 49-114.5 77.5T480-81q-74 0-139.5-28.5Zm352-119Q780-316 780-441t-87.5-212.5Q605-741 480-741t-212.5 87.5Q180-566 180-441t87.5 212.5Q355-141 480-141t212.5-87.5ZM480-440Z"/></symbol>
+<symbol id="m-gavel" viewBox="0 -960 960 960"><path d="M190-180h420q13 0 21.5 8.5T640-150q0 13-8.5 21.5T610-120H190q-13 0-21.5-8.5T160-150q0-13 8.5-21.5T190-180Zm150-194L202-512q-17-17-17.5-41.5T201-596l29-30 224 222-30 30q-17 17-42 17t-42-17Zm296-212L414-810l30-29q18-17 42.5-16.5T528-838l138 138q17 17 17 42t-17 42l-30 30Zm181 405L302-696l42-42 515 515q9 9 9 21t-9 21q-9 9-21 9t-21-9Z"/></symbol>
+<symbol id="m-swap_horiz" viewBox="0 -960 960 960"><path d="m194-323 100 100q9 9 9 21t-9 21q-9 9-21 9t-21-9L101-332q-5-5-7-10t-2-11q0-6 2-11t7-10l151-151q9-9 21-9t21 9q9 9 9 21t-9 21L194-383h286q13 0 21.5 8.5T510-353q0 13-8.5 21.5T480-323H194Zm572-254H480q-13 0-21.5-8.5T450-607q0-13 8.5-21.5T480-637h286L666-737q-9-9-9-21t9-21q9-9 21-9t21 9l151 151q5 5 7 10t2 11q0 6-2 11t-7 10L708-435q-9 9-21 9t-21-9q-9-9-9-21t9-21l100-100Z"/></symbol>
+<symbol id="m-crown" viewBox="0 -960 960 960"><path d="M233-160q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h494q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H233Zm20-144q-21.66 0-38.46-14.46Q197.73-332.93 194-355l-45-283q-5 2-9.5 2.5t-9.5.5q-20.83 0-35.42-14.62Q80-664.24 80-685.12 80-706 94.62-721q14.62-15 35.5-15Q151-736 166-721.13q15 14.88 15 36.13 0 8-2.5 16t-7.5 14l148 66 141-194q-14-6-22.5-18.5T429-830q0-20.83 14.82-35.42 14.83-14.58 36-14.58Q501-880 516-865.42q15 14.59 15 35.42 0 16-8.5 28.5T500-783l141 194 148-66q-5-6-7.5-14t-2.5-16q0-21.25 15-36.13Q809-736 829.5-736t35.5 14.82q15 14.83 15 36 0 21.18-14.87 35.68Q850.25-635 829-635q-5 0-9-1t-9-3l-45 284q-3.6 22.07-19.8 36.54Q730-304 707-304H253Z"/></symbol>
+<symbol id="m-handshake" viewBox="0 -960 960 960"><path d="M475-140q5 0 11.5-2.5T497-149l337-338q13-13 19.5-29.5T860-550q0-17-6.5-34T834-614L654-794q-13-13-30-19.5t-34-6.5q-17 0-33.5 6.5T527-794l-18 18 81 82q13 14 23 32.5t10 40.5q0 38-29.5 67T526-525q-25 0-41.5-7.5T454-554l-73-73-181 181q-5 5-7 10.5t-2 11.5q0 13 8.5 21.5T221-394q6 0 11.5-3t9.5-7l117-117q9-9 21-9t21 9q9 9 9 21t-9 21L285-363q-5 5-7 11t-2 12q0 12 9 21t21 9q6 0 11.5-2.5t9.5-6.5l117-117q9-9 21-9t21 9q9 9 9 21t-9 21L370-278q-4 4-6.5 10.5T361-255q0 12 9 21t21 9q6 0 11-2t10-7l117-117q9-9 21-9t21 9q9 9 9 21t-9 21L454-192q-5 5-7 11t-2 11q0 14 8 22t22 8Zm0 60q-33 0-59-24.5T385-165q-34-5-57-28t-28-57q-34-5-56.5-28.5T216-335q-37-5-61-30t-24-60q0-17 6.5-34t19.5-30l182-182q17-17 42-17t42 17l68 68q8 8 17.5 12.5T527-586q13 0 24.5-11.5T563-622q0-6-3.5-13.5T548-651L405-794q-13-13-30-19.5t-34-6.5q-17 0-33.5 6.5T278-794L126-642q-20 20-24.5 48.5T108-539q5 11 0 22.5T92-500q-11 5-23 0t-17-16q-17-45-10-89.5T84-685l151-151q22-22 50-32.5t57-10.5q29 0 56.5 10.5T448-836l18 18 18-18q22-22 50-32.5t57-10.5q29 0 56.5 10.5T697-836l179 179q22 22 33 50t11 57q0 29-11 56.5T876-444L539-107q-13 13-29.5 20T475-80Zm-97-546Z"/></symbol>
+<symbol id="m-swords" viewBox="0 -960 960 960"><path d="M769-88 645-212l-67 67q-19 19-35.5 4.5T514-167q-17-17-17-42t17-42l199-199q17-17 42-17t42 17q12 12 26.5 28.5T819-386l-67 67 123 124q9 9 9 21t-9 21l-64 65q-9 9-21 9t-21-9Zm102-627L427-271l19 20q30 30 15 57t-37 49q-9 9-21 9t-21-9l-67-67L191-88q-9 9-21 9t-21-9l-65-65q-9-9-9-21t9-21l124-124-67-67q-9-9-9-21t9-21q22-22 49-37t57 15l20 19 435-435q8-8 19.5-13t23.5-5h105q13 0 21.5 8.5T880-854v118q0 6-2 11t-7 10ZM320-568l38-38 38-38-38 38-38 38Zm-63 21L98-706q-8-8-13-19.5T80-749v-105q0-13 8.5-21.5T110-884h105q12 0 23.5 5t19.5 13l159 159q9 9 9 21t-9 21q-9 9-21 9t-21-9L215-824h-75v75l159 160q9 9 9 21t-9 21q-9 9-21 9t-21-9Zm126 233 437-435v-75h-75L308-389l75 75Zm0 0-37-38-38-37 38 37 37 38Z"/></symbol>
+<symbol id="m-alarm" viewBox="0 -960 960 960"><path d="M512-450v-160q0-13-8.5-21.5T482-640q-13 0-21.5 8.5T452-610v172q0 6 2 11t7 10l118 118q9 9 21 9t21-9q9-9 9-21t-9-21L512-450ZM339.5-110q-65.5-28-114-76.5t-77-114Q120-366 120-441q0-74 28.5-139.5t77-114.5q48.5-49 114-77T479-800q74 0 139.5 28T733-695q49 49 77 114.5T838-441q0 75-28 140.5t-77 114Q684-138 618.5-110T479-82q-74 0-139.5-28ZM479-439ZM71-688q-9-9-8.5-21t9.5-21l121-117q9-8 21.5-7.5T235-846q9 9 8.5 21t-9.5 21L113-687q-9 8-21.5 7.5T71-688Zm816 0q-8 8-20.5 8.5T845-687L724-804q-9-8-9.5-20.5T723-846q8-8 20.5-8.5T765-847l121 117q9 8 9.5 20.5T887-688ZM479-142q125 0 212-87t87-212q0-125-87-212t-212-87q-125 0-212 87t-87 212q0 125 87 212t212 87Z"/></symbol>
+<symbol id="m-refresh" viewBox="0 -960 960 960"><path d="M480-160q-133 0-226.5-93.5T160-480q0-133 93.5-226.5T480-800q85 0 149 34.5T740-671v-99q0-13 8.5-21.5T770-800q13 0 21.5 8.5T800-770v194q0 13-8.5 21.5T770-546H576q-13 0-21.5-8.5T546-576q0-13 8.5-21.5T576-606h138q-38-60-97-97t-137-37q-109 0-184.5 75.5T220-480q0 109 75.5 184.5T480-220q75 0 140-39.5T717-366q5-11 16.5-16.5t22.5-.5q12 5 16 16.5t-1 23.5q-39 84-117.5 133.5T480-160Z"/></symbol>
+<symbol id="m-check" viewBox="0 -960 960 960"><path d="m378-332 363-363q9-9 21.5-9t21.5 9q9 9 9 21.5t-9 21.5L399-267q-9 9-21 9t-21-9L175-449q-9-9-8.5-21.5T176-492q9-9 21.5-9t21.5 9l159 160Z"/></symbol>
+<symbol id="m-warning" viewBox="0 -960 960 960"><path d="M92-120q-9 0-15.5-4T66-135q-4-7-4.5-14.5T66-165l388-670q5-8 11.5-11.5T480-850q8 0 14.5 3.5T506-835l388 670q5 8 4.5 15.5T894-135q-4 7-10.5 11t-15.5 4H92Zm52-60h672L480-760 144-180Zm361.5-65.5Q514-254 514-267t-8.5-21.5Q497-297 484-297t-21.5 8.5Q454-280 454-267t8.5 21.5Q471-237 484-237t21.5-8.5Zm0-111Q514-365 514-378v-164q0-13-8.5-21.5T484-572q-13 0-21.5 8.5T454-542v164q0 13 8.5 21.5T484-348q13 0 21.5-8.5ZM480-470Z"/></symbol>
+<symbol id="m-celebration" viewBox="0 -960 960 960"><path d="m181-181 314-112-203-204-111 316Zm744-505q-7 7-17 7t-17-7l-2-2q-19-19-44-19.5T800-688L574-462q-7 7-17 7t-17-7q-7-7-7-17t7-17l223-223q32-32 81-32.5t81 31.5q7 7 7 17t-7 17ZM383-811q7-7 17-7t17 7l9 9q35 35 34.5 87.5T425-627l-10 10q-7 7-17 7t-17-7q-7-7-7-17t7-17l13-13q23-23 21.5-52.5T394-766l-11-11q-7-7-7-17t7-17Zm169-73q7-7 17-7t17 7l46 46q31 32 32 80.5T633-677L496-540q-7 7-17 7t-17-7q-7-7-7-17t7-17l135-135q19-19 18.5-48.5T596-806l-44-44q-7-7-7-17t7-17Zm300 505q-7 7-17 7t-17-7l-35-35q-23-23-48-23t-48 23l-33 33q-7 7-17 7t-17-7q-7-7-7-17t7-17l30-30q35-35 84-36t84 34l34 34q7 7 7 17t-7 17ZM181-181Zm-80 41 149-416q4-10 11.5-15t16.5-5q5 0 10.5 2t10.5 7l270 266q5 5 7 10.5t2 11.5q0 9-5 16.5T558-251L140-101q-9 3-17.5 1t-14.5-8q-6-6-8-14.5t1-17.5Z"/></symbol>
+<symbol id="m-sweep" viewBox="0 -960 960 960"><path d="m323-245 157-94 157 95-42-178 138-120-182-16-71-168-71 167-182 16 138 120-42 178Zm157-24L294-157q-8 5-17 4.5t-16-5.5q-7-5-10.5-13t-1.5-18l49-212-164-143q-8-7-9.5-15.5t.5-16.5q2-8 9-13.5t17-6.5l217-19 84-200q4-9 12-13.5t16-4.5q8 0 16 4.5t12 13.5l84 200 217 19q10 1 17 6.5t9 13.5q2 8 .5 16.5T826-544L662-401l49 212q2 10-1.5 18T699-158q-7 5-16 5.5t-17-4.5L480-269Zm290-458-65 38q-5 2-9-.5t-2-7.5l17-72-57-48q-4-3-2.5-7.5t6.5-5.5l76-6 29-68q2-5 7-5t7 5l29 68 76 6q5 1 6.5 5.5T886-817l-57 48 17 72q2 5-2 7.5t-9 .5l-65-38ZM480-485Z"/></symbol>
+<symbol id="m-menu_book" viewBox="0 -960 960 960"><path d="M248-300q53.57 0 104.28 12.5Q403-275 452-250v-427q-45-30-97.62-46.5Q301.76-740 248-740q-38 0-74.5 9.5T100-707v434q31-14 70.5-20.5T248-300Zm264 50q50-25 98-37.5T712-300q38 0 78.5 6t69.5 16v-429q-34-17-71.82-25-37.82-8-76.18-8-54 0-104.5 16.5T512-677v427Zm-44.5 77.5Q461-174 456-178q-47-29-99.85-45-52.84-16-108.15-16-36.54 0-71.77 9T106-208q-23.1 11-44.55-3Q40-225 40-251v-463q0-15 7-27.5T68-761q42-20 87.39-29.5 45.4-9.5 92.61-9.5 63 0 122.5 17T482-731q51-35 109.5-52T712-800q46.87 0 91.93 9.5Q849-781 891-761q14 7 21.5 19.5T920-714v463q0 27.89-22.5 42.45Q875-194 853-208q-34-14-69.23-22.5Q748.54-239 712-239q-54.27 0-106.14 16Q554-207 508-178q-5 4-11.5 5.5T482-171q-8 0-14.5-1.5ZM276-489Zm284-119q0-5.52 4.02-11.34 4.03-5.82 8.98-7.66 30-11 61.34-17 31.33-6 65.91-6 21.61 0 42.68 2.5T784-640q6 2 11 7.4 5 5.39 5 12.13 0 11.47-7.5 17.47-7.5 6-18.5 3-16.8-5-35.4-7.5Q720-610 700-610q-29 0-56 5.5T591-588q-14 5-22.5-.5T560-608Zm0 220q0-5.81 4.02-11.94 4.03-6.12 8.98-8.06 30-11 61.34-16.5 31.33-5.5 65.91-5.5 21.61 0 42.68 2.5T784-420q6 2 11 7.4 5 5.39 5 12.13 0 11.47-7.5 17.47-7.5 6-18.5 3-16.8-5-35.4-7.5Q720-390 700-390q-29 0-56 5t-53 16q-14 5-22.5 0t-8.5-19Zm0-110q0-5.52 4.02-11.34 4.03-5.82 8.98-7.66 30-11 61.34-17 31.33-6 65.91-6 21.61 0 42.68 2.5T784-530q6 2 11 7.4 5 5.39 5 12.13 0 11.47-7.5 17.47-7.5 6-18.5 3-16.8-5-35.4-7.5Q720-500 700-500q-29 0-56 5.5T591-478q-14 5-22.5-.5T560-498Z"/></symbol>
+<symbol id="m-remove" viewBox="0 -960 960 960"><path d="M230-450q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h500q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H230Z"/></symbol>
+<symbol id="m-star_fill" viewBox="0 -960 960 960"><path d="M480-269 294-157q-8 5-17 4.5t-16-5.5q-7-5-10.5-13t-1.5-18l49-212-164-143q-8-7-9.5-15.5t.5-16.5q2-8 9-13.5t17-6.5l217-19 84-200q4-9 12-13.5t16-4.5q8 0 16 4.5t12 13.5l84 200 217 19q10 1 17 6.5t9 13.5q2 8 .5 16.5T826-544L662-401l49 212q2 10-1.5 18T699-158q-7 5-16 5.5t-17-4.5L480-269Z"/></symbol>
+<symbol id="m-arrow_forward" viewBox="0 -960 960 960"><path d="M686-450H190q-13 0-21.5-8.5T160-480q0-13 8.5-21.5T190-510h496L459-737q-9-9-9-21t9-21q9-9 21-9t21 9l278 278q5 5 7 10t2 11q0 6-2 11t-7 10L501-181q-9 9-21 9t-21-9q-9-9-9-21t9-21l227-227Z"/></symbol>
+<symbol id="m-chevron_left" viewBox="0 -960 960 960"><path d="m406-481 177 177q9 9 8.5 21t-9.5 21q-9 9-21.5 9t-21.5-9L341-460q-5-5-7-10t-2-11q0-6 2-11t7-10l199-199q9-9 21.5-9t21.5 9q9 9 9 21.5t-9 21.5L406-481Z"/></symbol>
+<symbol id="m-chevron_right" viewBox="0 -960 960 960"><path d="M530-481 353-658q-9-9-8.5-21t9.5-21q9-9 21.5-9t21.5 9l198 198q5 5 7 10t2 11q0 6-2 11t-7 10L396-261q-9 9-21 8.5t-21-9.5q-9-9-9-21.5t9-21.5l176-176Z"/></symbol>
+<symbol id="m-arrow_back" viewBox="0 -960 960 960"><path d="m274-450 227 227q9 9 9 21t-9 21q-9 9-21 9t-21-9L181-459q-5-5-7-10t-2-11q0-6 2-11t7-10l278-278q9-9 21-9t21 9q9 9 9 21t-9 21L274-510h496q13 0 21.5 8.5T800-480q0 13-8.5 21.5T770-450H274Z"/></symbol>
 
   </defs>
 </svg>
@@ -281,7 +299,7 @@
                   <button type="button" class="u2-row" id="btnBoard"><svg aria-hidden="true"><use href="#m-trophy"/></svg><span><b>Leaderboard</b><small>Every player and bot, ranked</small></span></button>
                   <button type="button" class="u2-row" id="btnTut"><svg aria-hidden="true"><use href="#m-school"/></svg><span><b>Tutorial</b><small>Learn the rules in a guided round</small></span></button>
                   <button type="button" class="u2-row" id="btnNews"><svg aria-hidden="true"><use href="#m-campaign"/></svg><span><b>What's new</b><small id="u2Ver"></small></span></button>
-                  <button type="button" class="u2-row" data-go="settings"><svg aria-hidden="true"><use href="#m-settings"/></svg><span><b>Settings</b><small>Language, sound, effects and comfort</small></span></button>
+                  <button type="button" class="u2-row" data-go="settings"><svg aria-hidden="true"><use href="#m-settings"/></svg><span><b>Settings</b><small>Language, cards, tables, sound and notifications</small></span></button>
                   <button type="button" class="u2-row hidden" id="btnTrain"><svg aria-hidden="true"><use href="#m-science"/></svg><span><b>Bot training</b><small>Watch the bots play and mark their moves</small></span></button>
                 </div>
               </section>
@@ -293,7 +311,7 @@
 
         <!-- step 1½: how you and your table look — shown once to each player; Customize opens it again -->
         <div id="lb-look" class="lb-card hidden">
-          <div class="lb-row-head"><button class="lb-back" data-lookback>‹ Back</button><h2>Make it yours</h2></div>
+          <div class="lb-row-head"><button class="lb-back" data-lookback>Back</button><h2>Make it yours</h2></div>
           <div class="lb-cols">
             <div class="lb-col look-you">
               <div class="lb-label">Ready-made avatars</div>
@@ -316,9 +334,13 @@
               </div>
             </div>
             <div class="lb-col look-table">
-              <div class="lb-label">Table colour and pattern</div>
+              <div id="tablePrev" class="table-prev" aria-hidden="true"></div>
+              <div class="lb-label">Table colour</div>
               <div id="feltRow" class="felt-row" role="listbox" aria-label="Table colour"></div>
               <p id="feltName" class="felt-name"></p>
+              <div class="lb-label">Table pattern</div>
+              <div id="patRow" class="felt-row" role="listbox" aria-label="Table pattern"></div>
+              <p id="patName" class="felt-name"></p>
               <div class="lb-label">Menu accent</div>
               <div id="accentRow" class="felt-row accent-row" role="listbox" aria-label="Menu accent"></div>
               <p id="accentName" class="felt-name"></p>
@@ -337,26 +359,26 @@
 
         <!-- (v0.18) the public games waiting for players: Hokm, Trix and (v0.27) Check, five a page each -->
         <div id="lb-browse" class="lb-card hidden">
-          <div class="lb-row-head"><button class="lb-back" data-back>‹ Back</button><h2>Join Online Game</h2><button id="btnBrowseRefresh" class="pill-btn br-refresh" data-tip="Refresh" data-desc="Look for public games again.">↻</button></div>
+          <div class="lb-row-head"><button class="lb-back" data-back>Back</button><h2>Join online game</h2><button id="btnBrowseRefresh" class="pill-btn br-refresh" data-tip="Refresh" data-desc="Look for public games again."><svg class="u2-i" aria-hidden="true"><use href="#m-refresh"/></svg></button></div>
           <div class="br-filters" id="brFilters">
             <label><span>Players</span><select id="brfPlayers"><option value="">Any</option><option value="3">3 players</option><option value="4">4 players</option><option value="5">5 players</option><option value="6">6 players</option><option value="7">7 players</option><option value="8">8 players</option><option value="solo">Trix solo</option><option value="teams">Trix teams</option></select></label>
             <label><span>Mode</span><select id="brfMode"><option value="">Any</option><option value="standard">Standard</option><option value="fixed">Fixed</option><option value="k13">13-card</option><option value="complex">Complex</option><option value="five">5 Contracts</option></select></label>
-            <label><span>Format</span><select id="brfFormat"><option value="">Any</option><option value="quick">Quick Game</option><option value="session">Match</option></select></label>
+            <label><span>Format</span><select id="brfFormat"><option value="">Any</option><option value="quick">Quick game</option><option value="session">Match</option></select></label>
             <label><span>Illegal moves</span><select id="brfStrict"><option value="">Any</option><option value="0">Allowed</option><option value="1">Not allowed</option></select></label>
           </div>
           <div class="br-halves">
-            <section class="br-half" data-g="hokm"><header><h3>Hokm</h3><div class="br-pager"><button data-p="-1" aria-label="Previous page">‹</button><span class="br-page">1 / 1</span><button data-p="1" aria-label="Next page">›</button></div></header><div class="br-list"></div></section>
-            <section class="br-half" data-g="trix"><header><h3>Trix</h3><div class="br-pager"><button data-p="-1" aria-label="Previous page">‹</button><span class="br-page">1 / 1</span><button data-p="1" aria-label="Next page">›</button></div></header><div class="br-list"></div></section>
-            <section class="br-half" data-g="check"><header><h3>Check</h3><div class="br-pager"><button data-p="-1" aria-label="Previous page">‹</button><span class="br-page">1 / 1</span><button data-p="1" aria-label="Next page">›</button></div></header><div class="br-list"></div></section>
+            <section class="br-half" data-g="hokm"><header><h3>Hokm</h3><div class="br-pager"><button data-p="-1" aria-label="Previous page"><svg class="u2-i" aria-hidden="true"><use href="#m-chevron_left"/></svg></button><span class="br-page">1 / 1</span><button data-p="1" aria-label="Next page"><svg class="u2-i" aria-hidden="true"><use href="#m-chevron_right"/></svg></button></div></header><div class="br-list"></div></section>
+            <section class="br-half" data-g="trix"><header><h3>Trix</h3><div class="br-pager"><button data-p="-1" aria-label="Previous page"><svg class="u2-i" aria-hidden="true"><use href="#m-chevron_left"/></svg></button><span class="br-page">1 / 1</span><button data-p="1" aria-label="Next page"><svg class="u2-i" aria-hidden="true"><use href="#m-chevron_right"/></svg></button></div></header><div class="br-list"></div></section>
+            <section class="br-half" data-g="check"><header><h3>Check</h3><div class="br-pager"><button data-p="-1" aria-label="Previous page"><svg class="u2-i" aria-hidden="true"><use href="#m-chevron_left"/></svg></button><span class="br-page">1 / 1</span><button data-p="1" aria-label="Next page"><svg class="u2-i" aria-hidden="true"><use href="#m-chevron_right"/></svg></button></div></header><div class="br-list"></div></section>
           </div>
           <p id="browseStatus" class="net-status"></p>
         </div>
 
         <!-- step 2: the game's settings (offline, or a table to host) — or the code of a table to join. The table itself is the lobby. -->
         <div id="lb-setup" class="lb-card hidden">
-          <div class="lb-row-head"><button class="lb-back" data-back>‹ Back</button><h2 id="setupTitle">Offline Game</h2></div>
+          <div class="lb-row-head"><button class="lb-back" data-back>Back</button><h2 id="setupTitle">Offline game</h2></div>
           <div id="joinBox" class="join-box hidden">
-            <label class="lb-label" for="inpCode">Host's Match Code</label>
+            <label class="lb-label" for="inpCode">Host's Match code</label>
             <div class="join-line"><input id="inpCode" class="lb-input code-input" maxlength="8" placeholder="e.g. K7Q2XM" spellcheck="false" autocomplete="off" autocapitalize="characters"><button id="btnJoin" class="gold-btn">Join</button></div>
             <p id="joinStatus" class="net-status"></p>
           </div>
@@ -364,13 +386,15 @@
           <div id="settingsBox" class="settings">
             <div id="hostRows" class="host-rows hidden">
               <div class="presets" id="presetsM"></div>
-              <div class="set-row"><span class="set-lab">Who can join</span><div class="seg" id="segPublic"><button data-v="0" class="on" data-tip="Private" data-desc="Only players with your Match Code can join. Bots keep the other seats until friends take them.">Private</button><button data-v="1" data-tip="Public" data-desc="Your game is listed under Join Online Game for anyone to join.">Public</button></div></div>
+              <div class="set-row"><span class="set-lab">Who can join</span><div class="seg" id="segPublic"><button data-v="0" class="on" data-tip="Private" data-desc="Only players with your Match code can join. Bots keep the other seats until friends take them.">Private</button><button data-v="1" data-tip="Public" data-desc="Your game is listed under Join online game for anyone to join.">Public</button></div></div>
               <div class="set-row" id="rowPubBots"><span class="set-lab">Bot fill</span><div class="seg" id="segPubBots"><button data-v="0" class="on" data-tip="Bot fill: Off" data-desc="The game starts once every seat is taken by a player." data-ar="مطفي">Off</button><button data-v="1" data-tip="Bot fill: On" data-desc="You can start whenever you like; bots take any seats still open." data-ar="شغّال">On</button></div></div>
               <div class="set-row"><span class="set-lab">Friend invites</span><div class="seg" id="segInvites"><button data-v="0" data-tip="Not allowed" data-desc="Only you can bring players in." data-ar="ممنوعة">Not allowed</button><button data-v="1" class="on" data-tip="Allowed" data-desc="Players at your table may invite their friends to join it.">Allowed</button></div></div>
               <div class="set-row"><span class="set-lab">Private messages</span><div class="seg" id="segPm"><button data-v="0" data-tip="Private messages: not allowed" data-desc="At this table everything written is read by everyone." data-ar="ممنوعة">Not allowed</button><button data-v="1" class="on" data-tip="Private messages: allowed" data-desc="Two people at the table may write to each other alone." data-ar="مسموحة">Allowed</button></div></div>
             </div>
             <div id="offRows" class="host-rows hidden">
               <div class="set-row"><span class="set-lab">Friends can watch</span><div class="seg" id="segWatch"><button data-v="0" class="on" data-tip="Friends can watch: Off" data-desc="Nobody else sees this game.">Off</button><button data-v="1" data-tip="Friends can watch: On" data-desc="Your friends see this game in their Friends list and can watch it while you play. You need to be signed in and online.">On</button></div></div>
+              <div class="set-row"><span class="set-lab">Action timers</span><div class="seg" id="segTimers"><button data-v="0" class="on" data-tip="Action timers: Off" data-desc="The game never plays a card for you: take all the time you like.">Off</button><button data-v="1" data-tip="Action timers: On" data-desc="You have as long for each move as in an online game. When the time is up, the game plays for you.">On</button></div></div>
+              <div class="set-row"><span class="set-lab">Bot speed</span><div class="seg" id="segSpeed"><button data-v="fast" data-tip="Bot speed: Fast" data-desc="The bots think less. The deal, the cards and the results always move at the same speed.">Fast</button><button data-v="normal" class="on" data-tip="Bot speed: Normal" data-desc="The bots think as long as they always have.">Normal</button><button data-v="relaxed" data-tip="Bot speed: Relaxed" data-desc="The bots think a little longer. The deal, the cards and the results always move at the same speed.">Relaxed</button></div></div>
             </div>
             <div class="game-tabs" id="gameTabs" role="tablist" aria-label="Game"><button role="tab" data-g="hokm" class="on" aria-selected="true">Hokm</button><button role="tab" data-g="trix" aria-selected="false" data-tip="Trix" data-desc="Four players, four Kingdoms, five contracts: King of Hearts, Queens, Diamonds, Collections and Trix. The highest total wins.">Trix</button><button role="tab" data-g="check" aria-selected="false" data-tip="Check" data-desc="Three to ten players, everyone for themselves: four cards face down each, and the lowest total wins the round. Remember your cards, burn what matches, and say Check when you think you are lowest.">Check</button></div>
             <div class="tab-stack">
@@ -378,7 +402,7 @@
             <div class="tab-pane" id="paneHokm" role="tabpanel">
             <div class="set-row"><span class="set-lab">Players</span><div class="seg" id="segPlayers"><button data-v="4" class="on">4 players, 2 v 2</button><button data-v="6">6 players, 3 v 3</button></div></div>
             <div class="set-row"><span class="set-lab">Game mode</span><div class="seg" id="segVariant"><button data-v="standard" class="on" data-tip="Standard Hokm" data-desc="Nine cards each. Everyone bids, and the highest bidder — the Donald — names the Trump.">Standard</button><button data-v="fixed" data-tip="Fixed Hokm" data-desc="The same game, but Spades are always Trump — everyone bids knowing it.">Fixed</button><button data-v="k13" data-tip="13-card Hokm" data-desc="Four players, 13 cards each, no Jokers and no bidding: the player to the Dealer&#39;s right is the Donald, names the Trump after seeing only 4 cards, and must win 7 tricks. Dealer and Donald move on every round.">13-card</button></div></div>
-            <div class="set-row"><span class="set-lab">Format</span><div class="seg" id="segMode"><button data-v="quick" class="on" data-tip="Quick Game" data-desc="A single Game.">Quick Game</button><button data-v="session" data-tip="Match" data-desc="Several Games in a row: the first team to win the chosen number of Games takes the Match.">Match</button></div></div>
+            <div class="set-row"><span class="set-lab">Format</span><div class="seg" id="segMode"><button data-v="quick" class="on" data-tip="Quick game" data-desc="A single Game.">Quick game</button><button data-v="session" data-tip="Match" data-desc="Several Games in a row: the first team to win the chosen number of Games takes the Match.">Match</button></div></div>
             <div class="set-row" id="rowGames"><span class="set-lab">Games to win the Match</span><div class="seg" id="segGames"><button data-v="3">3</button><button data-v="4" class="on">4</button><button data-v="5">5</button></div></div>
             <div class="set-row"><span class="set-lab">Winning score</span><div class="seg" id="segTarget"><button data-v="26">26</button><button data-v="52" class="on">52</button><button data-v="76">76</button><button data-v="102">102</button></div></div>
             <div class="set-row"><span class="set-lab">Bawen (Clean Sweep)</span><div class="seg" id="segBawen"><button data-v="8" class="on" data-tip="Bawen: every trick but one" data-desc="A team that raises its bid to a Bawen (Clean Sweep) must win every trick but one.">8 tricks</button><button data-v="9" data-tip="Bawen: every trick" data-desc="A team that raises its bid to a Bawen (Clean Sweep) must win every trick: the first one it loses breaks it.">9 tricks</button></div></div>
@@ -390,7 +414,7 @@
             <div class="tab-pane off" id="paneTrix" role="tabpanel">
             <div class="set-row"><span class="set-lab">Players</span><div class="seg" id="segTrixTeams"><button data-v="0" class="on" data-tip="Solo" data-desc="Four players, each with a total of their own. The highest total wins.">Solo</button><button data-v="1" data-tip="Teams 2v2" data-desc="The players opposite each other are partners and their points are added together. In Trix, every 2 still in hand is shown once everyone has had a turn.">Teams 2v2</button></div></div>
             <div class="set-row"><span class="set-lab">Contracts</span><div class="seg" id="segTrixComplex"><button data-v="1" class="on" data-tip="Complex" data-desc="King of Hearts, Queens, Diamonds and Collections are played as one contract, everything counting at once. A Kingdom is then two deals: Complex and Trix. Harder, and much quicker.">Complex</button><button data-v="0" data-tip="Five contracts" data-desc="Every Kingdom is five deals: King of Hearts, Queens, Diamonds, Collections and Trix, each once.">Five contracts</button></div></div>
-            <div class="set-row"><span class="set-lab">Doubling</span><div class="seg" id="segTrixDoubling"><button data-v="0" class="on" data-tip="No Doubling" data-desc="The King of Hearts costs 75 and a Queen 25, whoever holds them." data-ar="مطفي">Off</button><button data-v="1" data-tip="Doubling" data-desc="Before the first card, whoever holds the King of Hearts or a Queen may show it: it then costs double to take, and pays its plain value to the one who showed it." data-ar="شغّال">On</button></div></div>
+            <div class="set-row"><span class="set-lab">Doubling</span><div class="seg" id="segTrixDoubling"><button data-v="0" class="on" data-tip="No doubling" data-desc="The King of Hearts costs 75 and a Queen 25, whoever holds them." data-ar="مطفي">Off</button><button data-v="1" data-tip="Doubling" data-desc="Before the first card, whoever holds the King of Hearts or a Queen may show it: it then costs double to take, and pays its plain value to the one who showed it." data-ar="شغّال">On</button></div></div>
             <div class="set-row"><span class="set-lab">Illegal moves</span><div class="seg" id="segTrixStrict"><button data-v="0" data-tip="Not allowed" data-desc="Everyone must follow suit, and nobody may pass while holding a card that fits. There is nothing to challenge.">Not allowed</button><button data-v="1" class="on" data-tip="Allowed" data-desc="A card of another suit may be played while you still hold the suit led, and a pass may be made while holding a card that fits. Either stands unless someone challenges it.">Allowed</button></div></div>
             <div class="set-row"><span class="set-lab">Blind card</span><div class="seg" id="segTrixBlind"><button data-v="0" class="on" data-tip="Blind card: Off" data-desc="Cards are played face up, as usual." data-ar="مطفي">Off</button><button data-v="1" data-tip="Blind card: On" data-desc="In King of Hearts, Queens, Diamonds and Collections every card is played face down, the lead too. When the last card is in, they are all turned over together and the collection goes to whoever took it. Trix itself is played face up." data-ar="شغّال">On</button></div></div>
             <div class="tx-sum" id="trixNote" aria-live="polite"></div>
@@ -407,7 +431,7 @@
           </div>
           </div>
           <!-- (v0.28.2) a hosted game: its settings one at a time, and all of them together at the end -->
-          <div id="wiz" class="wiz hidden"></div>
+          <div id="wizHome"><div id="wiz" class="wiz hidden"></div></div>
           <p id="setupStatus" class="net-status"></p>
           <div id="wizKeep" class="wz-keep hidden"></div>
           <button id="wizNext" class="gold-btn big hidden">Next</button>
@@ -431,13 +455,13 @@
         <div id="lobbyBanner" role="group" aria-label="Table">
           <div class="lbn-head"><b id="lobbyTitle">Your table</b><small id="lobbyMode"></small></div>
           <div id="hostBox" class="code-box hidden">
-            <span class="code-lab">Match Code</span><span id="codeText" class="code-text" data-noi18n data-tip="Match Code" data-desc="Friends type this code in Join Online Table to sit at your table.">······</span>
+            <span class="code-lab">Match code</span><span id="codeText" class="code-text" data-noi18n data-tip="Match code" data-desc="Friends type this code in Join online table to sit at your table.">······</span>
             <div class="code-btns"><button id="btnCopyCode" class="pill-btn"><svg><use href="#i-copy"/></svg>Copy code</button><button id="btnCopyLink" class="pill-btn"><svg><use href="#i-link"/></svg>Invite link</button><button id="btnInviteFr" class="pill-btn hidden" data-tip="Invite friends" data-desc="Send an invite to friends of yours: it reaches them in the game, and by email if they don't answer within 3 minutes."><svg class="u2-i" aria-hidden="true"><use href="#m-person_add"/></svg>Invite friends</button></div>
           </div>
           <p id="netStatus" class="net-status"></p>
           <p id="lobbyHint" class="lobby-hint hidden"></p>
           <div class="lbn-btns">
-            <button id="btnLobbyStart" class="gold-btn big">Start Game</button>
+            <button id="btnLobbyStart" class="gold-btn big">Start game</button>
             <button id="btnReady" class="gold-btn big ready-btn hidden">I'm ready</button>
             <button id="btnLobbySettings" class="pill-btn" data-tip="Table settings" data-desc="Players, game mode, format, winning score and bot skill."><svg class="u2-i" aria-hidden="true"><use href="#m-settings"/></svg>Table settings</button>
             <button id="btnAddBot" class="pill-btn hidden" data-tip="Add a bot" data-desc="One more bot sits down. Take one away with the ✕ on its card."><svg class="u2-i" aria-hidden="true"><use href="#m-smart_toy"/></svg>Add a bot</button>
@@ -462,12 +486,12 @@
       <div id="icons">
         <button class="icon-btn" id="btnRules" aria-label="Rules" data-tip="Rules" data-desc="The full rulebook of Emirati Hokm."><svg><use href="#i-rules"/></svg></button>
         <button class="icon-btn" id="btnMute" aria-label="Toggle sound" data-tip="Sound" data-desc="Turn the sound effects on or off."><svg><use href="#i-sound"/></svg></button>
-        <button class="icon-btn" id="btnMenu" aria-label="Settings" data-tip="Settings" data-desc="Your profile, the players, table colour, card decks and comfort settings — and leaving the table. The host can also pause, switch teams, replace bots, remove players and end the game here."><svg><use href="#i-menu"/></svg></button>
+        <button class="icon-btn" id="btnMenu" aria-label="Settings" data-tip="Settings" data-desc="This game and its players, your profile, cards, tables and sound — and leaving the table. The host can also pause, switch teams, replace bots, remove players and end the game here."><svg><use href="#i-menu"/></svg></button>
       </div>
       <div id="icons2"><button class="icon-btn hidden" id="btnCoachLog" aria-label="Coach" data-tip="Coach" data-desc="Every critique from your coach this game."><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" d="M2 9.5L12 4.5L22 9.5L12 14.5Z M6 11.5V16.5C9 19 15 19 18 16.5V11.5 M22 9.5V14"/></svg></button><button class="icon-btn hidden" id="btnChat" aria-label="Chat" data-tip="Chat" data-desc="Talk to the table, or to one person in private: messages, replies, reactions, quick phrases and emoji."><svg><use href="#i-chat"/></svg><span id="chatBadge" class="badge hidden">0</span></button><button class="icon-btn hidden" id="btnPause" aria-label="Pause the game" data-tip="Pause" data-desc="Only the host has this button. It stops the game for everyone — timers and bots too — and turns every card face down until the host resumes."><svg><use href="#i-pause"/></svg></button></div>
-      <button id="btnCS" class="corner-btn cs hidden" data-tip="Bawen (Clean Sweep)" data-desc="Raise your bid to a Bawen. Make it and your team wins the Game on the spot; miss it and your team loses the Game on the spot. No points change hands. Only on a bid under 8, early in the round, while the opponents have no trick.">✦ Bawen (Clean Sweep)</button>
-      <button id="btnForfeit" class="corner-btn ff hidden" data-tip="Forfeit" data-desc="Concede this round for your team: the Donald's bid is scored as made and everyone's remaining cards are shown.">🏳 Forfeit</button>
-      <button id="btnChal" class="corner-btn chal hidden" data-tip="Challenge Ruff" data-desc="Accuse an opponent of playing off-suit while still holding the lead suit. Guilty: your team +18. Innocent: their team +18.">⚖️ Challenge Ruff</button>
+      <button id="btnCS" class="corner-btn cs hidden" data-tip="Bawen (Clean Sweep)" data-desc="Raise your bid to a Bawen. Make it and your team wins the Game on the spot; miss it and your team loses the Game on the spot. No points change hands. Only on a bid under 8, early in the round, while the opponents have no trick."><svg class="u2-i" aria-hidden="true"><use href="#m-sweep"/></svg>Bawen (Clean Sweep)</button>
+      <button id="btnForfeit" class="corner-btn ff hidden" data-tip="Forfeit" data-desc="Concede this round for your team: the Donald's bid is scored as made and everyone's remaining cards are shown."><svg class="u2-i" aria-hidden="true"><use href="#m-flag"/></svg>Forfeit</button>
+      <button id="btnChal" class="corner-btn chal hidden" data-tip="Challenge ruff" data-desc="Accuse an opponent of playing off-suit while still holding the lead suit. Guilty: your team +18. Innocent: their team +18."><svg class="u2-i" aria-hidden="true"><use href="#m-gavel"/></svg>Challenge ruff</button>
       <div id="center"></div>
       <div id="banner"></div>
       <button id="btnPass" class="pass-btn hidden" type="button" data-tip="Pass" data-desc="On your turn you lay a card that fits, or pass.">Pass</button>
@@ -475,13 +499,13 @@
       <div id="ckFly"></div>
       <div id="fx"></div>
       <div id="bubbles"></div>
-      <div id="spectRibbon" class="hidden"><span class="sr-t">👀 Watching this game · the host can give you a seat</span><span class="sr-t2">👀 Watching this game</span><span class="sr-t3">👀 Watching a friend's game with bots</span><button type="button" class="sr-ask" id="btnAskSeat">Ask to play</button></div>
+      <div id="spectRibbon" class="hidden"><span class="sr-t"><svg class="u2-i" aria-hidden="true"><use href="#m-visibility"/></svg>Watching this game · the host can give you a seat</span><span class="sr-t2"><svg class="u2-i" aria-hidden="true"><use href="#m-visibility"/></svg>Watching this game</span><span class="sr-t3"><svg class="u2-i" aria-hidden="true"><use href="#m-visibility"/></svg>Watching a friend's game with bots</span><button type="button" class="sr-ask" id="btnAskSeat">Ask to play</button></div>
       <div id="afkOverlay" class="hidden" role="alertdialog" aria-live="assertive"><b>You're away from the table</b><span class="afk-why">You missed three turns in a row, so a bot is playing your seat.</span><span class="afk-host">The host let a bot play your seat while you weren't answering.</span><button id="btnBack" class="gold-btn">I'm back</button></div>
-      <div id="pauseOverlay" class="hidden"><div class="po-box"><b>⏸ Game paused</b><span id="pauseWho"></span><small class="po-hint">You can still open Settings, sound and the rules from the buttons at the top.</small><button id="btnResume" class="gold-btn hidden">▶ Resume</button></div></div>
+      <div id="pauseOverlay" class="hidden"><div class="po-box"><b><svg class="u2-i" aria-hidden="true"><use href="#m-pause"/></svg>Game paused</b><span id="pauseWho"></span><small class="po-hint">You can still open Settings, sound and the rules from the buttons at the top.</small><button id="btnResume" class="gold-btn hidden"><svg class="u2-i" aria-hidden="true"><use href="#m-play_arrow"/></svg>Resume</button></div></div>
       <aside id="chatPanel" aria-label="Table chat"></aside>
       <div id="netAlert" class="hidden" role="alert"><b id="netAlertTitle"></b><span id="netAlertText"></span><button id="netAlertOk" class="pill-btn">OK</button></div>
       <div id="relPop" class="hidden" role="status"></div>
-      <div id="matchStart" class="hidden" role="status"><i class="ms-rule"></i><b>Begin Match</b><i class="ms-rule"></i></div>
+      <div id="matchStart" class="hidden" role="status"></div>
       <div id="netOverlay" class="hidden" role="alertdialog"><div class="no-box"><div class="spin"></div><b id="netTitle">Reconnecting…</b><span id="netText"></span><p id="netHold" class="net-hold hidden"><span class="nh-run"><span>Your seat is kept for</span> <b id="netHoldN" class="ar-num" data-noi18n="1">60</b> <span>more seconds</span></span><span class="nh-out">Your seat has gone to someone else by now. You can still go back and watch.</span></p><div class="btn-row"><button id="netRetry" class="gold-btn">Try again</button><button id="netLeave" class="ghost-btn">Leave table</button></div></div></div>
     </div>
   </section>
