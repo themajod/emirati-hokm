@@ -1,6 +1,6 @@
-# Emirati Hokm v0.28.9
+# Emirati Hokm v0.29
 
-Emirati Majlis card games: Hokm for four or six players, Trix for four, and Check for three to eight.
+Emirati Majlis card games: Hokm for four or six players, Trix for four, and Check for three to ten.
 
 - `public/` — the game itself (a static page)
 - `worker/index.js` — the game's server: every online table is one Cloudflare Durable Object
