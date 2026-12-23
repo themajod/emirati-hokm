@@ -1,6 +1,6 @@
-/* Emirati Hokm v0.28.2 — offline cache */
-const CACHE = 'eh-v0.28.2-2eb1cf1f93';
-const FILES = ["./","js/lang.js?v=c4fdafb04f","js/engine.js?v=d281f9f471","js/art.js?v=b810dddc98","js/audio.js?v=2f6ab3f1de","js/ui.js?v=779e3649a8","js/fx.js?v=14cdfa792e","js/app.js?v=49573d9ed5","config.js","css/hokm.css?v=b0bb84d36c","fonts/OFL.txt","fonts/readex-pro-arabic-wght-normal.woff2","fonts/readex-pro-latin-ext-wght-normal.woff2","fonts/readex-pro-latin-wght-normal.woff2","icons/icon.svg","icons/icon-192.png","icons/icon-512.png","icons/apple-touch-icon.png","favicon.ico","apple-touch-icon.png","manifest.webmanifest","404.html"];
+/* Emirati Hokm v0.28.3 — offline cache */
+const CACHE = 'eh-v0.28.3-c23e32fb64';
+const FILES = ["./","js/lang.js?v=400b1a4269","js/engine.js?v=0ca3d8deae","js/art.js?v=b810dddc98","js/audio.js?v=2f6ab3f1de","js/ui.js?v=d37a1db55d","js/fx.js?v=14cdfa792e","js/app.js?v=2c981f1d01","config.js","css/hokm.css?v=4171c3e176","fonts/OFL.txt","fonts/readex-pro-arabic-wght-normal.woff2","fonts/readex-pro-latin-ext-wght-normal.woff2","fonts/readex-pro-latin-wght-normal.woff2","icons/icon.svg","icons/icon-192.png","icons/icon-512.png","icons/apple-touch-icon.png","favicon.ico","apple-touch-icon.png","manifest.webmanifest","404.html"];
 /* (v0.28) a file is kept only if it is the very one this version was built with (its address carries the first letters of
    its SHA-256): while a deploy is still spreading, an older file under a new address is refused — the whole install then
    fails, the version before stays in charge, and the browser tries again later */
