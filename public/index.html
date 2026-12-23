@@ -7,7 +7,7 @@
 <meta property="og:description" content="Emirati Majlis card games: Hokm for 4 or 6 players, Trix for 4, and Check for 3 to 8. Play with friends online, or against smart bots offline.">
 <meta property="og:url" content="https://emiratihokm.app/"><meta property="og:image" content="https://emiratihokm.app/icons/icon-512.png"><meta name="twitter:card" content="summary">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml"><link rel="icon" href="favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest">
-<title>Emirati Hokm v0.29</title>
+<title>Emirati Hokm v0.30</title>
 <script>(function () {
   var HOME = "https://emiratihokm.app", d = document.documentElement;
   function b64(s) { return btoa(unescape(encodeURIComponent(s))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
@@ -43,8 +43,8 @@
   if (/^https?:$/.test(location.protocol)) { var s = document.createElement('style'); s.textContent = "@font-face { font-family: \"Readex Pro\"; font-style: normal; font-display: swap; font-weight: 160 700; src: url(fonts/readex-pro-latin-wght-normal.woff2) format(\"woff2\"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; } @font-face { font-family: \"Readex Pro\"; font-style: normal; font-display: swap; font-weight: 160 700; src: url(fonts/readex-pro-latin-ext-wght-normal.woff2) format(\"woff2\"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; } @font-face { font-family: \"Readex Pro\"; font-style: normal; font-display: swap; font-weight: 160 700; src: url(fonts/readex-pro-arabic-wght-normal.woff2) format(\"woff2\"); unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC; }"; document.head.appendChild(s);
     var l = document.createElement('link'); l.rel = 'preload'; l.as = 'font'; l.type = 'font/woff2'; l.crossOrigin = 'anonymous'; l.href = 'fonts/readex-pro-latin-wght-normal.woff2'; document.head.appendChild(l); }
 })();</script>
-<link rel="stylesheet" href="css/hokm.css?v=d68087b92b">
-<script>(function () { var E = self.__EXP = {"lang":"5c594bdb37","engine":"6f784966f3","art":"8f50b6d779","audio":"bc26455758","ui":"caad5a7697","fx":"e20ea5c938","app":"6771a64a12","css":"586ec43a22"}, n = 0, on = false; try { n = +sessionStorage.getItem('eh_mix') || 0; } catch (e) { }
+<link rel="stylesheet" href="css/hokm.css?v=6cf82d98e2">
+<script>(function () { var E = self.__EXP = {"lang":"c3c70bab71","engine":"8ed0944986","art":"8f50b6d779","audio":"5822641df0","ui":"dc86091a59","fx":"e20ea5c938","app":"06f937cb27","css":"9ac5eec185"}, n = 0, on = false; try { n = +sessionStorage.getItem('eh_mix') || 0; } catch (e) { }
   self.__MIX = function (w) { if (on) return; on = true; console.warn('mixed versions: ' + w); if (n >= 6 || !/^https?:$/.test(location.protocol)) return; try { sessionStorage.setItem('eh_mix', n + 1); } catch (e) { }
     var us = [].map.call(document.querySelectorAll('script[src*="?v="], link[href*="hokm.css"]'), function (x) { return x.src || x.href; });
     setTimeout(function () { var go = function () { location.reload(); }; var del = self.caches ? caches.keys().then(function (k) { return Promise.all(k.filter(function (x) { return /^eh-/.test(x); }).map(function (x) { return caches.open(x).then(function (c) { return Promise.all(us.map(function (u) { return c.delete(u); })); }); })); }) : Promise.resolve();
@@ -52,13 +52,13 @@
   addEventListener('DOMContentLoaded', function () { var G = self.__GOT || {}, c = getComputedStyle(document.documentElement).getPropertyValue('--build').trim(); for (var k in E) if (k !== 'css' && !G[k]) return self.__MIX(k); if (c && c !== E.css) return self.__MIX('css'); try { sessionStorage.removeItem('eh_mix'); } catch (e) { } });
 })();</script>
 <script defer src="config.js"></script>
-<script defer src="js/lang.js?v=850f936076"></script>
-<script defer src="js/engine.js?v=d363c0d47e"></script>
+<script defer src="js/lang.js?v=34c5d412e8"></script>
+<script defer src="js/engine.js?v=7373351f09"></script>
 <script defer src="js/art.js?v=83123a9462"></script>
-<script defer src="js/audio.js?v=076ddf3ba2"></script>
-<script defer src="js/ui.js?v=a79c436d1f"></script>
+<script defer src="js/audio.js?v=21c53304ef"></script>
+<script defer src="js/ui.js?v=7c77e7d2a7"></script>
 <script defer src="js/fx.js?v=e9a638b9cf"></script>
-<script defer src="js/app.js?v=50befd1601"></script>
+<script defer src="js/app.js?v=025b0986d6"></script>
 </head><body>
 <svg id="svgdefs" width="0" height="0" style="position:absolute;width:0;height:0" aria-hidden="true">
   <defs>
@@ -285,10 +285,11 @@
               <p class="u2-offline" id="u2Offline" role="status"><svg aria-hidden="true"><use href="#m-wifi_off"/></svg><span>You're offline. Games with bots, the tutorial and your avatar work as usual — online play comes back when you're connected.</span></p>
               <!-- (v0.27) the admin's announcement, while one stands and until the player closes it -->
               <div id="u2Ann" class="u2-annbox hidden"></div>
-              <!-- (v0.27) the big Play button: the game played last, one tap away — or, the first time, a game with bots.
-                   Then today's corner, then the other ways to play. -->
+              <!-- (v0.30) the big button is Quick Play: a game with other players, for what was chosen last (the button at its end
+                   changes that). Under it, smaller, the last game played with bots. Then today's corner and the other ways to play. -->
               <section class="u2-sec u2-playbig" aria-label="Play">
-                <button type="button" class="u2-play" id="btnPlayBig"><svg aria-hidden="true"><use href="#m-play_arrow"/></svg><span><b>Play</b><small id="u2PlaySub">With bots, no internet needed</small></span></button>
+                <div class="qp-big"><button type="button" class="u2-play" id="btnQuickPlay"><svg aria-hidden="true"><use href="#m-bolt"/></svg><span><b>Quick Play</b><small id="u2QpSub">Find players for a game now</small><em class="need-net">Needs internet</em></span></button><button type="button" class="qp-set hidden" id="btnQpSet" aria-label="Choose what to play" data-tip="Choose what to play"><svg aria-hidden="true"><use href="#m-tune"/></svg></button></div>
+                <button type="button" class="u2-row u2-again hidden" id="btnPlayBig"><svg aria-hidden="true"><use href="#m-replay"/></svg><span><b>Play again</b><small id="u2PlaySub"></small></span></button>
               </section>
               <!-- (v0.27) today: the daily challenge, the season, the next achievement — and friends who are online -->
               <section class="u2-sec u2-today" aria-labelledby="u2hToday">
@@ -389,12 +390,26 @@
           <p id="browseStatus" class="net-status"></p>
         </div>
 
+        <!-- (v0.30) Quick Play: the search — a table whose seats fill one by one, and the time left (07r_quick.js) -->
+        <div id="lb-quick" class="lb-card hidden">
+          <div class="lb-row-head"><button class="lb-back" id="btnQpBack">Back</button><h2>Quick Play</h2></div>
+          <p class="qp-line" id="qpLine"></p>
+          <div class="qp-stage" id="qpStage">
+            <div class="qp-table" id="qpTable"><i class="qp-weave" aria-hidden="true"></i></div>
+            <div class="qp-mid" role="timer"><svg class="qp-ringsvg" viewBox="0 0 120 120" aria-hidden="true"><circle class="bg" cx="60" cy="60" r="54" pathLength="100"/><circle class="fg" id="qpArc" cx="60" cy="60" r="54" pathLength="100"/></svg><b id="qpTime" data-noi18n></b><small id="qpCount"></small></div>
+            <div id="qpSeats"></div>
+          </div>
+          <div class="qp-words" role="status" aria-live="polite"><b id="qpSay"></b><small id="qpSub"></small></div>
+          <div class="btn-row qp-btns"><button type="button" class="pill-btn hidden" id="btnQpInvite"><svg class="u2-i" aria-hidden="true"><use href="#m-person_add"/></svg><span>Invite friends</span></button><button type="button" class="ghost-btn" id="btnQpStop">Stop searching</button></div>
+          <p class="qp-note">You can go back to the menu: the search goes on.</p>
+        </div>
+
         <!-- step 2: the game's settings (offline, or a table to host) — or the code of a table to join. The table itself is the lobby. -->
         <div id="lb-setup" class="lb-card hidden">
           <div class="lb-row-head"><button class="lb-back" data-back>Back</button><h2 id="setupTitle">Offline game</h2></div>
           <div id="joinBox" class="join-box hidden">
             <label class="lb-label" for="inpCode">Host's Match code</label>
-            <div class="join-line"><input id="inpCode" class="lb-input code-input" maxlength="8" placeholder="e.g. K7Q2XM" spellcheck="false" autocomplete="off" autocapitalize="characters"><button id="btnJoin" class="gold-btn">Join</button></div>
+            <div class="join-line"><textarea id="inpCode" class="lb-input code-input one" rows="1" maxlength="8" placeholder="e.g. K7Q2XM" spellcheck="false" autocomplete="off" autocapitalize="characters" enterkeyhint="go"></textarea><button id="btnJoin" class="gold-btn">Join</button></div>
             <p id="joinStatus" class="net-status"></p>
           </div>
           <div id="settingsHome">
@@ -526,7 +541,9 @@
   </section>
 
   <div id="modalRoot"></div>
+  <div id="qpVote" class="qp-vote" role="alertdialog" aria-label="Vote" hidden></div>
   <div id="toasts" aria-live="polite"></div>
+  <div id="qpBar" class="qp-bar" hidden></div>
   <div id="notes" class="notes" aria-live="polite"></div>
 </div>
 
