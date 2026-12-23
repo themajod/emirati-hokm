@@ -1,7 +1,11 @@
-/* Emirati Hokm v0.27.1 — offline cache */
-const CACHE = 'eh-v0.27.1-00e037cc81';
-const FILES = ["./","js/lang.js?v=4e6c3c65cf","js/engine.js?v=bae0246b0c","js/art.js?v=d098cc6f8e","js/audio.js?v=6701a2ab79","js/ui.js?v=d1fc7c85fa","js/fx.js?v=e79dc62e54","js/app.js?v=bb5d816348","config.js","css/hokm.css?v=21c838c14c","fonts/OFL.txt","fonts/readex-pro-arabic-wght-normal.woff2","fonts/readex-pro-latin-ext-wght-normal.woff2","fonts/readex-pro-latin-wght-normal.woff2","icons/icon.svg","icons/icon-192.png","icons/icon-512.png","icons/apple-touch-icon.png","favicon.ico","apple-touch-icon.png","manifest.webmanifest","404.html"];
-self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting())); });
+/* Emirati Hokm v0.28 — offline cache */
+const CACHE = 'eh-v0.28-7841ca3d63';
+const FILES = ["./","js/lang.js?v=5db40f0023","js/engine.js?v=2bc3bddf24","js/art.js?v=6f26303d3e","js/audio.js?v=c86544acbf","js/ui.js?v=7c604f9bc7","js/fx.js?v=14cdfa792e","js/app.js?v=422d97345e","config.js","css/hokm.css?v=3f403c57f4","fonts/OFL.txt","fonts/readex-pro-arabic-wght-normal.woff2","fonts/readex-pro-latin-ext-wght-normal.woff2","fonts/readex-pro-latin-wght-normal.woff2","icons/icon.svg","icons/icon-192.png","icons/icon-512.png","icons/apple-touch-icon.png","favicon.ico","apple-touch-icon.png","manifest.webmanifest","404.html"];
+/* (v0.28) a file is kept only if it is the very one this version was built with (its address carries the first letters of
+   its SHA-256): while a deploy is still spreading, an older file under a new address is refused — the whole install then
+   fails, the version before stays in charge, and the browser tries again later */
+const right = async (url, res) => { const v = /[?&]v=([0-9a-f]{10})/.exec(url); if (!v || !self.crypto || !crypto.subtle) return true; const d = new Uint8Array(await crypto.subtle.digest('SHA-256', await res.clone().arrayBuffer())); return [...d.slice(0, 5)].map(x => x.toString(16).padStart(2, '0')).join('') === v[1]; };
+self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => Promise.all(FILES.map(async f => { const res = await fetch(new Request(f, { cache: 'reload' })); if (!res.ok || !(await right(f, res))) throw new Error('not this version: ' + f); await c.put(f, res); }))).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('eh-') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 /* (v0.20) the network, but never for long: with a copy on the device, a connection that carries nothing (no signal, a
    Wi-Fi that wants its login page first) gives way to the copy after a moment instead of leaving the page blank */
@@ -23,7 +27,7 @@ self.addEventListener('fetch', e => {
   if (r.method !== 'GET' || u.origin !== location.origin || u.pathname.indexOf('/api/') >= 0) return;          // the game's server, the network library and anything from elsewhere go straight out
   if (u.pathname.endsWith('/config.js')) { e.respondWith(fresh(r, 'config.js', { cache: 'no-store' })); return; }      // the owner's settings: the newest copy when online
   if (r.mode === 'navigate') { e.respondWith(fresh(r, './')); return; }                                               // the page: fresh when online, the device's copy when not
-  e.respondWith(caches.match(r).then(hit => hit || fetch(r).then(res => { if (res.ok) { const c = res.clone(); caches.open(CACHE).then(ca => ca.put(r, c)); } return res; })));   // exact address: a new build never mixes with an old one
+  e.respondWith(caches.match(r).then(hit => hit || fetch(r).then(res => { if (res.ok) { const c = res.clone(); right(r.url, res).then(ok => { if (ok) caches.open(CACHE).then(ca => ca.put(r, c)); }, () => { }); } return res; })));   // exact address: a new build never mixes with an old one
 });
 /* (v0.27) notices from the game's server, shown while no page of the game is on the screen: an invite, your turn, a
    friend's request or message, a friend's new table, a season's end. A tap brings the game to the front (or opens

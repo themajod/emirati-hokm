@@ -7,7 +7,7 @@
 <meta property="og:description" content="Emirati Majlis card games: Hokm for 4 or 6 players, Trix for 4, and Check for 3 to 8. Play with friends online, or against smart bots offline.">
 <meta property="og:url" content="https://emiratihokm.app/"><meta property="og:image" content="https://emiratihokm.app/icons/icon-512.png"><meta name="twitter:card" content="summary">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml"><link rel="icon" href="favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest">
-<title>Emirati Hokm v0.27.1</title>
+<title>Emirati Hokm v0.28</title>
 <script>(function () {
   var HOME = "https://emiratihokm.app", d = document.documentElement;
   function b64(s) { return btoa(unescape(encodeURIComponent(s))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
@@ -43,15 +43,22 @@
   if (/^https?:$/.test(location.protocol)) { var s = document.createElement('style'); s.textContent = "@font-face { font-family: \"Readex Pro\"; font-style: normal; font-display: swap; font-weight: 160 700; src: url(fonts/readex-pro-latin-wght-normal.woff2) format(\"woff2\"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; } @font-face { font-family: \"Readex Pro\"; font-style: normal; font-display: swap; font-weight: 160 700; src: url(fonts/readex-pro-latin-ext-wght-normal.woff2) format(\"woff2\"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; } @font-face { font-family: \"Readex Pro\"; font-style: normal; font-display: swap; font-weight: 160 700; src: url(fonts/readex-pro-arabic-wght-normal.woff2) format(\"woff2\"); unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC; }"; document.head.appendChild(s);
     var l = document.createElement('link'); l.rel = 'preload'; l.as = 'font'; l.type = 'font/woff2'; l.crossOrigin = 'anonymous'; l.href = 'fonts/readex-pro-latin-wght-normal.woff2'; document.head.appendChild(l); }
 })();</script>
-<link rel="stylesheet" href="css/hokm.css?v=21c838c14c">
+<link rel="stylesheet" href="css/hokm.css?v=3f403c57f4">
+<script>(function () { var E = self.__EXP = {"lang":"9922f81959","engine":"8f31a2247c","art":"d098cc6f8e","audio":"b07458b1af","ui":"793b5fea8b","fx":"622c8b808d","app":"6802fe06f6","css":"63f8c83bb1"}, n = 0, on = false; try { n = +sessionStorage.getItem('eh_mix') || 0; } catch (e) { }
+  self.__MIX = function (w) { if (on) return; on = true; console.warn('mixed versions: ' + w); if (n >= 6 || !/^https?:$/.test(location.protocol)) return; try { sessionStorage.setItem('eh_mix', n + 1); } catch (e) { }
+    var us = [].map.call(document.querySelectorAll('script[src*="?v="], link[href*="hokm.css"]'), function (x) { return x.src || x.href; });
+    setTimeout(function () { var go = function () { location.reload(); }; var del = self.caches ? caches.keys().then(function (k) { return Promise.all(k.filter(function (x) { return /^eh-/.test(x); }).map(function (x) { return caches.open(x).then(function (c) { return Promise.all(us.map(function (u) { return c.delete(u); })); }); })); }) : Promise.resolve();
+      del.catch(function () { }).then(function () { return Promise.all(us.map(function (u) { return fetch(u, { cache: 'reload' }).catch(function () { }); })); }).then(go, go); }, 700 + n * 2500); };
+  addEventListener('DOMContentLoaded', function () { var G = self.__GOT || {}, c = getComputedStyle(document.documentElement).getPropertyValue('--build').trim(); for (var k in E) if (k !== 'css' && !G[k]) return self.__MIX(k); if (c && c !== E.css) return self.__MIX('css'); try { sessionStorage.removeItem('eh_mix'); } catch (e) { } });
+})();</script>
 <script defer src="config.js"></script>
-<script defer src="js/lang.js?v=4e6c3c65cf"></script>
-<script defer src="js/engine.js?v=bae0246b0c"></script>
-<script defer src="js/art.js?v=d098cc6f8e"></script>
-<script defer src="js/audio.js?v=6701a2ab79"></script>
-<script defer src="js/ui.js?v=d1fc7c85fa"></script>
-<script defer src="js/fx.js?v=e79dc62e54"></script>
-<script defer src="js/app.js?v=bb5d816348"></script>
+<script defer src="js/lang.js?v=5db40f0023"></script>
+<script defer src="js/engine.js?v=2bc3bddf24"></script>
+<script defer src="js/art.js?v=6f26303d3e"></script>
+<script defer src="js/audio.js?v=c86544acbf"></script>
+<script defer src="js/ui.js?v=7c604f9bc7"></script>
+<script defer src="js/fx.js?v=14cdfa792e"></script>
+<script defer src="js/app.js?v=422d97345e"></script>
 </head><body>
 <svg id="svgdefs" width="0" height="0" style="position:absolute;width:0;height:0" aria-hidden="true">
   <defs>
@@ -206,6 +213,10 @@
 <symbol id="m-delete" viewBox="0 0 24 24"><path d="M9.500 2.800h5a.85.85 0 0 1 0 1.700h-5a.85.85 0 0 1 0-1.700ZM4.300 6h15.400a.85.85 0 0 1 0 1.700h-.9l-.75 11.100a2.500 2.500 0 0 1-2.500 2.400h-7.100a2.500 2.500 0 0 1-2.500-2.400L5.200 7.700h-.9a.85.85 0 0 1 0-1.700Zm2.600 1.700.74 11a.8.8 0 0 0 .8.800h7.120a.8.8 0 0 0 .8-.8l.74-11H6.900Zm3.200 2.300a.8.8 0 0 1 .8.800v5.400a.8.8 0 0 1-1.600 0v-5.400a.8.8 0 0 1 .8-.8Zm3.800 0a.8.8 0 0 1 .8.800v5.400a.8.8 0 0 1-1.600 0v-5.400a.8.8 0 0 1 .8-.8Z"/></symbol>
 <symbol id="m-more" viewBox="0 0 24 24"><circle cx="12" cy="5.200" r="1.900"/><circle cx="12" cy="12" r="1.900"/><circle cx="12" cy="18.800" r="1.900"/></symbol>
 <symbol id="m-notifications" viewBox="0 0 24 24"><path d="M12 2.6a1.4 1.4 0 0 1 1.4 1.4v.7A6.2 6.2 0 0 1 18.2 10.8v4.4l1.7 1.9a.8.8 0 0 1-.6 1.3H4.7a.8.8 0 0 1-.6-1.3l1.7-1.9v-4.4A6.2 6.2 0 0 1 10.6 4.7V4A1.4 1.4 0 0 1 12 2.6zM9.8 19.6h4.4a2.2 2.2 0 0 1-4.4 0z"/></symbol>
+<symbol id="m-music_note" viewBox="0 -960 960 960"><path d="M286.5-163.5Q243-207 243-270t43.5-106.5Q330-420 393-420q28 0 50.5 8t39.5 22v-420q0-13 8.5-21.5T513-840h174q13 0 21.5 8.5T717-810v75q0 13-8.5 21.5T687-705H543v435q0 63-43.5 106.5T393-120q-63 0-106.5-43.5Z"/></symbol>
+<symbol id="m-bookmark" viewBox="0 -960 960 960"><path d="m480-240-196 84q-30 13-57-4.76-27-17.75-27-50.24v-574q0-24 18-42t42-18h440q24 0 42 18t18 42v574q0 32.49-27 50.24Q706-143 676-156l-196-84Zm0-64 220 93v-574H260v574l220-93Zm0-481H260h440-220Z"/></symbol>
+<symbol id="m-replay" viewBox="0 -960 960 960"><path d="M339.5-108Q274-136 225-185t-77-114.5Q120-365 120-440q0-13 8.5-21.5T150-470q13 0 21.5 8.5T180-440q0 125 87.5 212.5T480-140q125 0 212.5-87.5T780-440q0-125-85-212.5T485-740h-22l52 52q9 9 9 21t-9 21q-9 9-21 9t-21-9L368-751q-9-9-9-21t9-21l106-106q8-8 20.5-8t20.5 8q8 8 8 20.5t-8 20.5l-58 58h23q75 0 140.5 28T735-695q49 49 77 114.5T840-440q0 75-28 140.5T735-185q-49 49-114.5 77T480-80q-75 0-140.5-28Z"/></symbol>
+<symbol id="m-timer" viewBox="0 -960 960 960"><path d="M390-860q-13 0-21.5-8.5T360-890q0-13 8.5-21.5T390-920h180q13 0 21.5 8.5T600-890q0 13-8.5 21.5T570-860H390Zm111.5 438.5Q510-430 510-443v-170q0-13-8.5-21.5T480-643q-13 0-21.5 8.5T450-613v170q0 13 8.5 21.5T480-413q13 0 21.5-8.5Zm-161 312Q275-138 226-187t-77.5-114.5Q120-367 120-441t28.5-139.5Q177-646 226-695t114.5-77.5Q406-801 480-801q67 0 126 22.5T711-716l30-30q9-9 21-9t21 9q9 9 9 21t-9 21l-30 30q36 40 61.5 97T840-441q0 74-28.5 139.5T734-187q-49 49-114.5 77.5T480-81q-74 0-139.5-28.5Zm352-119Q780-316 780-441t-87.5-212.5Q605-741 480-741t-212.5 87.5Q180-566 180-441t87.5 212.5Q355-141 480-141t212.5-87.5ZM480-440Z"/></symbol>
 
   </defs>
 </svg>
@@ -254,6 +265,7 @@
                 </div>
                 <div class="u2-list u2-quick hidden" id="u2Quick"><button type="button" class="u2-row" id="btnQuick"><svg aria-hidden="true"><use href="#m-play_arrow"/></svg><span><b>Play again</b><small id="u2QuickSub"></small></span></button></div>
               </section>
+              <div class="u2-col">
               <section class="u2-sec" aria-labelledby="u2hYou">
                 <h2 class="u2-h" id="u2hYou">You</h2>
                 <div class="u2-list">
@@ -269,11 +281,11 @@
                   <button type="button" class="u2-row" id="btnBoard"><svg aria-hidden="true"><use href="#m-trophy"/></svg><span><b>Leaderboard</b><small>Every player and bot, ranked</small></span></button>
                   <button type="button" class="u2-row" id="btnTut"><svg aria-hidden="true"><use href="#m-school"/></svg><span><b>Tutorial</b><small>Learn the rules in a guided round</small></span></button>
                   <button type="button" class="u2-row" id="btnNews"><svg aria-hidden="true"><use href="#m-campaign"/></svg><span><b>What's new</b><small id="u2Ver"></small></span></button>
-                  <button type="button" class="u2-row hidden" id="btnInstall" data-install><svg aria-hidden="true"><use href="#m-mobile_arrow_down"/></svg><span><b>Install the app</b><small>It opens on its own, and plays with no internet</small></span></button>
                   <button type="button" class="u2-row" data-go="settings"><svg aria-hidden="true"><use href="#m-settings"/></svg><span><b>Settings</b><small>Language, sound, effects and comfort</small></span></button>
                   <button type="button" class="u2-row hidden" id="btnTrain"><svg aria-hidden="true"><use href="#m-science"/></svg><span><b>Bot training</b><small>Watch the bots play and mark their moves</small></span></button>
                 </div>
               </section>
+              </div>
               <p class="u2-foot">Made for Emiratis. Developed by themajod, an Emirati.</p>
             </div>
           </div>
@@ -344,10 +356,12 @@
           </div>
           <div id="settingsHome">
           <div id="settingsBox" class="settings">
+            <div class="presets" id="presets"></div>
             <div id="hostRows" class="host-rows hidden">
               <div class="set-row"><span class="set-lab">Who can join</span><div class="seg" id="segPublic"><button data-v="0" class="on" data-tip="Private" data-desc="Only players with your Match Code can join. Bots keep the other seats until friends take them.">Private</button><button data-v="1" data-tip="Public" data-desc="Your game is listed under Join Online Game for anyone to join.">Public</button></div></div>
-              <div class="set-row" id="rowPubBots"><span class="set-lab">Bot fill</span><div class="seg" id="segPubBots"><button data-v="0" class="on" data-tip="Bot fill: Off" data-desc="The game starts once every seat is taken by a player." data-ar="لا">Off</button><button data-v="1" data-tip="Bot fill: On" data-desc="You can start whenever you like; bots take any seats still open." data-ar="هيه">On</button></div></div>
-              <div class="set-row"><span class="set-lab">Friend invites</span><div class="seg" id="segInvites"><button data-v="0" data-tip="Off" data-desc="Only you can bring players in." data-ar="مسكّرة">Off</button><button data-v="1" class="on" data-tip="Allowed" data-desc="Players at your table may invite their friends to join it.">Allowed</button></div></div>
+              <div class="set-row" id="rowPubBots"><span class="set-lab">Bot fill</span><div class="seg" id="segPubBots"><button data-v="0" class="on" data-tip="Bot fill: Off" data-desc="The game starts once every seat is taken by a player." data-ar="مطفي">Off</button><button data-v="1" data-tip="Bot fill: On" data-desc="You can start whenever you like; bots take any seats still open." data-ar="شغّال">On</button></div></div>
+              <div class="set-row"><span class="set-lab">Friend invites</span><div class="seg" id="segInvites"><button data-v="0" data-tip="Not allowed" data-desc="Only you can bring players in." data-ar="ممنوعة">Not allowed</button><button data-v="1" class="on" data-tip="Allowed" data-desc="Players at your table may invite their friends to join it.">Allowed</button></div></div>
+              <div class="set-row"><span class="set-lab">Private messages</span><div class="seg" id="segPm"><button data-v="0" data-tip="Private messages: not allowed" data-desc="At this table everything written is read by everyone." data-ar="ممنوعة">Not allowed</button><button data-v="1" class="on" data-tip="Private messages: allowed" data-desc="Two people at the table may write to each other alone." data-ar="مسموحة">Allowed</button></div></div>
             </div>
             <div id="offRows" class="host-rows hidden">
               <div class="set-row"><span class="set-lab">Friends can watch</span><div class="seg" id="segWatch"><button data-v="0" class="on" data-tip="Friends can watch: Off" data-desc="Nobody else sees this game.">Off</button><button data-v="1" data-tip="Friends can watch: On" data-desc="Your friends see this game in their Friends list and can watch it while you play. You need to be signed in and online.">On</button></div></div>
@@ -362,15 +376,15 @@
             <div class="set-row"><span class="set-lab">Winning score</span><div class="seg" id="segTarget"><button data-v="26">26</button><button data-v="52" class="on">52</button><button data-v="76">76</button><button data-v="102">102</button></div></div>
             <div class="set-row"><span class="set-lab">Bawen (Clean Sweep)</span><div class="seg" id="segBawen"><button data-v="8" class="on" data-tip="Bawen: every trick but one" data-desc="A team that raises its bid to a Bawen (Clean Sweep) must win every trick but one.">8 tricks</button><button data-v="9" data-tip="Bawen: every trick" data-desc="A team that raises its bid to a Bawen (Clean Sweep) must win every trick: the first one it loses breaks it.">9 tricks</button></div></div>
             <div class="set-row"><span class="set-lab">Illegal ruffs</span><div class="seg" id="segRuffs"><button data-v="0" data-tip="Not allowed" data-desc="Everyone must follow suit when they can: the table refuses any other card, and there is nothing to challenge.">Not allowed</button><button data-v="1" class="on" data-tip="Allowed" data-desc="A card of another suit may be played while you still hold the suit led — an illegal ruff. It stands unless someone challenges it, and a caught ruff costs the round.">Allowed</button></div></div>
-            <div class="set-row"><span class="set-lab">Blind card</span><div class="seg" id="segBlind"><button data-v="0" class="on" data-tip="Blind card: Off" data-desc="Cards are played face up, as usual." data-ar="لا">Off</button><button data-v="1" data-tip="Blind card: On" data-desc="Every card of a trick is played face down, the lead too. When the last card is in, they are all turned over together and the trick goes to whoever won it." data-ar="هيه">On</button></div></div>
-            <div class="set-row" id="rowNap"><span class="set-lab">Blind bid</span><div class="seg" id="segNap"><button data-v="0" data-tip="Blind bid: Off" data-desc="Nobody may bid before seeing their cards." data-ar="لا">Off</button><button data-v="1" class="on" data-tip="Blind bid: On" data-desc="Before each deal, everyone is asked for 5 seconds: bid blind? The first to say yes names a bid in 15 seconds, and must play it — no bidding. The others see their cards only once the Trump is named." data-ar="هيه">On</button></div></div>
+            <div class="set-row"><span class="set-lab">Blind card</span><div class="seg" id="segBlind"><button data-v="0" class="on" data-tip="Blind card: Off" data-desc="Cards are played face up, as usual." data-ar="مطفي">Off</button><button data-v="1" data-tip="Blind card: On" data-desc="Every card of a trick is played face down, the lead too. When the last card is in, they are all turned over together and the trick goes to whoever won it." data-ar="شغّال">On</button></div></div>
+            <div class="set-row" id="rowNap"><span class="set-lab">Blind bid</span><div class="seg" id="segNap"><button data-v="0" data-tip="Blind bid: Off" data-desc="Nobody may bid before seeing their cards." data-ar="مطفي">Off</button><button data-v="1" class="on" data-tip="Blind bid: On" data-desc="Before each deal, everyone is asked for 5 seconds: bid blind? The first to say yes names a bid in 15 seconds, and must play it — no bidding. The others see their cards only once the Trump is named." data-ar="شغّال">On</button></div></div>
             </div>
             <div class="tab-pane off" id="paneTrix" role="tabpanel">
             <div class="set-row"><span class="set-lab">Players</span><div class="seg" id="segTrixTeams"><button data-v="0" class="on" data-tip="Solo" data-desc="Four players, each with a total of their own. The highest total wins.">Solo</button><button data-v="1" data-tip="Teams 2v2" data-desc="The players opposite each other are partners and their points are added together. In Trix, every 2 still in hand is shown once everyone has had a turn.">Teams 2v2</button></div></div>
             <div class="set-row"><span class="set-lab">Contracts</span><div class="seg" id="segTrixComplex"><button data-v="1" class="on" data-tip="Complex" data-desc="King of Hearts, Queens, Diamonds and Collections are played as one contract, everything counting at once. A Kingdom is then two deals: Complex and Trix. Harder, and much quicker.">Complex</button><button data-v="0" data-tip="Five contracts" data-desc="Every Kingdom is five deals: King of Hearts, Queens, Diamonds, Collections and Trix, each once.">Five contracts</button></div></div>
-            <div class="set-row"><span class="set-lab">Doubling</span><div class="seg" id="segTrixDoubling"><button data-v="0" class="on" data-tip="No Doubling" data-desc="The King of Hearts costs 75 and a Queen 25, whoever holds them." data-ar="لا">Off</button><button data-v="1" data-tip="Doubling" data-desc="Before the first card, whoever holds the King of Hearts or a Queen may show it: it then costs double to take, and pays its plain value to the one who showed it." data-ar="هيه">On</button></div></div>
+            <div class="set-row"><span class="set-lab">Doubling</span><div class="seg" id="segTrixDoubling"><button data-v="0" class="on" data-tip="No Doubling" data-desc="The King of Hearts costs 75 and a Queen 25, whoever holds them." data-ar="مطفي">Off</button><button data-v="1" data-tip="Doubling" data-desc="Before the first card, whoever holds the King of Hearts or a Queen may show it: it then costs double to take, and pays its plain value to the one who showed it." data-ar="شغّال">On</button></div></div>
             <div class="set-row"><span class="set-lab">Illegal moves</span><div class="seg" id="segTrixStrict"><button data-v="0" data-tip="Not allowed" data-desc="Everyone must follow suit, and nobody may pass while holding a card that fits. There is nothing to challenge.">Not allowed</button><button data-v="1" class="on" data-tip="Allowed" data-desc="A card of another suit may be played while you still hold the suit led, and a pass may be made while holding a card that fits. Either stands unless someone challenges it.">Allowed</button></div></div>
-            <div class="set-row"><span class="set-lab">Blind card</span><div class="seg" id="segTrixBlind"><button data-v="0" class="on" data-tip="Blind card: Off" data-desc="Cards are played face up, as usual." data-ar="لا">Off</button><button data-v="1" data-tip="Blind card: On" data-desc="In King of Hearts, Queens, Diamonds and Collections every card is played face down, the lead too. When the last card is in, they are all turned over together and the collection goes to whoever took it. Trix itself is played face up." data-ar="هيه">On</button></div></div>
+            <div class="set-row"><span class="set-lab">Blind card</span><div class="seg" id="segTrixBlind"><button data-v="0" class="on" data-tip="Blind card: Off" data-desc="Cards are played face up, as usual." data-ar="مطفي">Off</button><button data-v="1" data-tip="Blind card: On" data-desc="In King of Hearts, Queens, Diamonds and Collections every card is played face down, the lead too. When the last card is in, they are all turned over together and the collection goes to whoever took it. Trix itself is played face up." data-ar="شغّال">On</button></div></div>
             <div class="tx-sum" id="trixNote" aria-live="polite"></div>
             </div>
             <!-- (v0.27) Check: a third game, with settings of its own -->
@@ -415,6 +429,7 @@
             <button id="btnReady" class="gold-btn big ready-btn hidden">I'm ready</button>
             <button id="btnLobbySettings" class="pill-btn" data-tip="Table settings" data-desc="Players, game mode, format, winning score and bot skill."><svg class="u2-i" aria-hidden="true"><use href="#m-settings"/></svg>Table settings</button>
             <button id="btnCoach" class="pill-btn coach-btn hidden" data-tip="Coach" data-desc="Claude critiques each move you make, once you have made it. Only you see this."><svg class="u2-i" aria-hidden="true"><use href="#m-school"/></svg>Coach: Off</button>
+            <button id="btnLobbyChat" class="pill-btn hidden" aria-label="Table chat"><svg class="u2-i" aria-hidden="true"><use href="#m-chat"/></svg><span>Chat</span><b id="lobbyChatN" class="lob-n hidden"></b></button>
             <button id="btnLobbyQuit" class="ghost-btn">Quit table</button>
           </div>
           <p id="waitList" class="wait-list hidden"></p>
@@ -429,7 +444,6 @@
       <div id="ckLayer" class="hidden"></div>
       <div id="fxTint" aria-hidden="true"></div>
       <button id="slamBtn" class="hidden" type="button" aria-label="Slam this card" data-tip="Slam" data-desc="Slam this card onto the table. Hold to charge it up — a Joker or the Ace of Trump cracks the whole table.">SLAM</button>
-      <aside id="sideL" class="hidden" aria-label="Scores"><div class="sl-top"></div><div class="sl-rounds" tabindex="-1"></div></aside>
       <div id="hub"></div>
       <div id="dots" aria-label="Trick counter"></div>
       <div id="icons">
