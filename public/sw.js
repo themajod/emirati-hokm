@@ -1,5 +1,5 @@
 /* Emirati Hokm v0.31.7 — offline cache */
-const CACHE = 'eh-v0.31.7-14d1a87148';
+const CACHE = 'eh-v0.31.7-a538a1cb0b';
 const FILES = ["./","js/lang.js?v=a04fb246b0","js/engine.js?v=b73c2b1403","js/art.js?v=c855f1f84a","js/audio.js?v=6703e52448","js/ui.js?v=5740685bb1","js/fx.js?v=abfbe38e47","js/app.js?v=5972b92c50","config.js","css/hokm.css?v=2fb9d7f8b8","fonts/OFL.txt","fonts/hokm-signs.woff2","fonts/readex-pro-arabic-wght-normal.woff2","fonts/readex-pro-latin-ext-wght-normal.woff2","fonts/readex-pro-latin-wght-normal.woff2","icons/icon.svg","icons/icon-192.png","icons/icon-512.png","icons/apple-touch-icon.png","favicon.ico","apple-touch-icon.png","manifest.webmanifest","404.html"];
 /* (v0.28) a file is kept only if it is the very one this version was built with (its address carries the first letters of
    its SHA-256): while a deploy is still spreading, an older file under a new address is refused — the whole install then
@@ -22,9 +22,13 @@ const fresh = (r, key, opt) => caches.match(key).then(hit => new Promise(done =>
     () => { clearTimeout(t); give(hit || Response.error()); });
 }));
 const SLOW_MS = 3500;
+/* (v0.32) what belongs to the game: the page itself (with or without an invite's code), and its own files */
+const HERE = new URL('./', location.href).pathname;
+const own = p => p.startsWith(HERE) && /^(|index\.html|config\.js|manifest\.webmanifest|favicon\.ico|apple-touch-icon\.png|(js|css|icons|fonts)\/.*)$/.test(p.slice(HERE.length));
 self.addEventListener('fetch', e => {
   const r = e.request, u = new URL(r.url);
   if (r.method !== 'GET' || u.origin !== location.origin || u.pathname.indexOf('/api/') >= 0) return;          // the game's server, the network library and anything from elsewhere go straight out
+  if (!own(u.pathname)) return;                                                                                        // (v0.32: any other page at this address is not the game's: the browser fetches it as if this file weren't there)
   if (u.pathname.endsWith('/config.js')) { e.respondWith(fresh(r, 'config.js', { cache: 'no-store' })); return; }      // the owner's settings: the newest copy when online
   if (r.mode === 'navigate') { e.respondWith(fresh(r, './')); return; }                                               // the page: fresh when online, the device's copy when not
   e.respondWith(caches.match(r).then(hit => hit || fetch(r).then(res => { if (res.ok) { const c = res.clone(); right(r.url, res).then(ok => { if (ok) caches.open(CACHE).then(ca => ca.put(r, c)); }, () => { }); } return res; })));   // exact address: a new build never mixes with an old one
@@ -44,7 +48,7 @@ self.addEventListener('notificationclick', e => {
   e.notification.close();
   const D = e.notification.data || {}, url = new URL(D.url || './', self.registration.scope).href;
   e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(cs => {
-    const c = cs.find(x => x.url.indexOf(self.registration.scope) === 0);
+    const c = cs.find(x => own(new URL(x.url).pathname));
     if (c && c.focus) return c.focus().then(w => { try { (w || c).postMessage({ t: 'pushOpen', k: D.k, code: D.code, from: D.from }); } catch (x) { } }).catch(() => self.clients.openWindow && self.clients.openWindow(url));
     return self.clients.openWindow ? self.clients.openWindow(url) : null;
   }));
