@@ -7,7 +7,7 @@
 <meta property="og:description" content="Emirati Majlis card games: Hokm for 4 or 6 players, Trix for 4, and Check for 3 to 8. Play with friends online, or against smart bots offline.">
 <meta property="og:url" content="https://emiratihokm.app/"><meta property="og:image" content="https://emiratihokm.app/icons/icon-512.png"><meta name="twitter:card" content="summary">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml"><link rel="icon" href="favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest">
-<title>Emirati Hokm v0.31.7</title>
+<title>Emirati Hokm v0.32</title>
 <script>(function () {
   var HOME = "https://emiratihokm.app", d = document.documentElement;
   function b64(s) { return btoa(unescape(encodeURIComponent(s))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
@@ -44,8 +44,8 @@
     var ar = false; try { ar = localStorage.getItem('eh_lang') === 'ar'; } catch (e) { }
     ['latin'].concat(ar ? ['arabic'] : []).forEach(function (f) { var l = document.createElement('link'); l.rel = 'preload'; l.as = 'font'; l.type = 'font/woff2'; l.crossOrigin = 'anonymous'; l.href = 'fonts/readex-pro-' + f + '-wght-normal.woff2'; document.head.appendChild(l); }); }
 })();</script>
-<link rel="stylesheet" href="css/hokm.css?v=2fb9d7f8b8">
-<script>(function () { var E = self.__EXP = {"lang":"bc9feda57a","engine":"55b212dd26","art":"b8b558fb7e","audio":"1da1875b38","ui":"83da90fc2f","fx":"b5ad028452","app":"bdc5416674","css":"b76b600d10"}, n = 0, on = false; try { n = +sessionStorage.getItem('eh_mix') || 0; } catch (e) { }
+<link rel="stylesheet" href="css/hokm.css?v=051034dd7c">
+<script>(function () { var E = self.__EXP = {"lang":"ccb169e575","engine":"b0aa2b3ac1","art":"c455471293","audio":"feecec8531","ui":"9ebd551396","fx":"b5ad028452","app":"9a7cabcc5a","css":"df40c94db2"}, n = 0, on = false; try { n = +sessionStorage.getItem('eh_mix') || 0; } catch (e) { }
   self.__MIX = function (w) { if (on) return; on = true; console.warn('mixed versions: ' + w); if (n >= 6 || !/^https?:$/.test(location.protocol)) return; try { sessionStorage.setItem('eh_mix', n + 1); } catch (e) { }
     var us = [].map.call(document.querySelectorAll('script[src*="?v="], link[href*="hokm.css"]'), function (x) { return x.src || x.href; });
     setTimeout(function () { var go = function () { location.reload(); }; var del = self.caches ? caches.keys().then(function (k) { return Promise.all(k.filter(function (x) { return /^eh-/.test(x); }).map(function (x) { return caches.open(x).then(function (c) { return Promise.all(us.map(function (u) { return c.delete(u); })); }); })); }) : Promise.resolve();
@@ -53,13 +53,13 @@
   addEventListener('DOMContentLoaded', function () { var G = self.__GOT || {}, c = getComputedStyle(document.documentElement).getPropertyValue('--build').trim(); for (var k in E) if (k !== 'css' && !G[k]) return self.__MIX(k); if (c && c !== E.css) return self.__MIX('css'); try { sessionStorage.removeItem('eh_mix'); } catch (e) { } });
 })();</script>
 <script defer src="config.js"></script>
-<script defer src="js/lang.js?v=a04fb246b0"></script>
-<script defer src="js/engine.js?v=b73c2b1403"></script>
-<script defer src="js/art.js?v=c855f1f84a"></script>
-<script defer src="js/audio.js?v=6703e52448"></script>
-<script defer src="js/ui.js?v=5740685bb1"></script>
+<script defer src="js/lang.js?v=5f4f91b772"></script>
+<script defer src="js/engine.js?v=b15804a900"></script>
+<script defer src="js/art.js?v=1941bcdd35"></script>
+<script defer src="js/audio.js?v=3d745d80cc"></script>
+<script defer src="js/ui.js?v=2eaea93607"></script>
 <script defer src="js/fx.js?v=abfbe38e47"></script>
-<script defer src="js/app.js?v=5972b92c50"></script>
+<script defer src="js/app.js?v=1e4d8b29f9"></script>
 </head><body>
 <svg id="svgdefs" width="0" height="0" style="position:absolute;width:0;height:0" aria-hidden="true">
   <defs>
@@ -258,6 +258,7 @@
 <symbol id="m-thumb_up" viewBox="0 -960 960 960"><path d="M855-632q24 0 42 18t18 42v81.84q0 7.16 1.5 14.66T915-461L789-171q-8.88 21.25-29.59 36.12Q738.69-120 716-120H272v-512l225-238q13.6-14 32.19-16.5Q547.77-889 565-879q17 10 25.5 27.5t4.2 36.5L556-632h299Zm-523 25v427h397l126-299v-93H482l53-249-203 214ZM139-120q-24.75 0-42.37-17.63Q79-155.25 79-180v-392q0-24.75 17.63-42.38Q114.25-632 139-632h133v60H139v392h133v60H139Zm193-60v-427 427Z"/></symbol>
 <symbol id="m-thumb_down" viewBox="0 -960 960 960"><path d="M105-328q-24 0-42-18t-18-42v-81.84q0-7.16-1.5-14.66T45-499l126-290q8.88-21.25 29.59-36.13Q221.31-840 244-840h444v512L463-90q-13.6 14-32.19 16.5Q412.23-71 395-81q-17-10-25.5-27.5t-4.2-36.5L404-328H105Zm523-25v-427H231L105-481v93h373l-53 249 203-214Zm193-487q24.75 0 42.38 17.62Q881-804.75 881-780v392q0 24.75-17.62 42.37Q845.75-328 821-328H688v-60h133v-392H688v-60h133Zm-193 60v427-427Z"/></symbol>
 <symbol id="m-build" viewBox="0 -960 960 960"><path d="M354-370q-97.08 0-165.04-67.67Q121-505.33 121-602q0-20 3-37.5t11-36.5q3-8 9-12t12.81-6q6.81-2 14 0t13.19 8l113 113 92-86-118-118q-6.15-5.93-8.08-12.96Q261-797 263-804q2-7 6-12.25t12-8.75q19-8 36-11.5t36.85-3.5q99.23 0 168.69 69.42Q592-701.17 592-602q0 24-5 47t-13 46l221 221q27 26 26.5 63.5T793-161q-26 24-61.5 23.5T670-164L447-388q-23 8-46 13t-47 5Zm0-60q25 0 53-8t49-24l257 257q8 8 20 8t20-8q8-8 8-20t-8-20L500-498q16-21 24-49.5t8-54.5q0-75-55.5-127T350-782l102 104q9 9 8.5 21.5T451-635L318-510q-9.27 8-21.64 8-12.36 0-20.36-8l-98-97q3 77 54.67 127T354-430Zm117-58Z"/></symbol>
+<symbol id="m-check4" viewBox="0 -960 960 960"><path d="M216 -860h168a56 56 0 0 1 56 56v240a56 56 0 0 1 -56 56h-168a56 56 0 0 1 -56 -56v-240a56 56 0 0 1 56 -56zM576 -860h168a56 56 0 0 1 56 56v240a56 56 0 0 1 -56 56h-168a56 56 0 0 1 -56 -56v-240a56 56 0 0 1 56 -56zM216 -452h168a56 56 0 0 1 56 56v240a56 56 0 0 1 -56 56h-168a56 56 0 0 1 -56 -56v-240a56 56 0 0 1 56 -56zM576 -452h168a56 56 0 0 1 56 56v240a56 56 0 0 1 -56 56h-168a56 56 0 0 1 -56 -56v-240a56 56 0 0 1 56 -56z"/></symbol>
 
   </defs>
 </svg>
@@ -278,25 +279,27 @@
               <div class="u2-brand"><div class="u2-mark"><svg class="mark" viewBox="0 0 100 100" role="img" aria-label="Emirati Hokm"><defs><linearGradient id="mkGoldM" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6dc9a"/><stop offset=".55" stop-color="#e2b75c"/><stop offset="1" stop-color="#b98a2e"/></linearGradient></defs><path d="M14 94V44C14 26 30 12.5 50 4C70 12.5 86 26 86 44V94Z M22 94V45.5C22 31.5 34.6 20.6 50 13.4C65.4 20.6 78 31.5 78 45.5V94Z" fill="url(#mkGoldM)" fill-rule="evenodd"/><path d="M8 94H92V98.5H8Z" fill="url(#mkGoldM)"/><path d="M50 5C58 19 90 37 90 60C90 76 72 82 56 72C58 82 62 90 71 95L29 95C38 90 42 82 44 72C28 82 10 76 10 60C10 37 42 19 50 5Z" fill="url(#mkGoldM)" transform="translate(24.44 33.44) scale(0.51)"/></svg></div><h1 class="u2-title">Emirati Hokm</h1></div>
             </div>
             <div class="u2-sheet">
+              <!-- (v0.32) on a wide screen these two stand side by side, on a phone one under the other -->
+              <div class="u2-top">
               <section class="u2-me" id="u2Me" data-pin="off" aria-label="You">
                 <button type="button" class="u2-av" id="u2Av" aria-label="Customize" data-go="#btnLook"></button>
                 <div class="u2-me-main" id="u2MeMain"><div class="u2-name" id="u2Name" data-noi18n></div><label class="lb-label" for="inpName">Username</label><input id="inpName" class="lb-input" maxlength="16" autocomplete="username" placeholder="Enter a unique username" spellcheck="false" lang="en" dir="ltr" inputmode="email" autocapitalize="off" autocorrect="off"><div class="pin-line"><input id="inpPin" class="lb-input pin" type="password" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="PIN" aria-label="PIN" disabled><input id="inpPin2" class="lb-input pin gone" type="password" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="Repeat PIN" aria-label="Repeat the PIN" disabled><span id="signedAs" class="signed-as gone"></span><button id="btnSignIn" class="gold-btn sign-btn" disabled data-tip="Sign in" data-desc="Sign in with your username and PIN — or create the account if the username is new. Your stats, avatar and settings come with you.">Sign in</button></div><p id="profHint" class="prof-hint"></p><p id="lbErr" class="lb-err" role="alert"></p></div>
               </section>
-              <div id="u2Resume" class="u2-resume"><div id="resumeBox" class="resume-box hidden"></div></div>
+              <!-- (v0.32) the notification bar (07r_notice.js): what waits for the player, stacked; and under it how much of every kind of
+                   cosmetic they have unlocked, each with a badge when something in it is new (07r_custom.js) -->
+              <section class="nb" id="u2Notes" aria-label="Notifications"><div class="nb-v" tabindex="0"></div><button type="button" class="nb-n" aria-label="Next notification" data-tip="Next notification"><span data-noi18n></span><svg class="u2-i" aria-hidden="true"><use href="#m-expand_more"/></svg></button></section>
+              </div>
+              <div class="uc" id="u2Counts" role="group" aria-label="What you have unlocked">
+                <button type="button" data-kind="deck" data-lead="deck" data-lead-n><b data-cnt="deck" data-noi18n></b><small>Decks</small></button><button type="button" data-kind="table" data-lead="table" data-lead-n><b data-cnt="table" data-noi18n></b><small>Tables</small></button><button type="button" data-kind="frame" data-lead="frame" data-lead-n><b data-cnt="frame" data-noi18n></b><small>Frames</small></button><button type="button" data-kind="title" data-lead="title" data-lead-n><b data-cnt="title" data-noi18n></b><small>Titles</small></button><button type="button" data-kind="win" data-lead="win" data-lead-n><b data-cnt="win" data-noi18n></b><small>Win effects</small></button><button type="button" data-kind="slam" data-lead="slam" data-lead-n><b data-cnt="slam" data-noi18n></b><small>Slam styles</small></button><button type="button" data-kind="wear" data-lead="wear design" data-lead-n><b data-cnt="wear" data-noi18n></b><small>Clothes</small></button>
+              </div>
               <p class="u2-offline" id="u2Offline" role="status"><svg aria-hidden="true"><use href="#m-wifi_off"/></svg><span>You're offline. Games with bots, the tutorial and your avatar work as usual — online play comes back when you're connected.</span></p>
-              <!-- (v0.27) the admin's announcement, while one stands and until the player closes it -->
-              <div id="u2Ann" class="u2-annbox hidden"></div>
               <!-- (v0.30) the big button is Quick Play: a game with other players, for what was chosen last (the button at its end
-                   changes that). Under it, smaller, the last game played with bots. Then today's corner and the other ways to play. -->
+                   changes that). Under it a game that was left and can be gone on with (v0.32), then, smaller, the last game played with
+                   bots. Then the other ways to play, and today's corner under them (v0.32: under Play on a phone, beside it on a wide screen). -->
               <section class="u2-sec u2-playbig" aria-label="Play">
                 <div class="qp-big"><button type="button" class="u2-play" id="btnQuickPlay"><svg aria-hidden="true"><use href="#m-bolt"/></svg><span><b>Quick Play</b><small id="u2QpSub">Find players for a game now</small><em class="need-net">Needs internet</em></span></button><button type="button" class="qp-set hidden" id="btnQpSet" aria-label="Choose what to play" data-tip="Choose what to play"><svg aria-hidden="true"><use href="#m-tune"/></svg></button></div>
+                <div id="u2Resume" class="u2-resume"><div id="resumeBox" class="resume-box hidden"></div></div>
                 <button type="button" class="u2-row u2-again hidden" id="btnPlayBig"><svg aria-hidden="true"><use href="#m-replay"/></svg><span><b>Play again</b><small id="u2PlaySub"></small></span></button>
-              </section>
-              <!-- (v0.27) today: the daily challenge, the season, the next achievement — and friends who are online -->
-              <section class="u2-sec u2-today" aria-labelledby="u2hToday">
-                <h2 class="u2-h" id="u2hToday">Today</h2>
-                <div class="u2-today-cards" id="u2Today"></div>
-                <div class="u2-friends-on hidden" id="u2FriendsOn"></div>
               </section>
               <section class="u2-sec" aria-labelledby="u2hPlay">
                 <h2 class="u2-h" id="u2hPlay">Play</h2>
@@ -307,6 +310,12 @@
                   <button type="button" class="u2-tile" data-mode="offline"><svg aria-hidden="true"><use href="#m-smart_toy"/></svg><b>Play with bots</b><small>Offline, no internet needed</small></button>
                 </div>
                 <div class="u2-list u2-quick hidden" id="u2Quick"><button type="button" class="u2-row" id="btnQuick"><svg aria-hidden="true"><use href="#m-play_arrow"/></svg><span><b>Play again</b><small id="u2QuickSub"></small></span></button></div>
+              </section>
+              <!-- (v0.27) today: the daily challenge, the season, the next achievement — and friends who are online -->
+              <section class="u2-sec u2-today" aria-labelledby="u2hToday">
+                <h2 class="u2-h" id="u2hToday">Today</h2>
+                <div class="u2-today-cards" id="u2Today"></div>
+                <div class="u2-friends-on hidden" id="u2FriendsOn"></div>
               </section>
               <div class="u2-col">
               <section class="u2-sec" aria-labelledby="u2hYou">
@@ -341,12 +350,18 @@
           <!-- (v0.29) one full page, like the page for a game with bots: a live picture of the table, then a card for each kind
                of choice — the same boxes as in the table's Settings (07r_custom.js) -->
           <div class="cz">
-            <div id="lookStage"></div>
-            <div class="cz-cards">
-              <section class="cz-card cz-you"><h3>Your avatar</h3>
-              <div class="lb-label">Ready-made avatars</div>
+            <!-- (v0.32) the owner's four columns for a computer, in his order; a narrower window puts the two of a half under each other;
+                 on a phone H.Custom.lay puts the panels one after the other (07r_custom.js) -->
+            <div class="cz-half">
+              <div class="cz-col">
+              <div class="cz-pic"><div id="lookStage"></div></div>
+              <section data-p="worn" class="cz-card"><h3>Frame and title</h3><div data-cz="worn"></div></section>
+              </div>
+              <div class="cz-col">
+              <section data-p="you" class="cz-card cz-you"><h3>Your avatar</h3>
+              <div class="lb-label hc"><span>Ready-made avatars</span><span class="cnt" data-cnt="avatar" data-noi18n></span></div>
               <div id="avGrid" class="av-grid" role="listbox" aria-label="Ready-made avatars"></div>
-              <div class="lb-label">Your own avatar</div>
+              <div class="lb-label hc"><span>Your own avatar</span><span class="cnt" data-cnt="wear" data-noi18n></span></div>
               <div class="my-av">
                 <button id="btnMyAv" type="button" class="av-opt mine" aria-label="Wear my own avatar"></button>
                 <div class="my-av-text"><b id="myAvTitle"></b><small id="myAvNote"></small></div>
@@ -363,11 +378,17 @@
                 <div class="set-row"><span class="set-lab">Other players' photos</span><div class="seg" id="segPhotos"><button data-v="0">Hide</button><button data-v="1" class="on">Show</button></div></div>
               </div>
               </section>
-              <section class="cz-card"><h3>Frame and title</h3><div data-cz="worn"></div></section>
-              <section class="cz-card"><h3>Cards</h3><div data-cz="cards"></div></section>
-              <section class="cz-card tbl-sec"><h3>Tables</h3><div data-cz="tables"></div></section>
-              <section class="cz-card"><h3>Accent</h3><div data-cz="accent"></div></section>
-              <section class="cz-card"><h3>Win effect and slam style</h3><div data-cz="effects"></div></section>
+              </div>
+            </div>
+            <div class="cz-half">
+              <div class="cz-col">
+              <section data-p="cards" class="cz-card"><h3 class="hc"><span>Cards</span><span class="cnt" data-cnt="deck" data-noi18n></span></h3><div data-cz="cards"></div></section>
+              <section data-p="effects" class="cz-card"><h3>Win effect and slam style</h3><div data-cz="effects"></div></section>
+              </div>
+              <div class="cz-col">
+              <section data-p="tables" class="cz-card tbl-sec"><h3>Tables</h3><div data-cz="tables"></div></section>
+              <section data-p="accent" class="cz-card"><h3 class="hc"><span>Accent</span><span class="cnt" data-cnt="colour" data-noi18n></span></h3><div data-cz="accent"></div></section>
+              </div>
             </div>
           </div>
           <p id="lookNote" class="look-note"></p>
@@ -401,7 +422,7 @@
             <div id="qpSeats"></div>
           </div>
           <div class="qp-words" role="status" aria-live="polite"><b id="qpSay"></b><small id="qpSub"></small></div>
-          <div class="btn-row qp-btns"><button type="button" class="pill-btn hidden" id="btnQpInvite"><svg class="u2-i" aria-hidden="true"><use href="#m-person_add"/></svg><span>Invite friends</span></button><button type="button" class="ghost-btn" id="btnQpStop">Stop searching</button></div>
+          <div class="btn-row qp-btns"><button type="button" class="pill-btn hidden" id="btnQpInvite"><svg class="u2-i" aria-hidden="true"><use href="#m-person_add"/></svg><span>Invite friends</span></button><button type="button" class="gold-btn hidden" id="btnQpNow">Start now</button><button type="button" class="ghost-btn" id="btnQpStop">Stop searching</button></div>
           <p class="qp-note">You can go back to the menu: the search goes on.</p>
         </div>
 
@@ -482,6 +503,11 @@
       <div id="bjMotif" aria-hidden="true"><svg viewBox="0 0 100 100"><use href="#jester"/></svg></div>
       <div id="lobbyLayer" class="hidden">
         <div id="lobbyBench" class="hidden" role="group" aria-label="Players choosing a seat"></div>
+        <!-- (v0.32) the sound and the Settings, where they are on the table: at the top right (07i_lobby.js, place) -->
+        <div id="lobbyIcons">
+          <button class="icon-btn" id="btnLobbyMute" aria-label="Sound"><svg class="u2-i" aria-hidden="true"><use href="#m-volume_up"/></svg></button>
+          <button class="icon-btn" id="btnLobbyMenu" aria-label="Settings" data-tip="Settings" data-desc="Your cards, tables and colours, the sound and the interface."><svg class="u2-i" aria-hidden="true"><use href="#m-settings"/></svg></button>
+        </div>
         <div id="lobbySeats"></div>
         <div id="lobbyBanner" role="group" aria-label="Table">
           <div class="lbn-head"><b id="lobbyTitle">Your table</b><small id="lobbyMode"></small></div>
@@ -531,7 +557,7 @@
       <div id="fx"></div>
       <div id="bubbles"></div>
       <div id="spectRibbon" class="hidden"><span class="sr-t"><svg class="u2-i" aria-hidden="true"><use href="#m-visibility"/></svg>Watching this game · the host can give you a seat</span><span class="sr-t2"><svg class="u2-i" aria-hidden="true"><use href="#m-visibility"/></svg>Watching this game</span><span class="sr-t3"><svg class="u2-i" aria-hidden="true"><use href="#m-visibility"/></svg>Watching a friend's game with bots</span><button type="button" class="sr-ask" id="btnAskSeat">Ask to play</button></div>
-      <div id="afkOverlay" class="hidden" role="alertdialog" aria-live="assertive"><b>You're away from the table</b><span class="afk-why">You missed three turns in a row, so a bot is playing your seat.</span><span class="afk-host">The host let a bot play your seat while you weren't answering.</span><button id="btnBack" class="gold-btn">I'm back</button></div>
+      <div id="afkOverlay" class="hidden" role="alertdialog" aria-live="assertive"><b>You're away from the table</b><span class="afk-why">You missed three turns in a row, so a bot is playing your seat.</span><span class="afk-host">The host let a bot play your seat while you weren't answering.</span><span class="afk-table">A bot is playing your seat because you weren't answering.</span><button id="btnBack" class="gold-btn">I'm back</button></div>
       <div id="pauseOverlay" class="hidden"><div class="po-box"><b><svg class="u2-i" aria-hidden="true"><use href="#m-pause"/></svg>Game paused</b><span id="pauseWho"></span><small class="po-hint">You can still open Settings, sound and the rules from the buttons at the top.</small><button id="btnResume" class="gold-btn hidden"><svg class="u2-i" aria-hidden="true"><use href="#m-play_arrow"/></svg>Resume</button></div></div>
       <div id="netAlert" class="hidden" role="alert"><b id="netAlertTitle"></b><span id="netAlertText"></span><button id="netAlertOk" class="pill-btn">OK</button></div>
       <div id="relPop" class="hidden" role="status"></div>
