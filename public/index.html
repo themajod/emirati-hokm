@@ -7,7 +7,7 @@
 <meta property="og:description" content="Emirati Majlis card games: Hokm for 4 or 6 players, Trix for 4, and Check for 3 to 8. Play with friends online, or against smart bots offline.">
 <meta property="og:url" content="https://emiratihokm.app/"><meta property="og:image" content="https://emiratihokm.app/icons/icon-512.png"><meta name="twitter:card" content="summary">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml"><link rel="icon" href="favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest">
-<title>Emirati Hokm v0.32</title>
+<title>Emirati Hokm v0.33</title>
 <script>(function () {
   var HOME = "https://emiratihokm.app", d = document.documentElement;
   function b64(s) { return btoa(unescape(encodeURIComponent(s))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
@@ -44,8 +44,8 @@
     var ar = false; try { ar = localStorage.getItem('eh_lang') === 'ar'; } catch (e) { }
     ['latin'].concat(ar ? ['arabic'] : []).forEach(function (f) { var l = document.createElement('link'); l.rel = 'preload'; l.as = 'font'; l.type = 'font/woff2'; l.crossOrigin = 'anonymous'; l.href = 'fonts/readex-pro-' + f + '-wght-normal.woff2'; document.head.appendChild(l); }); }
 })();</script>
-<link rel="stylesheet" href="css/hokm.css?v=051034dd7c">
-<script>(function () { var E = self.__EXP = {"lang":"ccb169e575","engine":"b0aa2b3ac1","art":"c455471293","audio":"feecec8531","ui":"9ebd551396","fx":"b5ad028452","app":"9a7cabcc5a","css":"df40c94db2"}, n = 0, on = false; try { n = +sessionStorage.getItem('eh_mix') || 0; } catch (e) { }
+<link rel="stylesheet" href="css/hokm.css?v=299fa5d75d">
+<script>(function () { var E = self.__EXP = {"lang":"11fcc49936","engine":"a0da1bfb9a","art":"a66fc7c6ab","audio":"af9df4ba37","ui":"270af76a90","fx":"84308c6088","app":"708e189582","css":"cdfed2f7f3"}, n = 0, on = false; try { n = +sessionStorage.getItem('eh_mix') || 0; } catch (e) { }
   self.__MIX = function (w) { if (on) return; on = true; console.warn('mixed versions: ' + w); if (n >= 6 || !/^https?:$/.test(location.protocol)) return; try { sessionStorage.setItem('eh_mix', n + 1); } catch (e) { }
     var us = [].map.call(document.querySelectorAll('script[src*="?v="], link[href*="hokm.css"]'), function (x) { return x.src || x.href; });
     setTimeout(function () { var go = function () { location.reload(); }; var del = self.caches ? caches.keys().then(function (k) { return Promise.all(k.filter(function (x) { return /^eh-/.test(x); }).map(function (x) { return caches.open(x).then(function (c) { return Promise.all(us.map(function (u) { return c.delete(u); })); }); })); }) : Promise.resolve();
@@ -53,13 +53,13 @@
   addEventListener('DOMContentLoaded', function () { var G = self.__GOT || {}, c = getComputedStyle(document.documentElement).getPropertyValue('--build').trim(); for (var k in E) if (k !== 'css' && !G[k]) return self.__MIX(k); if (c && c !== E.css) return self.__MIX('css'); try { sessionStorage.removeItem('eh_mix'); } catch (e) { } });
 })();</script>
 <script defer src="config.js"></script>
-<script defer src="js/lang.js?v=5f4f91b772"></script>
-<script defer src="js/engine.js?v=b15804a900"></script>
-<script defer src="js/art.js?v=1941bcdd35"></script>
-<script defer src="js/audio.js?v=3d745d80cc"></script>
-<script defer src="js/ui.js?v=2eaea93607"></script>
-<script defer src="js/fx.js?v=abfbe38e47"></script>
-<script defer src="js/app.js?v=1e4d8b29f9"></script>
+<script defer src="js/lang.js?v=1393728d17"></script>
+<script defer src="js/engine.js?v=c0605672e3"></script>
+<script defer src="js/art.js?v=dd4ba363c1"></script>
+<script defer src="js/audio.js?v=1844431643"></script>
+<script defer src="js/ui.js?v=079d9ac3c8"></script>
+<script defer src="js/fx.js?v=2e5fd9bc56"></script>
+<script defer src="js/app.js?v=beb99a210f"></script>
 </head><body>
 <svg id="svgdefs" width="0" height="0" style="position:absolute;width:0;height:0" aria-hidden="true">
   <defs>
@@ -259,6 +259,8 @@
 <symbol id="m-thumb_down" viewBox="0 -960 960 960"><path d="M105-328q-24 0-42-18t-18-42v-81.84q0-7.16-1.5-14.66T45-499l126-290q8.88-21.25 29.59-36.13Q221.31-840 244-840h444v512L463-90q-13.6 14-32.19 16.5Q412.23-71 395-81q-17-10-25.5-27.5t-4.2-36.5L404-328H105Zm523-25v-427H231L105-481v93h373l-53 249 203-214Zm193-487q24.75 0 42.38 17.62Q881-804.75 881-780v392q0 24.75-17.62 42.37Q845.75-328 821-328H688v-60h133v-392H688v-60h133Zm-193 60v427-427Z"/></symbol>
 <symbol id="m-build" viewBox="0 -960 960 960"><path d="M354-370q-97.08 0-165.04-67.67Q121-505.33 121-602q0-20 3-37.5t11-36.5q3-8 9-12t12.81-6q6.81-2 14 0t13.19 8l113 113 92-86-118-118q-6.15-5.93-8.08-12.96Q261-797 263-804q2-7 6-12.25t12-8.75q19-8 36-11.5t36.85-3.5q99.23 0 168.69 69.42Q592-701.17 592-602q0 24-5 47t-13 46l221 221q27 26 26.5 63.5T793-161q-26 24-61.5 23.5T670-164L447-388q-23 8-46 13t-47 5Zm0-60q25 0 53-8t49-24l257 257q8 8 20 8t20-8q8-8 8-20t-8-20L500-498q16-21 24-49.5t8-54.5q0-75-55.5-127T350-782l102 104q9 9 8.5 21.5T451-635L318-510q-9.27 8-21.64 8-12.36 0-20.36-8l-98-97q3 77 54.67 127T354-430Zm117-58Z"/></symbol>
 <symbol id="m-check4" viewBox="0 -960 960 960"><path d="M216 -860h168a56 56 0 0 1 56 56v240a56 56 0 0 1 -56 56h-168a56 56 0 0 1 -56 -56v-240a56 56 0 0 1 56 -56zM576 -860h168a56 56 0 0 1 56 56v240a56 56 0 0 1 -56 56h-168a56 56 0 0 1 -56 -56v-240a56 56 0 0 1 56 -56zM216 -452h168a56 56 0 0 1 56 56v240a56 56 0 0 1 -56 56h-168a56 56 0 0 1 -56 -56v-240a56 56 0 0 1 56 -56zM576 -452h168a56 56 0 0 1 56 56v240a56 56 0 0 1 -56 56h-168a56 56 0 0 1 -56 -56v-240a56 56 0 0 1 56 -56z"/></symbol>
+<symbol id="m-skip_next" viewBox="0 -960 960 960"><path d="M680-270v-420q0-13 8.5-21.5T710-720q13 0 21.5 8.5T740-690v420q0 13-8.5 21.5T710-240q-13 0-21.5-8.5T680-270Zm-460-27v-366q0-14 9-22t21-8q5 0 9 1.5t8 4.5l263 182q7 5 10 11.5t3 13.5q0 7-3 13.5T530-455L267-273q-4 3-8 4.5t-9 1.5q-12 0-21-8t-9-22Zm60-183Zm0 125 181-125-181-125v250Z"/></symbol>
+<symbol id="m-speed" viewBox="0 -960 960 960"><path d="M473.5-303.5Q517-305 537-336l179-280q7-11-1.5-19.5T695-637L418-456q-30 20-32 64t21 67q23 23 66.5 21.5ZM478-799q45 0 94.5 12t97.5 39q11 7 15 19.31 4 12.31-4 23.5t-20.5 12.69Q648-691 636-697q-41-22-83.5-32T478-739q-140.48 0-239.24 100.22Q140-538.57 140-396.02 140-351 152.5-305q12.5 46 35.5 85h579q22-36 35-84t13-94q0-35-9-75.5T776-551q-7-11-5.5-24t12.5-20q10.64-8 23.32-4T825-583q23 45 35.5 89.5T875-404q2 60-12 113t-41 98q-12 23-25.5 28t-33.5 5H192q-17 0-33.5-8.5T134-193q-26-48-40-97.5T80-396q0-83 31.5-156.5t85.5-128Q251-735 323.68-767T478-799Zm-9 331Z"/></symbol>
 
   </defs>
 </svg>
@@ -275,22 +277,23 @@
           <!-- (v0.19) the new interface's main menu. It borrows the sign-in fields and the saved matches from the classic one below (07u_ui2.js) -->
           <div class="u2-home" id="u2Home">
             <div class="u2-hero">
-              <div class="u2-bar"><button type="button" class="u2-tb lang-btn" data-noi18n aria-label="العربية / English">العربية</button></div>
+              <div class="u2-bar"><button type="button" class="u2-tb lang-btn" data-noi18n aria-label="العربية / English">العربية</button><button type="button" class="u2-ver" id="u2VerTop" data-noi18n aria-label="What's new"></button></div>
               <div class="u2-brand"><div class="u2-mark"><svg class="mark" viewBox="0 0 100 100" role="img" aria-label="Emirati Hokm"><defs><linearGradient id="mkGoldM" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6dc9a"/><stop offset=".55" stop-color="#e2b75c"/><stop offset="1" stop-color="#b98a2e"/></linearGradient></defs><path d="M14 94V44C14 26 30 12.5 50 4C70 12.5 86 26 86 44V94Z M22 94V45.5C22 31.5 34.6 20.6 50 13.4C65.4 20.6 78 31.5 78 45.5V94Z" fill="url(#mkGoldM)" fill-rule="evenodd"/><path d="M8 94H92V98.5H8Z" fill="url(#mkGoldM)"/><path d="M50 5C58 19 90 37 90 60C90 76 72 82 56 72C58 82 62 90 71 95L29 95C38 90 42 82 44 72C28 82 10 76 10 60C10 37 42 19 50 5Z" fill="url(#mkGoldM)" transform="translate(24.44 33.44) scale(0.51)"/></svg></div><h1 class="u2-title">Emirati Hokm</h1></div>
             </div>
             <div class="u2-sheet">
               <!-- (v0.32) on a wide screen these two stand side by side, on a phone one under the other -->
               <div class="u2-top">
               <section class="u2-me" id="u2Me" data-pin="off" aria-label="You">
+                <button type="button" class="u2-me-go" id="u2MeGo" aria-label="My stats" data-go="#btnStats"></button>
                 <button type="button" class="u2-av" id="u2Av" aria-label="Customize" data-go="#btnLook"></button>
                 <div class="u2-me-main" id="u2MeMain"><div class="u2-name" id="u2Name" data-noi18n></div><label class="lb-label" for="inpName">Username</label><input id="inpName" class="lb-input" maxlength="16" autocomplete="username" placeholder="Enter a unique username" spellcheck="false" lang="en" dir="ltr" inputmode="email" autocapitalize="off" autocorrect="off"><div class="pin-line"><input id="inpPin" class="lb-input pin" type="password" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="PIN" aria-label="PIN" disabled><input id="inpPin2" class="lb-input pin gone" type="password" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="Repeat PIN" aria-label="Repeat the PIN" disabled><span id="signedAs" class="signed-as gone"></span><button id="btnSignIn" class="gold-btn sign-btn" disabled data-tip="Sign in" data-desc="Sign in with your username and PIN — or create the account if the username is new. Your stats, avatar and settings come with you.">Sign in</button></div><p id="profHint" class="prof-hint"></p><p id="lbErr" class="lb-err" role="alert"></p></div>
               </section>
               <!-- (v0.32) the notification bar (07r_notice.js): what waits for the player, stacked; and under it how much of every kind of
                    cosmetic they have unlocked, each with a badge when something in it is new (07r_custom.js) -->
-              <section class="nb" id="u2Notes" aria-label="Notifications"><div class="nb-v" tabindex="0"></div><button type="button" class="nb-n" aria-label="Next notification" data-tip="Next notification"><span data-noi18n></span><svg class="u2-i" aria-hidden="true"><use href="#m-expand_more"/></svg></button></section>
+              <section class="nb" id="u2Notes" aria-label="Notifications"><div class="nb-v"></div><button type="button" class="nb-n" aria-label="Show all notifications" data-tip="Show all notifications"><span data-noi18n></span><svg class="u2-i" aria-hidden="true"><use href="#m-expand_more"/></svg></button></section>
               </div>
               <div class="uc" id="u2Counts" role="group" aria-label="What you have unlocked">
-                <button type="button" data-kind="deck" data-lead="deck" data-lead-n><b data-cnt="deck" data-noi18n></b><small>Decks</small></button><button type="button" data-kind="table" data-lead="table" data-lead-n><b data-cnt="table" data-noi18n></b><small>Tables</small></button><button type="button" data-kind="frame" data-lead="frame" data-lead-n><b data-cnt="frame" data-noi18n></b><small>Frames</small></button><button type="button" data-kind="title" data-lead="title" data-lead-n><b data-cnt="title" data-noi18n></b><small>Titles</small></button><button type="button" data-kind="win" data-lead="win" data-lead-n><b data-cnt="win" data-noi18n></b><small>Win effects</small></button><button type="button" data-kind="slam" data-lead="slam" data-lead-n><b data-cnt="slam" data-noi18n></b><small>Slam styles</small></button><button type="button" data-kind="wear" data-lead="wear design" data-lead-n><b data-cnt="wear" data-noi18n></b><small>Clothes</small></button>
+                <button type="button" data-kind="deck" data-lead="deck" data-lead-n><b data-cnt="deck" data-noi18n></b><small data-ar="ورق">Decks</small></button><button type="button" data-kind="joker" data-lead="joker" data-lead-n><b data-cnt="joker" data-noi18n></b><small>Jokers</small></button><button type="button" data-kind="table" data-lead="table" data-lead-n><b data-cnt="table" data-noi18n></b><small>Tables</small></button><button type="button" data-kind="team" data-lead="team" data-lead-n><b data-cnt="team" data-noi18n></b><small>Teams</small></button><button type="button" data-kind="frame" data-lead="frame" data-lead-n><b data-cnt="frame" data-noi18n></b><small>Frames</small></button><button type="button" data-kind="title" data-lead="title" data-lead-n><b data-cnt="title" data-noi18n></b><small>Titles</small></button><button type="button" data-kind="win" data-lead="win" data-lead-n><b data-cnt="win" data-noi18n></b><small>Win effects</small></button><button type="button" data-kind="slam" data-lead="slam" data-lead-n><b data-cnt="slam" data-noi18n></b><small data-ar="ضربات">Slam styles</small></button><button type="button" data-kind="wear" data-lead="wear design" data-lead-n><b data-cnt="wear" data-noi18n></b><small>Clothes</small></button>
               </div>
               <p class="u2-offline" id="u2Offline" role="status"><svg aria-hidden="true"><use href="#m-wifi_off"/></svg><span>You're offline. Games with bots, the tutorial and your avatar work as usual — online play comes back when you're connected.</span></p>
               <!-- (v0.30) the big button is Quick Play: a game with other players, for what was chosen last (the button at its end
@@ -310,6 +313,13 @@
                   <button type="button" class="u2-tile" data-mode="offline"><svg aria-hidden="true"><use href="#m-smart_toy"/></svg><b>Play with bots</b><small>Offline, no internet needed</small></button>
                 </div>
                 <div class="u2-list u2-quick hidden" id="u2Quick"><button type="button" class="u2-row" id="btnQuick"><svg aria-hidden="true"><use href="#m-play_arrow"/></svg><span><b>Play again</b><small id="u2QuickSub"></small></span></button></div>
+              </section>
+              <!-- (v0.33) the leaderboard, and a brief of it in four views (07r_board.js) -->
+              <section class="u2-sec u2-lead" aria-label="Leaderboard">
+                <div class="lbb" id="u2Board">
+                  <div class="lbb-h"><button type="button" class="u2-row" id="btnBoard"><svg aria-hidden="true"><use href="#m-trophy"/></svg><span><b>Leaderboard</b><small id="lbbSub">Every player and bot, ranked</small></span></button><div class="lbb-g" role="group" aria-label="Game"></div></div>
+                  <div class="lbb-b"></div>
+                </div>
               </section>
               <!-- (v0.27) today: the daily challenge, the season, the next achievement — and friends who are online -->
               <section class="u2-sec u2-today" aria-labelledby="u2hToday">
@@ -331,8 +341,8 @@
               <section class="u2-sec" aria-labelledby="u2hMore">
                 <h2 class="u2-h" id="u2hMore">More</h2>
                 <div class="u2-list">
-                  <button type="button" class="u2-row" id="btnBoard"><svg aria-hidden="true"><use href="#m-trophy"/></svg><span><b>Leaderboard</b><small>Every player and bot, ranked</small></span></button>
                   <button type="button" class="u2-row" id="btnTut"><svg aria-hidden="true"><use href="#m-school"/></svg><span><b>Tutorial</b><small>Learn the rules in a guided round</small></span></button>
+                  <button type="button" class="u2-row" id="btnGuide"><svg aria-hidden="true"><use href="#m-menu_book"/></svg><span><b>Guide</b><small>Everything the game can do, and a short tour</small></span></button>
                   <button type="button" class="u2-row" id="btnNews"><svg aria-hidden="true"><use href="#m-campaign"/></svg><span><b>What's new</b><small id="u2Ver"></small></span></button>
                   <button type="button" class="u2-row" data-go="settings"><svg aria-hidden="true"><use href="#m-settings"/></svg><span><b>Settings</b><small>Language, sound, notifications and the interface</small></span></button>
                   <button type="button" class="u2-row hidden" id="btnTrain"><svg aria-hidden="true"><use href="#m-science"/></svg><span><b>Bot training</b><small>Watch the bots play and mark their moves</small></span></button>
@@ -340,6 +350,11 @@
               </section>
               </div>
               <p class="u2-foot">Made for Emiratis. Developed by themajod, an Emirati.</p>
+              <!-- (v0.33) the very end of the menu: the build that waits to be tried (for those who may), and the game loaded again (07r_update.js) -->
+              <div class="u2-last">
+                <button type="button" class="u2-row hidden" id="btnTry"><svg aria-hidden="true"><use href="#m-science"/></svg><span><b></b><small></small></span></button>
+                <button type="button" class="u2-row" id="btnRestart"><svg aria-hidden="true"><use href="#m-refresh"/></svg><span><b class="rs-n" data-noi18n>Restart game</b><small>Loads it again. Nothing is lost.</small></span></button>
+              </div>
             </div>
           </div>
         </div>
@@ -388,6 +403,7 @@
               <div class="cz-col">
               <section data-p="tables" class="cz-card tbl-sec"><h3>Tables</h3><div data-cz="tables"></div></section>
               <section data-p="accent" class="cz-card"><h3 class="hc"><span>Accent</span><span class="cnt" data-cnt="colour" data-noi18n></span></h3><div data-cz="accent"></div></section>
+              <section data-p="teams" class="cz-card"><h3 class="hc"><span>Team colours</span><span class="cnt" data-cnt="team" data-noi18n></span></h3><div data-cz="teams"></div></section>
               </div>
             </div>
           </div>
@@ -444,6 +460,7 @@
               <div class="set-row"><span class="set-lab">Private messages</span><div class="seg" id="segPm"><button data-v="0" data-tip="Private messages: not allowed" data-desc="At this table everything written is read by everyone." data-ar="ممنوعة">Not allowed</button><button data-v="1" class="on" data-tip="Private messages: allowed" data-desc="Two people at the table may write to each other alone." data-ar="مسموحة">Allowed</button></div></div>
             </div>
             <div id="offRows" class="host-rows hidden">
+              <div class="set-row"><span class="set-lab">Guide</span><div class="seg" id="segGuide"><button data-v="0" class="on" data-tip="Guide: Off" data-desc="The game is played without notes.">Off</button><button data-v="1" data-tip="Guide: On" data-desc="Short notes explain the game while you play. They never play or choose for you.">On</button></div></div>
               <div class="set-row"><span class="set-lab">Friends can watch</span><div class="seg" id="segWatch"><button data-v="0" class="on" data-tip="Friends can watch: Off" data-desc="Nobody else sees this game.">Off</button><button data-v="1" data-tip="Friends can watch: On" data-desc="Your friends see this game in their Friends list and can watch it while you play. You need to be signed in and online.">On</button></div></div>
               <div class="set-row"><span class="set-lab">Action timers</span><div class="seg" id="segTimers"><button data-v="0" class="on" data-tip="Action timers: Off" data-desc="The game never plays a card for you: take all the time you like.">Off</button><button data-v="1" data-tip="Action timers: On" data-desc="You have as long for each move as in an online game. When the time is up, the game plays for you.">On</button></div></div>
               <div class="set-row"><span class="set-lab">Bot speed</span><div class="seg" id="segSpeed"><button data-v="fast" data-tip="Bot speed: Fast" data-desc="The bots think less. The deal, the cards and the results always move at the same speed.">Fast</button><button data-v="normal" class="on" data-tip="Bot speed: Normal" data-desc="The bots think as long as they always have.">Normal</button><button data-v="relaxed" data-tip="Bot speed: Relaxed" data-desc="The bots think a little longer. The deal, the cards and the results always move at the same speed.">Relaxed</button></div></div>
@@ -475,11 +492,11 @@
             <div class="tab-pane off" id="paneCheck" role="tabpanel">
             <div class="set-row" id="rowCkPlayers"><span class="set-lab">Players</span><div class="seg wrap6" id="segCkPlayers"><button data-v="3">3</button><button data-v="4" class="on">4</button><button data-v="5">5</button><button data-v="6">6</button><button data-v="7">7</button><button data-v="8">8</button><button data-v="9">9</button><button data-v="10">10</button></div></div>
             <div class="set-row"><span class="set-lab">Rounds to win</span><div class="seg wrap6" id="segCkRounds"><button data-v="1" data-tip="Quick game" data-desc="One round: whoever wins it wins the game.">Quick game</button><button data-v="3">3</button><button data-v="4" class="on">4</button><button data-v="5">5</button><button data-v="6">6</button></div></div>
-            <div class="set-row"><span class="set-lab">Check Jack swapped card</span><div class="seg" id="segCkJack"><button data-v="0" data-tip="Looking: not allowed" data-desc="A Jack's swap stays unseen: neither player may look at the card they received." data-ar="ممنوع">Not allowed</button><button data-v="1" class="on" data-tip="Looking: allowed" data-desc="After a Jack's swap the two players have 3 seconds to agree to look: if both do, each sees only the card they received." data-ar="مسموح">Allowed</button></div></div>
+            <div class="set-row"><span class="set-lab">Check Jack swapped card</span><div class="seg" id="segCkJack"><button data-v="0" data-tip="Looking: not allowed" data-desc="A Jack's swap stays unseen: neither player may look at the card they received." data-ar="ممنوع">Not allowed</button><button data-v="1" class="on" data-tip="Looking: allowed" data-desc="After a Jack's swap the two players have 6 seconds to agree to look: if both do, each sees only the card they received." data-ar="مسموح">Allowed</button></div></div>
             <div class="tx-sum" id="checkNote" aria-live="polite"></div>
             </div>
             </div>
-            <div class="set-row" id="rowLevel"><span class="set-lab">Bot skill</span><div class="seg wrap6" id="segLevel"><button data-v="beginner" data-tip="Beginner" data-desc="Bot Saif, Bot Moza and Bot Jassim: they remember little, bid shyly, often misjudge a card and rarely spot an illegal ruff.">Beginner</button><button data-v="intermediate" data-tip="Intermediate" data-desc="Bot Hamad, Bot Latifa and Bot Mariam: sensible play with a patchy memory and the odd misjudgement.">Intermediate</button><button data-v="professional" data-tip="Professional" data-desc="Bot Khalid, Bot Noura and Bot Omar: they count cards and voids, think the last tricks through and almost never slip.">Professional</button><button data-v="expert" class="on" data-tip="Expert" data-desc="Bot Zayed, Bot Hessa and Bot Fatima: perfect memory, precise bids, and most of the hand thought through before each card.">Expert</button><button data-v="unforgiving" data-tip="Unforgiving" data-desc="Bot Sultan, Bot Shamma and Bot Hazza: every hand is played out in their heads before they move. They bid exactly and punish every mistake.">Unforgiving</button><button data-v="random" data-tip="Random" data-desc="Every seat draws its own skill — mostly Professional or Expert, sometimes Intermediate, very rarely Unforgiving — never more than two alike.">Random</button></div><p class="set-note" id="levelNote">The chosen skill&#39;s bots sit against you; your other seats go to bots of the nearest skills.</p></div>
+            <div class="set-row" id="rowLevel"><span class="set-lab">Bot skill</span><div class="seg wrap6" id="segLevel"><button data-v="beginner" data-tip="Beginner" data-desc="Bot Saif, Bot Moza and Bot Jassim: they remember little, bid shyly, often misjudge a card and rarely spot an illegal ruff.">Beginner</button><button data-v="intermediate" data-tip="Intermediate" data-desc="Bot Hamad, Bot Latifa and Bot Mariam: sensible play with a patchy memory and the odd misjudgement.">Intermediate</button><button data-v="professional" data-tip="Professional" data-desc="Bot Khalid, Bot Noura and Bot Omar: they count cards and voids, think the last tricks through and almost never slip.">Professional</button><button data-v="expert" class="on" data-tip="Expert" data-desc="Bot Zayed, Bot Hessa and Bot Fatima: a very good memory, precise bids, and most of the hand thought through before each card.">Expert</button><button data-v="unforgiving" data-tip="Unforgiving" data-desc="Bot Sultan, Bot Shamma and Bot Hazza: every hand is played out in their heads before they move. They bid exactly and punish every mistake.">Unforgiving</button><button data-v="random" data-tip="Random" data-desc="Every seat draws its own skill — mostly Professional or Expert, sometimes Intermediate, very rarely Unforgiving — never more than two alike.">Random</button></div><p class="set-note" id="levelNote">The chosen skill&#39;s bots sit against you; your other seats go to bots of the nearest skills.</p></div>
           </div>
           </div>
           <!-- (v0.28.2) a hosted game: its settings one at a time, and all of them together at the end -->
@@ -545,7 +562,7 @@
         <button class="icon-btn" id="btnMute" aria-label="Toggle sound" data-tip="Sound" data-desc="Turn the sound effects on or off."><svg class="u2-i" aria-hidden="true"><use href="#m-volume_up"/></svg></button>
         <button class="icon-btn" id="btnMenu" aria-label="Settings" data-tip="Settings" data-desc="This game and its players, your profile, cards, tables and sound — and leaving the table. The host can also pause, switch teams, replace bots, remove players and end the game here."><svg class="u2-i" aria-hidden="true"><use href="#m-settings"/></svg></button>
       </div>
-      <div id="icons2"><button class="icon-btn hidden" id="btnCoachLog" aria-label="Coach" data-tip="Coach" data-desc="Every critique from your coach this game."><svg class="u2-i" aria-hidden="true"><use href="#m-school"/></svg></button><button class="icon-btn hidden" id="btnChat" aria-label="Chat" data-tip="Chat" data-desc="Talk to the table, or to one person in private: messages, replies, reactions, quick phrases and emoji."><svg class="u2-i" aria-hidden="true"><use href="#m-chat"/></svg><span id="chatBadge" class="badge hidden">0</span></button><button class="icon-btn hidden" id="btnPause" aria-label="Pause the game" data-tip="Pause" data-desc="Only the host has this button. It stops the game for everyone — timers and bots too — and turns every card face down until the host resumes."><svg class="u2-i" aria-hidden="true"><use href="#m-pause"/></svg></button></div>
+      <div id="icons2"><button class="icon-btn hidden" id="btnCoachLog" aria-label="Coach" data-tip="Coach" data-desc="Every critique from your coach this game."><svg class="u2-i" aria-hidden="true"><use href="#m-school"/></svg></button><button class="icon-btn hidden" id="btnChat" aria-label="Chat" data-tip="Chat" data-desc="Talk to the table, or to one person in private: messages, replies, reactions, quick phrases and emoji."><svg class="u2-i" aria-hidden="true"><use href="#m-chat"/></svg><span id="chatBadge" class="badge hidden">0</span></button><button class="icon-btn hidden" id="btnPause" aria-label="Pause the game" data-tip="Pause" data-desc="Only the host has this button. It stops the game for everyone — timers and bots too — and turns every card face down until the host resumes."><svg class="u2-i" aria-hidden="true"><use href="#m-pause"/></svg></button><button class="icon-btn hidden" id="btnEmo" aria-label="Emoji" aria-expanded="false" data-tip="Emoji" data-desc="Your six emoji: a tap shows one over your seat for the table to see."><svg class="u2-i" aria-hidden="true"><use href="#m-mood"/></svg></button></div>
       <button id="btnCS" class="corner-btn cs hidden" data-tip="Bawen (Clean Sweep)" data-desc="Raise your bid to a Bawen. Make it and your team wins the Game on the spot; miss it and your team loses the Game on the spot. No points change hands. Only on a bid under 8, early in the round, while the opponents have no trick."><svg class="u2-i" aria-hidden="true"><use href="#m-sweep"/></svg>Bawen (Clean Sweep)</button>
       <button id="btnForfeit" class="corner-btn ff hidden" data-tip="Forfeit" data-desc="Concede this round for your team: the Donald's bid is scored as made and everyone's remaining cards are shown."><svg class="u2-i" aria-hidden="true"><use href="#m-flag"/></svg>Forfeit</button>
       <button id="btnChal" class="corner-btn chal hidden" data-tip="Challenge ruff" data-desc="Accuse an opponent of playing off-suit while still holding the lead suit. Guilty: your team +18. Innocent: their team +18."><svg class="u2-i" aria-hidden="true"><use href="#m-gavel"/></svg>Challenge ruff</button>
