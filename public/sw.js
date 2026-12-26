@@ -1,12 +1,13 @@
-/* Emirati Hokm v0.34 — offline cache */
-const CACHE = 'eh-v0.34-f6de2de431';
-const FILES = ["./","js/lang.js?v=8150023df3","js/engine.js?v=340855a2ae","js/art.js?v=c0e6d812f9","js/audio.js?v=1844431643","js/ui.js?v=0e9864e572","js/fx.js?v=c4aefba723","js/app.js?v=12bee3301c","config.js","css/hokm.css?v=1082ecba74","fonts/OFL.txt","fonts/hokm-signs.woff2","fonts/readex-pro-arabic-wght-normal.woff2","fonts/readex-pro-latin-ext-wght-normal.woff2","fonts/readex-pro-latin-wght-normal.woff2","icons/icon.svg","icons/icon-192.png","icons/icon-512.png","icons/apple-touch-icon.png","favicon.ico","apple-touch-icon.png","manifest.webmanifest","404.html"];
+/* Emirati Hokm v0.35 — offline cache */
+const CACHE = 'eh-v0.35-5657cab215';
+const MUSIC = ["music/caravan-road.mp3?v=85c5bee6b3","music/evening-in-cairo.mp3?v=8db04a7e6f","music/falcons-flight.mp3?v=a298a94cf6","music/gulf-shore.mp3?v=c49ea51b8f","music/lanterns-at-dusk.mp3?v=9401b0c481","music/morning-in-the-levant.mp3?v=4bc0e77b30","music/oud-by-night.mp3?v=e083e2cd76","music/over-the-dunes.mp3?v=806baee92e","music/pearl-divers.mp3?v=aa8dd43446","music/rain-in-the-courtyard.mp3?v=8aab47f168","music/samai.mp3?v=8e5f71d8e5","music/stars-over-liwa.mp3?v=78b91c391c"];                     // (the music: kept once it was heard, in a store of its own that outlives an update)
+const FILES = ["./","data/emoji.json?v=3df292c09d","js/lang.js?v=f8bb887cac","js/engine.js?v=03303df555","js/art.js?v=b0fb1b966a","js/audio.js?v=99a1d1ecfc","js/ui.js?v=3f95ed7a12","js/fx.js?v=75d5eb9bf7","js/app.js?v=115c30da46","config.js","css/hokm.css?v=4fc9000a48","fonts/OFL.txt","fonts/hokm-signs.woff2","fonts/readex-pro-arabic-wght-normal.woff2","fonts/readex-pro-latin-ext-wght-normal.woff2","fonts/readex-pro-latin-wght-normal.woff2","icons/icon.svg","icons/icon-192.png","icons/icon-512.png","icons/apple-touch-icon.png","favicon.ico","apple-touch-icon.png","manifest.webmanifest","404.html"];
 /* (v0.28) a file is kept only if it is the very one this version was built with (its address carries the first letters of
    its SHA-256): while a deploy is still spreading, an older file under a new address is refused — the whole install then
    fails, the version before stays in charge, and the browser tries again later */
 const right = async (url, res) => { const v = /[?&]v=([0-9a-f]{10})/.exec(url); if (!v || !self.crypto || !crypto.subtle) return true; const d = new Uint8Array(await crypto.subtle.digest('SHA-256', await res.clone().arrayBuffer())); return [...d.slice(0, 5)].map(x => x.toString(16).padStart(2, '0')).join('') === v[1]; };
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => Promise.all(FILES.map(async f => { const res = await fetch(new Request(f, { cache: 'reload' })); if (!res.ok || !(await right(f, res))) throw new Error('not this version: ' + f); await c.put(f, res); }))).then(() => self.skipWaiting())); });
-self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('eh-') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
+self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('eh-') && k !== CACHE).map(k => caches.delete(k)))).then(() => caches.open('ehmusic')).then(c => c.keys().then(rs => Promise.all(rs.filter(r => !MUSIC.some(m => r.url.endsWith('/' + m))).map(r => c.delete(r))))).catch(() => { }).then(() => self.clients.claim())); });
 /* (v0.20) the network, but never for long: with a copy on the device, a connection that carries nothing (no signal, a
    Wi-Fi that wants its login page first) gives way to the copy after a moment instead of leaving the page blank */
 let slowTill = 0;                                                         // (a dead connection just now: the next asks don't wait on it either)
@@ -24,13 +25,14 @@ const fresh = (r, key, opt) => caches.match(key).then(hit => new Promise(done =>
 const SLOW_MS = 3500;
 /* (v0.32) what belongs to the game: the page itself (with or without an invite's code), and its own files */
 const HERE = new URL('./', location.href).pathname;
-const own = p => p.startsWith(HERE) && /^(|index\.html|config\.js|manifest\.webmanifest|favicon\.ico|apple-touch-icon\.png|(js|css|icons|fonts)\/.*)$/.test(p.slice(HERE.length));
+const own = p => p.startsWith(HERE) && /^(|index\.html|config\.js|manifest\.webmanifest|favicon\.ico|apple-touch-icon\.png|(js|css|icons|fonts|music|data)\/.*)$/.test(p.slice(HERE.length));
 self.addEventListener('fetch', e => {
   const r = e.request, u = new URL(r.url);
   if (r.method !== 'GET' || u.origin !== location.origin || u.pathname.indexOf('/api/') >= 0) return;          // the game's server, the network library and anything from elsewhere go straight out
   if (!own(u.pathname)) return;                                                                                        // (v0.32: any other page at this address is not the game's: the browser fetches it as if this file weren't there)
   if (u.pathname.endsWith('/config.js')) { e.respondWith(fresh(r, 'config.js', { cache: 'no-store' })); return; }      // the owner's settings: the newest copy when online
   if (r.mode === 'navigate') { e.respondWith(fresh(r, './')); return; }                                               // the page: fresh when online, the device's copy when not
+  if (/\.mp3$/.test(u.pathname)) { e.respondWith(caches.open('ehmusic').then(ca => ca.match(r).then(hit => hit || fetch(r).then(res => { if (res.status === 200) { const c = res.clone(); right(r.url, res).then(ok => { if (ok) ca.put(r, c); }).catch(() => { }); } return res; })))); return; }
   e.respondWith(caches.match(r).then(hit => hit || fetch(r).then(res => { if (res.ok) { const c = res.clone(); right(r.url, res).then(ok => { if (ok) caches.open(CACHE).then(ca => ca.put(r, c)); }, () => { }); } return res; })));   // exact address: a new build never mixes with an old one
 });
 /* (v0.27) notices from the game's server, shown while no page of the game is on the screen: an invite, your turn, a

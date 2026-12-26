@@ -2,12 +2,12 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#150d09"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="description" content="Emirati Majlis card games: Hokm for 4 or 6 players, Trix for 4, and Check for 3 to 8. Play offline against smart bots, or online with friends using a 6-character Match Code.">
+<meta name="description" content="Emirati Majlis card games: Hokm for 4 or 6 players, Trix for 4, and Check for 3 to 10. Play offline against smart bots, or online with friends using a 6-character Match Code.">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Emirati Hokm"><meta property="og:title" content="Emirati Hokm — الحكم الإماراتي">
-<meta property="og:description" content="Emirati Majlis card games: Hokm for 4 or 6 players, Trix for 4, and Check for 3 to 8. Play with friends online, or against smart bots offline.">
+<meta property="og:description" content="Emirati Majlis card games: Hokm for 4 or 6 players, Trix for 4, and Check for 3 to 10. Play with friends online, or against smart bots offline.">
 <meta property="og:url" content="https://emiratihokm.app/"><meta property="og:image" content="https://emiratihokm.app/icons/icon-512.png"><meta name="twitter:card" content="summary">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml"><link rel="icon" href="favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest">
-<title>Emirati Hokm v0.34</title>
+<title>Emirati Hokm v0.35</title>
 <script>(function () {
   var HOME = "https://emiratihokm.app", d = document.documentElement;
   function b64(s) { return btoa(unescape(encodeURIComponent(s))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
@@ -44,8 +44,8 @@
     var ar = false; try { ar = localStorage.getItem('eh_lang') === 'ar'; } catch (e) { }
     ['latin'].concat(ar ? ['arabic'] : []).forEach(function (f) { var l = document.createElement('link'); l.rel = 'preload'; l.as = 'font'; l.type = 'font/woff2'; l.crossOrigin = 'anonymous'; l.href = 'fonts/readex-pro-' + f + '-wght-normal.woff2'; document.head.appendChild(l); }); }
 })();</script>
-<link rel="stylesheet" href="css/hokm.css?v=1082ecba74">
-<script>(function () { var E = self.__EXP = {"lang":"9ddc9690ff","engine":"0f8778f60c","art":"9578949568","audio":"af9df4ba37","ui":"758d801395","fx":"1c0e9438b2","app":"34b8eb87ba","css":"0670a5d3d3"}, n = 0, on = false; try { n = +sessionStorage.getItem('eh_mix') || 0; } catch (e) { }
+<link rel="stylesheet" href="css/hokm.css?v=4fc9000a48">
+<script>(function () { var E = self.__EXP = {"lang":"27488388f7","engine":"ff09fe2a0c","art":"8c40693b64","audio":"4eaa2ce61d","ui":"6dabec358b","fx":"8423af3eb8","app":"fc671f40ac","css":"4454dfab1d"}, n = 0, on = false; try { n = +sessionStorage.getItem('eh_mix') || 0; } catch (e) { }
   self.__MIX = function (w) { if (on) return; on = true; console.warn('mixed versions: ' + w); if (n >= 6 || !/^https?:$/.test(location.protocol)) return; try { sessionStorage.setItem('eh_mix', n + 1); } catch (e) { }
     var us = [].map.call(document.querySelectorAll('script[src*="?v="], link[href*="hokm.css"]'), function (x) { return x.src || x.href; });
     setTimeout(function () { var go = function () { location.reload(); }; var del = self.caches ? caches.keys().then(function (k) { return Promise.all(k.filter(function (x) { return /^eh-/.test(x); }).map(function (x) { return caches.open(x).then(function (c) { return Promise.all(us.map(function (u) { return c.delete(u); })); }); })); }) : Promise.resolve();
@@ -53,13 +53,13 @@
   addEventListener('DOMContentLoaded', function () { var G = self.__GOT || {}, c = getComputedStyle(document.documentElement).getPropertyValue('--build').trim(); for (var k in E) if (k !== 'css' && !G[k]) return self.__MIX(k); if (c && c !== E.css) return self.__MIX('css'); try { sessionStorage.removeItem('eh_mix'); } catch (e) { } });
 })();</script>
 <script defer src="config.js"></script>
-<script defer src="js/lang.js?v=8150023df3"></script>
-<script defer src="js/engine.js?v=340855a2ae"></script>
-<script defer src="js/art.js?v=c0e6d812f9"></script>
-<script defer src="js/audio.js?v=1844431643"></script>
-<script defer src="js/ui.js?v=0e9864e572"></script>
-<script defer src="js/fx.js?v=c4aefba723"></script>
-<script defer src="js/app.js?v=12bee3301c"></script>
+<script defer src="js/lang.js?v=f8bb887cac"></script>
+<script defer src="js/engine.js?v=03303df555"></script>
+<script defer src="js/art.js?v=b0fb1b966a"></script>
+<script defer src="js/audio.js?v=99a1d1ecfc"></script>
+<script defer src="js/ui.js?v=3f95ed7a12"></script>
+<script defer src="js/fx.js?v=75d5eb9bf7"></script>
+<script defer src="js/app.js?v=115c30da46"></script>
 </head><body>
 <svg id="svgdefs" width="0" height="0" style="position:absolute;width:0;height:0" aria-hidden="true">
   <defs>
@@ -317,7 +317,7 @@
               <!-- (v0.33) the leaderboard, and a brief of it in four views (07r_board.js) -->
               <section class="u2-sec u2-lead" aria-label="Leaderboard">
                 <div class="lbb" id="u2Board">
-                  <div class="lbb-h"><button type="button" class="u2-row" id="btnBoard"><svg aria-hidden="true"><use href="#m-trophy"/></svg><span><b>Leaderboard</b><small id="lbbSub">Every player and bot, ranked</small></span></button><div class="lbb-g" role="group" aria-label="Game"></div></div>
+                  <div class="lbb-h"><button type="button" class="u2-row" id="btnBoard"><svg aria-hidden="true"><use href="#m-trophy"/></svg><span><b>Leaderboard</b><small id="lbbSub" class="lbb-sub">Every player and bot, ranked</small></span></button><div class="lbb-g" role="group" aria-label="Game"></div></div>
                   <div class="lbb-b"></div>
                 </div>
               </section>
@@ -497,7 +497,7 @@
             <div class="tx-sum" id="checkNote" aria-live="polite"></div>
             </div>
             </div>
-            <div class="set-row" id="rowLevel"><span class="set-lab">Bot skill</span><div class="seg wrap6" id="segLevel"><button data-v="beginner" data-tip="Beginner" data-desc="Bot Saif, Bot Moza and Bot Jassim: they remember little, bid shyly, often misjudge a card and rarely spot an illegal ruff.">Beginner</button><button data-v="intermediate" data-tip="Intermediate" data-desc="Bot Hamad, Bot Latifa and Bot Mariam: sensible play with a patchy memory and the odd misjudgement.">Intermediate</button><button data-v="professional" data-tip="Professional" data-desc="Bot Khalid, Bot Noura and Bot Omar: they count cards and voids, think the last tricks through and almost never slip.">Professional</button><button data-v="expert" class="on" data-tip="Expert" data-desc="Bot Zayed, Bot Hessa and Bot Fatima: a very good memory, precise bids, and most of the hand thought through before each card.">Expert</button><button data-v="unforgiving" data-tip="Unforgiving" data-desc="Bot Sultan, Bot Shamma and Bot Hazza: every hand is played out in their heads before they move. They bid exactly and punish every mistake.">Unforgiving</button><button data-v="random" data-tip="Random" data-desc="Every seat draws its own skill — mostly Professional or Expert, sometimes Intermediate, very rarely Unforgiving — never more than two alike.">Random</button></div><p class="set-note" id="levelNote">The chosen skill&#39;s bots sit against you; your other seats go to bots of the nearest skills.</p></div>
+            <div class="set-row" id="rowLevel"><span class="set-lab">Bot skill</span><div class="seg wrap6" id="segLevel"><button data-v="beginner" data-tip="Beginner" data-desc="Bot Saif, Bot Moza and Bot Jassim: they remember little, bid shyly, often misjudge a card and rarely spot an illegal ruff.">Beginner</button><button data-v="intermediate" data-tip="Intermediate" data-desc="Bot Hamad, Bot Latifa and Bot Mariam: sensible play with a patchy memory and the odd misjudgement.">Intermediate</button><button data-v="professional" data-tip="Professional" data-desc="Bot Khalid, Bot Noura and Bot Omar: they count cards and voids, think the last tricks through and almost never slip.">Professional</button><button data-v="expert" class="on" data-tip="Expert" data-desc="Bot Zayed, Bot Hessa and Bot Fatima: a very good memory, precise bids, and most of the hand thought through before each card.">Expert</button><button data-v="unforgiving" data-tip="Unforgiving" data-desc="Bot Sultan, Bot Shamma and Bot Hazza: every hand is played out in their heads before they move. They bid exactly and punish every mistake.">Unforgiving</button><button data-v="random" data-tip="Random" data-desc="Every seat draws its own skill — mostly Professional or Expert, sometimes Intermediate, very rarely Unforgiving — never more than two alike.">Random</button><button data-v="deranged" data-tip="Deranged" data-desc="Bot Khamis, Bot Wadha and Bot Shaheen: every move is picked at random from what bots of every skill would play. Nobody knows what comes next, not even the bots.">Deranged</button></div><p class="set-note" id="levelNote">The chosen skill&#39;s bots sit against you; your other seats go to bots of the nearest skills.</p></div>
           </div>
           </div>
           <!-- (v0.28.2) a hosted game: its settings one at a time, and all of them together at the end -->
@@ -515,7 +515,7 @@
   <!-- ======================= GAME ======================= -->
   <section id="game" class="screen hidden">
     <div id="stage">
-      <div id="table"><div id="feltWeave"></div></div>
+      <div id="table"><div id="feltWeave"></div><div id="tableRim"></div></div>
       <div id="leadMotif" aria-hidden="true"></div>
       <div id="bjMotif" aria-hidden="true"><svg viewBox="0 0 100 100"><use href="#jester"/></svg></div>
       <div id="lobbyLayer" class="hidden">
@@ -565,6 +565,7 @@
       <div id="icons2"><button class="icon-btn hidden" id="btnCoachLog" aria-label="Coach" data-tip="Coach" data-desc="Every critique from your coach this game."><svg class="u2-i" aria-hidden="true"><use href="#m-school"/></svg></button><button class="icon-btn hidden" id="btnChat" aria-label="Chat" data-tip="Chat" data-desc="Talk to the table, or to one person in private: messages, replies, reactions, quick phrases and emoji."><svg class="u2-i" aria-hidden="true"><use href="#m-chat"/></svg><span id="chatBadge" class="badge hidden">0</span></button><button class="icon-btn hidden" id="btnPause" aria-label="Pause the game" data-tip="Pause" data-desc="Only the host has this button. It stops the game for everyone — timers and bots too — and turns every card face down until the host resumes."><svg class="u2-i" aria-hidden="true"><use href="#m-pause"/></svg></button><button class="icon-btn hidden" id="btnEmo" aria-label="Emoji" aria-expanded="false" data-tip="Emoji" data-desc="Your six emoji: a tap shows one over your seat for the table to see."><svg class="u2-i" aria-hidden="true"><use href="#m-mood"/></svg></button></div>
       <button id="btnCS" class="corner-btn cs hidden" data-tip="Bawen (Clean Sweep)" data-desc="Raise your bid to a Bawen. Make it and your team wins the Game on the spot; miss it and your team loses the Game on the spot. No points change hands. Only on a bid under 8, early in the round, while the opponents have no trick."><svg class="u2-i" aria-hidden="true"><use href="#m-sweep"/></svg>Bawen (Clean Sweep)</button>
       <button id="btnForfeit" class="corner-btn ff hidden" data-tip="Forfeit" data-desc="Concede this round for your team: the Donald's bid is scored as made and everyone's remaining cards are shown."><svg class="u2-i" aria-hidden="true"><use href="#m-flag"/></svg>Forfeit</button>
+      <button id="btnFin" class="corner-btn fin hidden" type="button" data-tip="Auto-complete" data-desc="Have the rest of this contract played for you, quickly: you are almost certain to finish third or last."></button>
       <button id="btnChal" class="corner-btn chal hidden" data-tip="Challenge ruff" data-desc="Accuse an opponent of playing off-suit while still holding the lead suit. Guilty: your team +18. Innocent: their team +18."><svg class="u2-i" aria-hidden="true"><use href="#m-gavel"/></svg>Challenge ruff</button>
       <div id="center"></div>
       <div id="banner"></div>
