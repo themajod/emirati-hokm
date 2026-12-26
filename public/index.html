@@ -7,7 +7,7 @@
 <meta property="og:description" content="Emirati Majlis card games: Hokm for 4 or 6 players, Trix for 4, and Check for 3 to 8. Play with friends online, or against smart bots offline.">
 <meta property="og:url" content="https://emiratihokm.app/"><meta property="og:image" content="https://emiratihokm.app/icons/icon-512.png"><meta name="twitter:card" content="summary">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml"><link rel="icon" href="favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest">
-<title>Emirati Hokm v0.33</title>
+<title>Emirati Hokm v0.33.1</title>
 <script>(function () {
   var HOME = "https://emiratihokm.app", d = document.documentElement;
   function b64(s) { return btoa(unescape(encodeURIComponent(s))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
@@ -45,7 +45,7 @@
     ['latin'].concat(ar ? ['arabic'] : []).forEach(function (f) { var l = document.createElement('link'); l.rel = 'preload'; l.as = 'font'; l.type = 'font/woff2'; l.crossOrigin = 'anonymous'; l.href = 'fonts/readex-pro-' + f + '-wght-normal.woff2'; document.head.appendChild(l); }); }
 })();</script>
 <link rel="stylesheet" href="css/hokm.css?v=299fa5d75d">
-<script>(function () { var E = self.__EXP = {"lang":"11fcc49936","engine":"a0da1bfb9a","art":"a66fc7c6ab","audio":"af9df4ba37","ui":"270af76a90","fx":"84308c6088","app":"708e189582","css":"cdfed2f7f3"}, n = 0, on = false; try { n = +sessionStorage.getItem('eh_mix') || 0; } catch (e) { }
+<script>(function () { var E = self.__EXP = {"lang":"60bbc286ce","engine":"9622d61873","art":"8c1d6d1eae","audio":"af9df4ba37","ui":"8743035d72","fx":"84308c6088","app":"708e189582","css":"cdfed2f7f3"}, n = 0, on = false; try { n = +sessionStorage.getItem('eh_mix') || 0; } catch (e) { }
   self.__MIX = function (w) { if (on) return; on = true; console.warn('mixed versions: ' + w); if (n >= 6 || !/^https?:$/.test(location.protocol)) return; try { sessionStorage.setItem('eh_mix', n + 1); } catch (e) { }
     var us = [].map.call(document.querySelectorAll('script[src*="?v="], link[href*="hokm.css"]'), function (x) { return x.src || x.href; });
     setTimeout(function () { var go = function () { location.reload(); }; var del = self.caches ? caches.keys().then(function (k) { return Promise.all(k.filter(function (x) { return /^eh-/.test(x); }).map(function (x) { return caches.open(x).then(function (c) { return Promise.all(us.map(function (u) { return c.delete(u); })); }); })); }) : Promise.resolve();
@@ -53,11 +53,11 @@
   addEventListener('DOMContentLoaded', function () { var G = self.__GOT || {}, c = getComputedStyle(document.documentElement).getPropertyValue('--build').trim(); for (var k in E) if (k !== 'css' && !G[k]) return self.__MIX(k); if (c && c !== E.css) return self.__MIX('css'); try { sessionStorage.removeItem('eh_mix'); } catch (e) { } });
 })();</script>
 <script defer src="config.js"></script>
-<script defer src="js/lang.js?v=1393728d17"></script>
-<script defer src="js/engine.js?v=c0605672e3"></script>
-<script defer src="js/art.js?v=dd4ba363c1"></script>
+<script defer src="js/lang.js?v=0c4f8f6d76"></script>
+<script defer src="js/engine.js?v=5c1ab8cfc0"></script>
+<script defer src="js/art.js?v=6a9d0ab25b"></script>
 <script defer src="js/audio.js?v=1844431643"></script>
-<script defer src="js/ui.js?v=079d9ac3c8"></script>
+<script defer src="js/ui.js?v=26f0958ce6"></script>
 <script defer src="js/fx.js?v=2e5fd9bc56"></script>
 <script defer src="js/app.js?v=beb99a210f"></script>
 </head><body>
