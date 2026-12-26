@@ -7,7 +7,7 @@
 <meta property="og:description" content="Emirati Majlis card games: Hokm for 4 or 6 players, Trix for 4, and Check for 3 to 8. Play with friends online, or against smart bots offline.">
 <meta property="og:url" content="https://emiratihokm.app/"><meta property="og:image" content="https://emiratihokm.app/icons/icon-512.png"><meta name="twitter:card" content="summary">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml"><link rel="icon" href="favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest">
-<title>Emirati Hokm v0.33.1</title>
+<title>Emirati Hokm v0.34</title>
 <script>(function () {
   var HOME = "https://emiratihokm.app", d = document.documentElement;
   function b64(s) { return btoa(unescape(encodeURIComponent(s))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
@@ -44,8 +44,8 @@
     var ar = false; try { ar = localStorage.getItem('eh_lang') === 'ar'; } catch (e) { }
     ['latin'].concat(ar ? ['arabic'] : []).forEach(function (f) { var l = document.createElement('link'); l.rel = 'preload'; l.as = 'font'; l.type = 'font/woff2'; l.crossOrigin = 'anonymous'; l.href = 'fonts/readex-pro-' + f + '-wght-normal.woff2'; document.head.appendChild(l); }); }
 })();</script>
-<link rel="stylesheet" href="css/hokm.css?v=299fa5d75d">
-<script>(function () { var E = self.__EXP = {"lang":"60bbc286ce","engine":"9622d61873","art":"8c1d6d1eae","audio":"af9df4ba37","ui":"8743035d72","fx":"84308c6088","app":"708e189582","css":"cdfed2f7f3"}, n = 0, on = false; try { n = +sessionStorage.getItem('eh_mix') || 0; } catch (e) { }
+<link rel="stylesheet" href="css/hokm.css?v=1082ecba74">
+<script>(function () { var E = self.__EXP = {"lang":"9ddc9690ff","engine":"0f8778f60c","art":"9578949568","audio":"af9df4ba37","ui":"758d801395","fx":"1c0e9438b2","app":"34b8eb87ba","css":"0670a5d3d3"}, n = 0, on = false; try { n = +sessionStorage.getItem('eh_mix') || 0; } catch (e) { }
   self.__MIX = function (w) { if (on) return; on = true; console.warn('mixed versions: ' + w); if (n >= 6 || !/^https?:$/.test(location.protocol)) return; try { sessionStorage.setItem('eh_mix', n + 1); } catch (e) { }
     var us = [].map.call(document.querySelectorAll('script[src*="?v="], link[href*="hokm.css"]'), function (x) { return x.src || x.href; });
     setTimeout(function () { var go = function () { location.reload(); }; var del = self.caches ? caches.keys().then(function (k) { return Promise.all(k.filter(function (x) { return /^eh-/.test(x); }).map(function (x) { return caches.open(x).then(function (c) { return Promise.all(us.map(function (u) { return c.delete(u); })); }); })); }) : Promise.resolve();
@@ -53,13 +53,13 @@
   addEventListener('DOMContentLoaded', function () { var G = self.__GOT || {}, c = getComputedStyle(document.documentElement).getPropertyValue('--build').trim(); for (var k in E) if (k !== 'css' && !G[k]) return self.__MIX(k); if (c && c !== E.css) return self.__MIX('css'); try { sessionStorage.removeItem('eh_mix'); } catch (e) { } });
 })();</script>
 <script defer src="config.js"></script>
-<script defer src="js/lang.js?v=0c4f8f6d76"></script>
-<script defer src="js/engine.js?v=5c1ab8cfc0"></script>
-<script defer src="js/art.js?v=6a9d0ab25b"></script>
+<script defer src="js/lang.js?v=8150023df3"></script>
+<script defer src="js/engine.js?v=340855a2ae"></script>
+<script defer src="js/art.js?v=c0e6d812f9"></script>
 <script defer src="js/audio.js?v=1844431643"></script>
-<script defer src="js/ui.js?v=26f0958ce6"></script>
-<script defer src="js/fx.js?v=2e5fd9bc56"></script>
-<script defer src="js/app.js?v=beb99a210f"></script>
+<script defer src="js/ui.js?v=0e9864e572"></script>
+<script defer src="js/fx.js?v=c4aefba723"></script>
+<script defer src="js/app.js?v=12bee3301c"></script>
 </head><body>
 <svg id="svgdefs" width="0" height="0" style="position:absolute;width:0;height:0" aria-hidden="true">
   <defs>
@@ -407,6 +407,7 @@
               </div>
             </div>
           </div>
+          <div id="lookSync"></div>
           <p id="lookNote" class="look-note"></p>
           <button id="btnLookDone" class="gold-btn big">Continue</button>
         </div>
@@ -515,7 +516,6 @@
   <section id="game" class="screen hidden">
     <div id="stage">
       <div id="table"><div id="feltWeave"></div></div>
-      <svg id="medallion" viewBox="-100 -100 200 200" aria-hidden="true"></svg>
       <div id="leadMotif" aria-hidden="true"></div>
       <div id="bjMotif" aria-hidden="true"><svg viewBox="0 0 100 100"><use href="#jester"/></svg></div>
       <div id="lobbyLayer" class="hidden">
