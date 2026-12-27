@@ -1,8 +1,8 @@
-/* Emirati Hokm v0.35.1 — offline cache */
-const CACHE = 'eh-v0.35.1-65033668ec';
+/* Emirati Hokm v0.36 — offline cache */
+const CACHE = 'eh-v0.36-a0ce42393a';
 const MUSIC = ["music/caravan-road.mp3?v=85c5bee6b3","music/evening-in-cairo.mp3?v=8db04a7e6f","music/falcons-flight.mp3?v=a298a94cf6","music/gulf-shore.mp3?v=c49ea51b8f","music/lanterns-at-dusk.mp3?v=9401b0c481","music/morning-in-the-levant.mp3?v=4bc0e77b30","music/oud-by-night.mp3?v=e083e2cd76","music/over-the-dunes.mp3?v=806baee92e","music/pearl-divers.mp3?v=aa8dd43446","music/rain-in-the-courtyard.mp3?v=8aab47f168","music/samai.mp3?v=8e5f71d8e5","music/stars-over-liwa.mp3?v=78b91c391c"];                     // (the music: kept once it was heard, in a store of its own that outlives an update)
-const FILES = ["./","data/emoji.json?v=3df292c09d","js/ar.js?v=7aadfd67e6","js/lang.js?v=ba2e4bed21","js/engine.js?v=9cfb522d33","js/art.js?v=379b1ac4a6","js/audio.js?v=99a1d1ecfc","js/ui.js?v=4ae6bdfbc1","js/fx.js?v=cf59a1f5fd","js/app.js?v=7ca5ab2150","config.js","css/hokm.css?v=b413933e80","fonts/hokm-signs.woff2","fonts/readex-pro-arabic-wght-normal.woff2","fonts/readex-pro-latin-ext-wght-normal.woff2","fonts/readex-pro-latin-wght-normal.woff2","icons/icon.svg","icons/icon-192.png","favicon.ico","manifest.webmanifest"];
-const PAGE = '98158de173';
+const FILES = ["./","data/emoji.json?v=3df292c09d","js/ar.js?v=b23aaad024","js/lang.js?v=c9bd9a0ebf","js/engine.js?v=d78ebf123b","js/art.js?v=212e9e04b5","js/wear.js?v=58eefd4b69","js/audio.js?v=99a1d1ecfc","js/ui.js?v=dab74a1e90","js/fx.js?v=3d8466fb10","js/app.js?v=47247f7cf3","config.js","css/hokm.css?v=9117d817f9","fonts/hokm-signs.woff2","fonts/readex-pro-arabic-wght-normal.woff2","fonts/readex-pro-latin-ext-wght-normal.woff2","fonts/readex-pro-latin-wght-normal.woff2","icons/icon.svg","icons/icon-192.png","icons/badge.png","favicon.ico","manifest.webmanifest"];
+const PAGE = 'd6afe67511';
 /* (v0.28) a file is kept only if it is the very one this version was built with (its address carries the first letters of
    its SHA-256): while a deploy is still spreading, an older file under a new address is refused — the whole install then
    fails, the version before stays in charge, and the browser tries again later. (v0.35.1: the page itself too: it names every script it asks for) */
@@ -56,7 +56,7 @@ self.addEventListener('push', e => {
   let d = {}; try { d = e.data ? e.data.json() : {}; } catch (x) { d = {}; }
   const rtl = d.lang === 'ar';
   e.waitUntil(self.registration.showNotification(d.title || (rtl ? 'الحكم الإماراتي' : 'Emirati Hokm'), {
-    body: d.body || '', tag: d.tag || d.k || 'eh', renotify: true, icon: 'icons/icon-192.png', badge: 'icons/icon-192.png',
+    body: d.body || '', tag: d.tag || d.k || 'eh', renotify: true, icon: 'icons/icon-192.png', badge: 'icons/badge.png',
     dir: rtl ? 'rtl' : 'ltr', lang: rtl ? 'ar' : 'en', data: { url: d.url || './', k: d.k || '', code: d.code || '', from: d.from || '' } }));
 });
 self.addEventListener('notificationclick', e => {

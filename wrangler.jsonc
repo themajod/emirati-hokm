@@ -5,7 +5,7 @@
   "main": "worker/index.js",
   "compatibility_date": "2026-10-01",
   // (v0.20) an address that isn't the game gets a page that says so, and leads back
-  "assets": { "directory": "./public", "binding": "ASSETS", "not_found_handling": "404-page" },
+  "assets": { "directory": "./public", "binding": "ASSETS", "not_found_handling": "404-page", "run_worker_first": ["/t/*", "/g/*", "/s/*", "/api", "/api/*"] },      // (v0.36: the short addresses of an invite and a group are answered by the server: worker/link.js. Once any address is named here, what is not named goes to the files first: without /api in it nothing online would work)
   // every table is one Durable Object (SQLite storage: the kind the free plan offers)
   // (v0.18) and one more, the hub: the game's accounts and data, friends, invites, public games and photos
   "durable_objects": { "bindings": [{ "name": "TABLES", "class_name": "HokmTable" }, { "name": "HUB", "class_name": "HokmHub" }] },
