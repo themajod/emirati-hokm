@@ -1,12 +1,25 @@
-/* Emirati Hokm v0.35 — offline cache */
-const CACHE = 'eh-v0.35-5657cab215';
+/* Emirati Hokm v0.35.1 — offline cache */
+const CACHE = 'eh-v0.35.1-65033668ec';
 const MUSIC = ["music/caravan-road.mp3?v=85c5bee6b3","music/evening-in-cairo.mp3?v=8db04a7e6f","music/falcons-flight.mp3?v=a298a94cf6","music/gulf-shore.mp3?v=c49ea51b8f","music/lanterns-at-dusk.mp3?v=9401b0c481","music/morning-in-the-levant.mp3?v=4bc0e77b30","music/oud-by-night.mp3?v=e083e2cd76","music/over-the-dunes.mp3?v=806baee92e","music/pearl-divers.mp3?v=aa8dd43446","music/rain-in-the-courtyard.mp3?v=8aab47f168","music/samai.mp3?v=8e5f71d8e5","music/stars-over-liwa.mp3?v=78b91c391c"];                     // (the music: kept once it was heard, in a store of its own that outlives an update)
-const FILES = ["./","data/emoji.json?v=3df292c09d","js/lang.js?v=f8bb887cac","js/engine.js?v=03303df555","js/art.js?v=b0fb1b966a","js/audio.js?v=99a1d1ecfc","js/ui.js?v=3f95ed7a12","js/fx.js?v=75d5eb9bf7","js/app.js?v=115c30da46","config.js","css/hokm.css?v=4fc9000a48","fonts/OFL.txt","fonts/hokm-signs.woff2","fonts/readex-pro-arabic-wght-normal.woff2","fonts/readex-pro-latin-ext-wght-normal.woff2","fonts/readex-pro-latin-wght-normal.woff2","icons/icon.svg","icons/icon-192.png","icons/icon-512.png","icons/apple-touch-icon.png","favicon.ico","apple-touch-icon.png","manifest.webmanifest","404.html"];
+const FILES = ["./","data/emoji.json?v=3df292c09d","js/ar.js?v=7aadfd67e6","js/lang.js?v=ba2e4bed21","js/engine.js?v=9cfb522d33","js/art.js?v=379b1ac4a6","js/audio.js?v=99a1d1ecfc","js/ui.js?v=4ae6bdfbc1","js/fx.js?v=cf59a1f5fd","js/app.js?v=7ca5ab2150","config.js","css/hokm.css?v=b413933e80","fonts/hokm-signs.woff2","fonts/readex-pro-arabic-wght-normal.woff2","fonts/readex-pro-latin-ext-wght-normal.woff2","fonts/readex-pro-latin-wght-normal.woff2","icons/icon.svg","icons/icon-192.png","favicon.ico","manifest.webmanifest"];
+const PAGE = '98158de173';
 /* (v0.28) a file is kept only if it is the very one this version was built with (its address carries the first letters of
    its SHA-256): while a deploy is still spreading, an older file under a new address is refused — the whole install then
-   fails, the version before stays in charge, and the browser tries again later */
-const right = async (url, res) => { const v = /[?&]v=([0-9a-f]{10})/.exec(url); if (!v || !self.crypto || !crypto.subtle) return true; const d = new Uint8Array(await crypto.subtle.digest('SHA-256', await res.clone().arrayBuffer())); return [...d.slice(0, 5)].map(x => x.toString(16).padStart(2, '0')).join('') === v[1]; };
-self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => Promise.all(FILES.map(async f => { const res = await fetch(new Request(f, { cache: 'reload' })); if (!res.ok || !(await right(f, res))) throw new Error('not this version: ' + f); await c.put(f, res); }))).then(() => self.skipWaiting())); });
+   fails, the version before stays in charge, and the browser tries again later. (v0.35.1: the page itself too: it names every script it asks for) */
+const right = async (url, res) => { const v = url === './' ? [0, PAGE] : /[?&]v=([0-9a-f]{10})/.exec(url); if (!v || !self.crypto || !crypto.subtle) return true; const d = new Uint8Array(await crypto.subtle.digest('SHA-256', await res.clone().arrayBuffer())); return [...d.slice(0, 5)].map(x => x.toString(16).padStart(2, '0')).join('') === v[1]; };
+const whole = async res => { const t = await res.clone().text(); return FILES.every(f => !/^(js|css)\//.test(f) || t.includes(f)); };
+/* (v0.35.1) nothing is fetched that this device has already: what the version before kept and did not change, and what the page has only just
+   loaded itself. (Until then the first visit had nearly everything come twice, and every update all of it, the unchanged files too.) Taken
+   from there only where it can be told that it is the right one; the few files without a mark are asked for, and come only if they changed */
+const take = async f => {
+  const marked = /[?&]v=/.test(f), page = f === './';
+  if (marked) { const had = await caches.match(f).catch(() => null); if (had && await right(f, had)) return had; }
+  if (marked || page) { const res = await fetch(new Request(f, { cache: 'force-cache' })); if (res.ok && await right(f, res)) return res; }
+  const res = await fetch(new Request(f, { cache: marked || page ? 'reload' : 'no-cache' }));
+  if (res.ok && await (page ? whole(res) : right(f, res))) return res;
+  throw new Error('not this version: ' + f);
+};
+self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => Promise.all(FILES.map(async f => c.put(f, await take(f))))).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('eh-') && k !== CACHE).map(k => caches.delete(k)))).then(() => caches.open('ehmusic')).then(c => c.keys().then(rs => Promise.all(rs.filter(r => !MUSIC.some(m => r.url.endsWith('/' + m))).map(r => c.delete(r))))).catch(() => { }).then(() => self.clients.claim())); });
 /* (v0.20) the network, but never for long: with a copy on the device, a connection that carries nothing (no signal, a
    Wi-Fi that wants its login page first) gives way to the copy after a moment instead of leaving the page blank */

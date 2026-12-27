@@ -7,7 +7,7 @@
 <meta property="og:description" content="Emirati Majlis card games: Hokm for 4 or 6 players, Trix for 4, and Check for 3 to 10. Play with friends online, or against smart bots offline.">
 <meta property="og:url" content="https://emiratihokm.app/"><meta property="og:image" content="https://emiratihokm.app/icons/icon-512.png"><meta name="twitter:card" content="summary">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml"><link rel="icon" href="favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest">
-<title>Emirati Hokm v0.35</title>
+<title>Emirati Hokm v0.35.1</title>
 <script>(function () {
   var HOME = "https://emiratihokm.app", d = document.documentElement;
   function b64(s) { return btoa(unescape(encodeURIComponent(s))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
@@ -44,8 +44,9 @@
     var ar = false; try { ar = localStorage.getItem('eh_lang') === 'ar'; } catch (e) { }
     ['latin'].concat(ar ? ['arabic'] : []).forEach(function (f) { var l = document.createElement('link'); l.rel = 'preload'; l.as = 'font'; l.type = 'font/woff2'; l.crossOrigin = 'anonymous'; l.href = 'fonts/readex-pro-' + f + '-wght-normal.woff2'; document.head.appendChild(l); }); }
 })();</script>
-<link rel="stylesheet" href="css/hokm.css?v=4fc9000a48">
-<script>(function () { var E = self.__EXP = {"lang":"27488388f7","engine":"ff09fe2a0c","art":"8c40693b64","audio":"4eaa2ce61d","ui":"6dabec358b","fx":"8423af3eb8","app":"fc671f40ac","css":"4454dfab1d"}, n = 0, on = false; try { n = +sessionStorage.getItem('eh_mix') || 0; } catch (e) { }
+<script>try { if (localStorage.getItem('eh_lang') === 'ar') document.write('<script defer src="js/ar.js?v=7aadfd67e6"><\/script>'); } catch (e) { }</script>
+<link rel="stylesheet" href="css/hokm.css?v=b413933e80">
+<script>(function () { var E = self.__EXP = {"lang":"aa01ac2935","engine":"ae9808b680","art":"165080f018","audio":"4eaa2ce61d","ui":"dfed7cd34d","fx":"84b580098c","app":"24a470cf6c","css":"bff04b3db3"}, n = 0, on = false; try { n = +sessionStorage.getItem('eh_mix') || 0; } catch (e) { }
   self.__MIX = function (w) { if (on) return; on = true; console.warn('mixed versions: ' + w); if (n >= 6 || !/^https?:$/.test(location.protocol)) return; try { sessionStorage.setItem('eh_mix', n + 1); } catch (e) { }
     var us = [].map.call(document.querySelectorAll('script[src*="?v="], link[href*="hokm.css"]'), function (x) { return x.src || x.href; });
     setTimeout(function () { var go = function () { location.reload(); }; var del = self.caches ? caches.keys().then(function (k) { return Promise.all(k.filter(function (x) { return /^eh-/.test(x); }).map(function (x) { return caches.open(x).then(function (c) { return Promise.all(us.map(function (u) { return c.delete(u); })); }); })); }) : Promise.resolve();
@@ -53,13 +54,13 @@
   addEventListener('DOMContentLoaded', function () { var G = self.__GOT || {}, c = getComputedStyle(document.documentElement).getPropertyValue('--build').trim(); for (var k in E) if (k !== 'css' && !G[k]) return self.__MIX(k); if (c && c !== E.css) return self.__MIX('css'); try { sessionStorage.removeItem('eh_mix'); } catch (e) { } });
 })();</script>
 <script defer src="config.js"></script>
-<script defer src="js/lang.js?v=f8bb887cac"></script>
-<script defer src="js/engine.js?v=03303df555"></script>
-<script defer src="js/art.js?v=b0fb1b966a"></script>
+<script defer src="js/lang.js?v=ba2e4bed21"></script>
+<script defer src="js/engine.js?v=9cfb522d33"></script>
+<script defer src="js/art.js?v=379b1ac4a6"></script>
 <script defer src="js/audio.js?v=99a1d1ecfc"></script>
-<script defer src="js/ui.js?v=3f95ed7a12"></script>
-<script defer src="js/fx.js?v=75d5eb9bf7"></script>
-<script defer src="js/app.js?v=115c30da46"></script>
+<script defer src="js/ui.js?v=4ae6bdfbc1"></script>
+<script defer src="js/fx.js?v=cf59a1f5fd"></script>
+<script defer src="js/app.js?v=7ca5ab2150"></script>
 </head><body>
 <svg id="svgdefs" width="0" height="0" style="position:absolute;width:0;height:0" aria-hidden="true">
   <defs>
@@ -414,7 +415,7 @@
 
         <!-- (v0.18) the public games waiting for players: Hokm, Trix and (v0.27) Check, five a page each -->
         <div id="lb-browse" class="lb-card hidden">
-          <div class="lb-row-head"><button class="lb-back" data-back>Back</button><h2>Join online game</h2><button id="btnBrowseRefresh" class="pill-btn br-refresh" data-tip="Refresh" data-desc="Look for public games again."><svg class="u2-i" aria-hidden="true"><use href="#m-refresh"/></svg></button></div>
+          <div class="lb-row-head"><button class="lb-back" data-back>Back</button><h2>Public games</h2><button id="btnBrowseRefresh" class="pill-btn br-refresh" data-tip="Refresh" data-desc="Look for public games again."><svg class="u2-i" aria-hidden="true"><use href="#m-refresh"/></svg></button></div>
           <div class="br-filters" id="brFilters">
             <label><span>Players</span><select id="brfPlayers"><option value="">Any</option><option value="3">3 players</option><option value="4">4 players</option><option value="5">5 players</option><option value="6">6 players</option><option value="7">7 players</option><option value="8">8 players</option><option value="solo">Trix solo</option><option value="teams">Trix teams</option></select></label>
             <label><span>Mode</span><select id="brfMode"><option value="">Any</option><option value="standard">Standard</option><option value="fixed">Fixed</option><option value="k13">13-card</option><option value="complex">Complex</option><option value="five">5 Contracts</option></select></label>
@@ -455,9 +456,9 @@
           <div id="settingsBox" class="settings">
             <div id="hostRows" class="host-rows hidden">
               <div class="presets" id="presetsM"></div>
-              <div class="set-row"><span class="set-lab">Who can join</span><div class="seg" id="segPublic"><button data-v="0" class="on" data-tip="Private" data-desc="Only players with your Match code can join. Bots keep the other seats until friends take them.">Private</button><button data-v="1" data-tip="Public" data-desc="Your game is listed under Join online game for anyone to join.">Public</button></div></div>
+              <div class="set-row"><span class="set-lab">Who can join</span><div class="seg" id="segPublic"><button data-v="0" class="on" data-tip="Private" data-desc="Only players with your Match code can join. Bots keep the other seats until friends take them.">Private</button><button data-v="1" data-tip="Public" data-desc="Your game is listed under Public games for anyone to join.">Public</button></div></div>
               <div class="set-row" id="rowPubBots"><span class="set-lab">Bot fill</span><div class="seg" id="segPubBots"><button data-v="0" class="on" data-tip="Bot fill: Off" data-desc="The game starts once every seat is taken by a player." data-ar="مطفي">Off</button><button data-v="1" data-tip="Bot fill: On" data-desc="You can start whenever you like; bots take any seats still open." data-ar="شغّال">On</button></div></div>
-              <div class="set-row"><span class="set-lab">Friend invites</span><div class="seg" id="segInvites"><button data-v="0" data-tip="Not allowed" data-desc="Only you can bring players in." data-ar="ممنوعة">Not allowed</button><button data-v="1" class="on" data-tip="Allowed" data-desc="Players at your table may invite their friends to join it.">Allowed</button></div></div>
+              <div class="set-row"><span class="set-lab">Friend invites</span><div class="seg" id="segInvites"><button data-v="0" data-tip="Not allowed" data-desc="Only you can invite friends to this table." data-ar="ممنوعة">Not allowed</button><button data-v="1" class="on" data-tip="Allowed" data-desc="Players at your table may invite their friends to join it.">Allowed</button></div></div>
               <div class="set-row"><span class="set-lab">Private messages</span><div class="seg" id="segPm"><button data-v="0" data-tip="Private messages: not allowed" data-desc="At this table everything written is read by everyone." data-ar="ممنوعة">Not allowed</button><button data-v="1" class="on" data-tip="Private messages: allowed" data-desc="Two people at the table may write to each other alone." data-ar="مسموحة">Allowed</button></div></div>
             </div>
             <div id="offRows" class="host-rows hidden">
@@ -484,7 +485,7 @@
             <div class="tab-pane off" id="paneTrix" role="tabpanel">
             <div class="set-row"><span class="set-lab">Players</span><div class="seg" id="segTrixTeams"><button data-v="0" class="on" data-tip="Solo" data-desc="Four players, each with a total of their own. The highest total wins.">Solo</button><button data-v="1" data-tip="Teams 2v2" data-desc="The players opposite each other are partners and their points are added together. In Trix, every 2 still in hand is shown once everyone has had a turn.">Teams 2v2</button></div></div>
             <div class="set-row"><span class="set-lab">Contracts</span><div class="seg" id="segTrixComplex"><button data-v="1" class="on" data-tip="Complex" data-desc="King of Hearts, Queens, Diamonds and Collections are played as one contract, everything counting at once. A Kingdom is then two deals: Complex and Trix. Harder, and much quicker.">Complex</button><button data-v="0" data-tip="Five contracts" data-desc="Every Kingdom is five deals: King of Hearts, Queens, Diamonds, Collections and Trix, each once.">Five contracts</button></div></div>
-            <div class="set-row"><span class="set-lab">Doubling</span><div class="seg" id="segTrixDoubling"><button data-v="0" class="on" data-tip="No doubling" data-desc="The King of Hearts costs 75 and a Queen 25, whoever holds them." data-ar="مطفي">Off</button><button data-v="1" data-tip="Doubling" data-desc="Before the first card, whoever holds the King of Hearts or a Queen may show it: it then costs double to take, and pays its plain value to the one who showed it." data-ar="شغّال">On</button></div></div>
+            <div class="set-row"><span class="set-lab">Doubling</span><div class="seg" id="segTrixDoubling"><button data-v="0" class="on" data-tip="No doubling" data-desc="The King of Hearts costs 75 and a Queen 25, whoever holds them." data-ar="لا">Off</button><button data-v="1" data-tip="Doubling" data-desc="Before the first card, whoever holds the King of Hearts or a Queen may show it: it then costs double to take, and pays its plain value to the one who showed it." data-ar="هيه">On</button></div></div>
             <div class="set-row"><span class="set-lab">Illegal moves</span><div class="seg" id="segTrixStrict"><button data-v="0" data-tip="Not allowed" data-desc="Everyone must follow suit, and nobody may pass while holding a card that fits. There is nothing to challenge.">Not allowed</button><button data-v="1" class="on" data-tip="Allowed" data-desc="A card of another suit may be played while you still hold the suit led, and a pass may be made while holding a card that fits. Either stands unless someone challenges it.">Allowed</button></div></div>
             <div class="set-row"><span class="set-lab">Blind card</span><div class="seg" id="segTrixBlind"><button data-v="0" class="on" data-tip="Blind card: Off" data-desc="Cards are played face up, as usual." data-ar="مطفي">Off</button><button data-v="1" data-tip="Blind card: On" data-desc="In King of Hearts, Queens, Diamonds and Collections every card is played face down, the lead too. When the last card is in, they are all turned over together and the collection goes to whoever took it. Trix itself is played face up." data-ar="شغّال">On</button></div></div>
             <div class="tx-sum" id="trixNote" aria-live="polite"></div>
@@ -529,7 +530,7 @@
         <div id="lobbyBanner" role="group" aria-label="Table">
           <div class="lbn-head"><b id="lobbyTitle">Your table</b><small id="lobbyMode"></small></div>
           <div id="hostBox" class="code-box hidden">
-            <span class="code-lab">Match code</span><span id="codeText" class="code-text" data-noi18n data-tip="Match code" data-desc="Friends type this code in Join online table to sit at your table.">······</span>
+            <span class="code-lab">Match code</span><span id="codeText" class="code-text" data-noi18n data-tip="Match code" data-desc="Friends press “Join with a code” in the main menu and type this code to sit at your table.">······</span>
             <div class="code-btns"><button id="btnCopyCode" class="pill-btn"><svg class="u2-i" aria-hidden="true"><use href="#m-content_copy"/></svg>Copy code</button><button id="btnCopyLink" class="pill-btn"><svg class="u2-i" aria-hidden="true"><use href="#m-link"/></svg>Invite link</button><button id="btnInviteFr" class="pill-btn hidden" data-tip="Invite friends" data-desc="Send an invite to friends of yours: it reaches them in the game, and by email if they don't answer within 3 minutes."><svg class="u2-i" aria-hidden="true"><use href="#m-person_add"/></svg>Invite friends</button></div>
           </div>
           <p id="netStatus" class="net-status"></p>
@@ -580,7 +581,7 @@
       <div id="netAlert" class="hidden" role="alert"><b id="netAlertTitle"></b><span id="netAlertText"></span><button id="netAlertOk" class="pill-btn">OK</button></div>
       <div id="relPop" class="hidden" role="status"></div>
       <div id="matchStart" class="hidden" role="status"></div>
-      <div id="netOverlay" class="hidden" role="alertdialog"><div class="no-box"><div class="spin"></div><b id="netTitle">Reconnecting…</b><span id="netText"></span><p id="netHold" class="net-hold hidden"><span class="nh-run"><span>Your seat is kept for</span> <b id="netHoldN" class="ar-num" data-noi18n="1">60</b> <span>more seconds</span></span><span class="nh-out">Your seat has gone to someone else by now. You can still go back and watch.</span></p><div class="btn-row"><button id="netRetry" class="gold-btn">Try again</button><button id="netLeave" class="ghost-btn">Leave table</button></div></div></div>
+      <div id="netOverlay" class="hidden" role="alertdialog"><div class="no-box"><div class="spin"></div><b id="netTitle">Reconnecting…</b><span id="netText"></span><p id="netHold" class="net-hold hidden"><span class="nh-run"><span>Your seat is kept for</span> <b id="netHoldN" class="ar-num" data-noi18n="1">60</b> <span>more seconds</span></span><span class="nh-out">Your seat has gone to someone else by now. You can still go back and watch.</span><span class="nh-bot">A bot has your seat by now.</span></p><div class="btn-row"><button id="netRetry" class="gold-btn">Try again</button><button id="netLeave" class="ghost-btn">Leave table</button></div></div></div>
     </div>
     <!-- (v0.31) outside the stage: a slam that shakes the table leaves the chat where it is -->
     <aside id="chatPanel" aria-label="Table chat"></aside>
