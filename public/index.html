@@ -7,7 +7,7 @@
 <meta property="og:description" content="Emirati Majlis card games: Hokm for 4 or 6 players, Trix for 4, and Check for 3 to 10. Play with friends online, or against smart bots offline.">
 <meta property="og:url" content="https://emiratihokm.app/"><meta property="og:image" content="https://emiratihokm.app/icons/icon-512.png"><meta name="twitter:card" content="summary">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml"><link rel="icon" href="favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest">
-<title>Emirati Hokm v0.36</title>
+<title>Emirati Hokm v0.37</title>
 <script>(function () {
   var HOME = "https://emiratihokm.app", d = document.documentElement;
   function b64(s) { return btoa(unescape(encodeURIComponent(s))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
@@ -44,9 +44,10 @@
     var ar = false; try { var lg = localStorage.getItem('eh_lang'); ar = lg === 'ar' || (!lg && !localStorage.getItem('eh_met') && !localStorage.getItem('eh9_profiles')); } catch (e) { }      /* (v0.36: on a new device too: the first screen offers both languages) */
     ['latin'].concat(ar ? ['arabic'] : []).forEach(function (f) { var l = document.createElement('link'); l.rel = 'preload'; l.as = 'font'; l.type = 'font/woff2'; l.crossOrigin = 'anonymous'; l.href = 'fonts/readex-pro-' + f + '-wght-normal.woff2'; document.head.appendChild(l); }); }
 })();</script>
-<script>try { if (localStorage.getItem('eh_lang') === 'ar') document.write('<script defer src="js/ar.js?v=b23aaad024"><\/script>'); } catch (e) { }</script>
-<link rel="stylesheet" href="css/hokm.css?v=9117d817f9">
-<script>(function () { var E = self.__EXP = {"lang":"33a9f08801","engine":"3d20619683","art":"16d643df0e","wear":"550fdf443f","audio":"4eaa2ce61d","ui":"d8f82c21ed","fx":"2040569aaa","app":"d2f252898a","css":"11c80cc448"}, n = 0, on = false; try { n = +sessionStorage.getItem('eh_mix') || 0; } catch (e) { }
+<script>try { if (localStorage.getItem('eh_lang') == null && !localStorage.getItem('eh_met') && !localStorage.getItem('eh9_profiles') && /^ar/i.test((navigator.languages || [navigator.language])[0] || '')) localStorage.setItem('eh_lang', 'ar');      /* (v0.37: somebody new, on a phone in Arabic: the game begins in Arabic, and the first screen offers both) */
+  if (localStorage.getItem('eh_lang') === 'ar') document.write('<script defer src="js/ar.js?v=826e52d6bb"><\/script>'); } catch (e) { }</script>
+<link rel="stylesheet" href="css/hokm.css?v=7d20ac502c">
+<script>(function () { var E = self.__EXP = {"lang":"4e7acb558d","engine":"03599a376f","art":"18f4bb26c1","wear":"8a54508da6","audio":"16f2cb7e95","ui":"9030cb8388","fx":"e9a34da7fd","app":"30ba66f6b5","css":"e86431edd6"}, n = 0, on = false; try { n = +sessionStorage.getItem('eh_mix') || 0; } catch (e) { }
   self.__MIX = function (w) { if (on) return; on = true; console.warn('mixed versions: ' + w); if (n >= 6 || !/^https?:$/.test(location.protocol)) return; try { sessionStorage.setItem('eh_mix', n + 1); } catch (e) { }
     var us = [].map.call(document.querySelectorAll('script[src*="?v="], link[href*="hokm.css"]'), function (x) { return x.src || x.href; });
     setTimeout(function () { var go = function () { location.reload(); }; var del = self.caches ? caches.keys().then(function (k) { return Promise.all(k.filter(function (x) { return /^eh-/.test(x); }).map(function (x) { return caches.open(x).then(function (c) { return Promise.all(us.map(function (u) { return c.delete(u); })); }); })); }) : Promise.resolve();
@@ -54,14 +55,14 @@
   addEventListener('DOMContentLoaded', function () { var G = self.__GOT || {}, c = getComputedStyle(document.documentElement).getPropertyValue('--build').trim(); for (var k in E) if (k !== 'css' && !G[k]) return self.__MIX(k); if (c && c !== E.css) return self.__MIX('css'); try { sessionStorage.removeItem('eh_mix'); } catch (e) { } });
 })();</script>
 <script defer src="config.js"></script>
-<script defer src="js/lang.js?v=c9bd9a0ebf"></script>
-<script defer src="js/engine.js?v=d78ebf123b"></script>
-<script defer src="js/art.js?v=212e9e04b5"></script>
-<script defer src="js/wear.js?v=58eefd4b69"></script>
-<script defer src="js/audio.js?v=99a1d1ecfc"></script>
-<script defer src="js/ui.js?v=dab74a1e90"></script>
-<script defer src="js/fx.js?v=3d8466fb10"></script>
-<script defer src="js/app.js?v=47247f7cf3"></script>
+<script defer src="js/lang.js?v=63ed4d6e0b"></script>
+<script defer src="js/engine.js?v=fce9726a35"></script>
+<script defer src="js/art.js?v=0105a60053"></script>
+<script defer src="js/wear.js?v=82a685be45"></script>
+<script defer src="js/audio.js?v=179b307508"></script>
+<script defer src="js/ui.js?v=7a23cb9539"></script>
+<script defer src="js/fx.js?v=522e3c9aeb"></script>
+<script defer src="js/app.js?v=fcfbb61a40"></script>
 </head><body>
 <svg id="svgdefs" width="0" height="0" style="position:absolute;width:0;height:0" aria-hidden="true">
   <defs>
@@ -254,6 +255,8 @@
 <symbol id="m-target" viewBox="0 -960 960 960"><path d="M324-111.5Q251-143 197-197t-85.5-127Q80-397 80-480t31.5-156Q143-709 197-763t127-85.5Q397-880 480-880t156 31.5Q709-817 763-763t85.5 127Q880-563 880-480t-31.5 156Q817-251 763-197t-127 85.5Q563-80 480-80t-156-31.5ZM721-239q99-99 99-241t-99-241q-99-99-241-99t-241 99q-99 99-99 241t99 241q99 99 241 99t241-99Zm-411-71q-70-70-70-170t70-170q70-70 170-70t170 70q70 70 70 170t-70 170q-70 70-170 70t-170-70Zm297.5-42.5Q660-405 660-480t-52.5-127.5Q555-660 480-660t-127.5 52.5Q300-555 300-480t52.5 127.5Q405-300 480-300t127.5-52.5Zm-184-71Q400-447 400-480t23.5-56.5Q447-560 480-560t56.5 23.5Q560-513 560-480t-23.5 56.5Q513-400 480-400t-56.5-23.5Z"/></symbol>
 <symbol id="m-cached" viewBox="0 -960 960 960"><path d="M481-158q-131 0-225.5-94.5T161-478v-45l-61 61q-8 8-19 8t-19-8q-8-8-8-19.5t8-19.5l108-109q9-9 21-9t21 9l109 109q8 8 8 19t-8 19q-8 8-19.5 8t-19.5-8l-61-60v45q0 107 76.5 183.5T481-218q20 0 39-2.5t36-7.5q12-3 23.5 1.5T596-211q5 11 0 22t-17 15q-24 8-48.5 12t-49.5 4Zm-1-580q-20 0-39 2.5t-36 7.5q-12 3-24-1.5T364-745q-5-11 0-22.5t16-15.5q25-8 49.5-11.5T480-798q131 0 225.5 94.5T800-478v43l61-61q8-8 19-8t19 8q8 8 8 19.5t-8 19.5L791-348q-9 9-21 9t-21-9L641-456q-8-8-8-20t8-20q8-8 20-8t20 8l59 59v-41q0-107-76.5-183.5T480-738Z"/></symbol>
 <symbol id="m-lock_open" viewBox="0 -960 960 960"><path d="M220-80q-24.75 0-42.37-17.63Q160-115.25 160-140v-434q0-24.75 17.63-42.38Q195.25-634 220-634h390v-96q0-54.17-37.92-92.08Q534.17-860 480-860q-47.6 0-83.3 30-35.7 30-44.7 75-2 11-11 18t-20.72 7Q307-730 299-740q-8-10-6-23 11-67 63.5-112T480-920q78.85 0 134.42 55.58Q670-808.85 670-730v96h70q24.75 0 42.38 17.62Q800-598.75 800-574v434q0 24.75-17.62 42.37Q764.75-80 740-80H220Zm0-60h520v-434H220v434Zm314.5-162.03Q557-324.06 557-355q0-30-22.67-54.5t-54.5-24.5q-31.83 0-54.33 24.5t-22.5 55q0 30.5 22.67 52.5t54.5 22q31.83 0 54.33-22.03ZM220-140v-434 434Z"/></symbol>
+<symbol id="m-mail" viewBox="0 -960 960 960"><path d="M140-160q-24 0-42-18t-18-42v-520q0-24 18-42t42-18h680q24 0 42 18t18 42v520q0 24-18 42t-42 18H140Zm680-525L496-473q-4 2-7.5 3.5T480-468q-5 0-8.5-1.5T464-473L140-685v465h680v-465ZM480-522l336-218H145l335 218ZM140-685v7-39.32.73V-740v23-.91V-678v-7 465-465Z"/></symbol>
+<symbol id="m-shield" viewBox="0 -960 960 960"><path d="M470.12-85q-4.56-1-9.12-3-139-47-220-168.5t-81-266.61V-719q0-19.26 10.88-34.66Q181.75-769.07 199-776l260-97q11-4 21-4t21 4l260 97q17.25 6.93 28.13 22.34Q800-738.26 800-719v195.89Q800-378 719-256.5T499-88q-4.56 2-9.12 3T480-84q-5.32 0-9.88-1Zm9.88-58q115-38 187.5-143.5T740-523v-196l-260-98-260 98v196q0 131 72.5 236.5T480-143Zm0-337Z"/></symbol>
 <symbol id="m-skull" viewBox="0 -960 960 960"><path d="M240-80v-170q-36-16-65.5-43T124-355.5Q103-391 91.5-433T80-520q0-158 112-259t288-101q176 0 288 101t112 259q0 45-11.5 87T836-355.5Q815-320 785.5-293T720-250v170H240Zm60-60h70v-100h60v100h100v-100h60v100h70v-147q37-11 66.5-33t50.5-52.5q21-30.5 32-68.02 11-37.52 11-79.33 0-133.99-94-217.07Q632-820 480.04-820q-151.95 0-246 83.09Q140-653.82 140-519.81q0 41.81 11 79.31t32 68q21 30.5 50.5 52.5t66.5 33v147Zm120-220h120l-60-120-60 120Zm-79.91-100q28.91 0 49.41-20.59 20.5-20.59 20.5-49.5t-20.59-49.41q-20.59-20.5-49.5-20.5t-49.41 20.59q-20.5 20.59-20.5 49.5t20.59 49.41q20.59 20.5 49.5 20.5Zm280 0q28.91 0 49.41-20.59 20.5-20.59 20.5-49.5t-20.59-49.41q-20.59-20.5-49.5-20.5t-49.41 20.59q-20.5 20.59-20.5 49.5t20.59 49.41q20.59 20.5 49.5 20.5ZM480-140Z"/></symbol>
 <symbol id="m-theater_comedy" viewBox="0 -960 960 960"><path d="M773-676q13.6 0 22.8-9.2 9.2-9.2 9.2-22.8 0-13.6-9.2-22.8-9.2-9.2-22.8-9.2-13.6 0-22.8 9-9.2 9-9.2 23t9.2 23q9.2 9 22.8 9Zm-172 0q13.6 0 22.8-9.2 9.2-9.2 9.2-22.8 0-13.6-9-22.8-9-9.2-23-9.2t-23 9q-9 9-9 23t9.2 23q9.2 9 22.8 9Zm29.5 85q-26.5 9-42.5 32-6 10 1 19.5t19.86 9.5h154.28q12.86 0 19.86-9.5t1-19.5q-16-23-42.5-32t-55.5-9q-29 0-55.5 9Zm-522 441.75Q40-217.5 40-315v-207q0-24.75 17.63-42.38Q75.25-582 100-582h348q24.75 0 42.38 17.62Q508-546.75 508-522v207q0 97.5-68.5 165.75T274-81q-97 0-165.5-68.25ZM397-192.11q51-51.12 51-122.89v-207H100v207q0 71.77 51.16 122.89 51.16 51.11 123 51.11T397-192.11ZM920-820v216q0 95.62-69.5 160.31T687-379q-23 0-47-4.5T594-396q-12-5-17-16.09-5-11.08 0-22.91 5-11 16.09-16.5 11.08-5.5 22.91-.5 17 6 35.5 9.5T689-439q69 0 120-47.5T860-604v-216H509v159q0 12.75-8.68 21.37-8.67 8.63-21.5 8.63-12.82 0-21.32-8.63-8.5-8.62-8.5-21.37v-159q0-24.75 17.63-42.38Q484.25-880 509-880h351q24.75 0 42.38 17.62Q920-844.75 920-820ZM189-386q13.6 0 22.8-9.2 9.2-9.2 9.2-22.8 0-13.6-9.2-22.8-9.2-9.2-22.8-9.2-13.6 0-22.8 9.2-9.2 9.2-9.2 22.8 0 13.6 9.2 22.8 9.2 9.2 22.8 9.2Zm196-9.2q9-9.2 9-22.8 0-13.6-9.2-22.8-9.2-9.2-22.8-9.2-13.6 0-22.8 9.2-9.2 9.2-9.2 22.8 0 13.6 9 22.8 9 9.2 23 9.2t23-9.2ZM332.5-240q26.5-9 42.71-31.63Q381-282 373.96-291.5 366.91-301 354-301H200q-12.91 0-19.96 9.5-7.04 9.5-1.25 19.87Q195-249 221.5-240t55.5 9q29 0 55.5-9ZM274-332Zm406-298Z"/></symbol>
 <symbol id="m-leaderboard" viewBox="0 -960 960 960"><path d="M140-180h187v-360H140v360Zm247 0h186v-600H387v600Zm246 0h187v-280H633v280Zm-553 0v-360q0-24.75 17.63-42.38Q115.25-600 140-600h187v-180q0-24.75 17.63-42.38Q362.25-840 387-840h186q24.75 0 42.38 17.62Q633-804.75 633-780v260h187q24.75 0 42.38 17.62Q880-484.75 880-460v280q0 24.75-17.62 42.37Q844.75-120 820-120H140q-24.75 0-42.37-17.63Q80-155.25 80-180Z"/></symbol>
@@ -285,10 +288,13 @@
             <div class="u2-sheet">
               <!-- (v0.32) on a wide screen these two stand side by side, on a phone one under the other -->
               <div class="u2-top">
-              <section class="u2-me" id="u2Me" data-pin="off" aria-label="You">
+              <section class="u2-me" id="u2Me" aria-label="You">
                 <button type="button" class="u2-me-go" id="u2MeGo" aria-label="My stats" data-go="#btnStats"></button>
                 <button type="button" class="u2-av" id="u2Av" aria-label="Customize" data-go="#btnLook"></button>
-                <div class="u2-me-main" id="u2MeMain"><div class="u2-name" id="u2Name" data-noi18n></div><label class="lb-label" for="inpName">Username</label><input id="inpName" class="lb-input" maxlength="16" autocomplete="username" placeholder="Enter a unique username" spellcheck="false" lang="en" dir="ltr" inputmode="email" autocapitalize="off" autocorrect="off"><div class="pin-line"><input id="inpPin" class="lb-input pin" type="password" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="PIN" aria-label="PIN" disabled><input id="inpPin2" class="lb-input pin gone" type="password" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="Repeat PIN" aria-label="Repeat the PIN" disabled><span id="signedAs" class="signed-as gone"></span><button id="btnSignIn" class="gold-btn sign-btn" disabled data-tip="Sign in" data-desc="Sign in with your username and PIN — or create the account if the username is new. Your stats, avatar and settings come with you.">Sign in</button></div><p id="profHint" class="prof-hint"></p><p id="lbErr" class="lb-err" role="alert"></p></div>
+                <!-- (v0.37) signed in: who, and the way out. Otherwise the two ways in, which open the page for it (07r_welcome.js) -->
+                <div class="u2-me-main" id="u2MeMain"><div class="u2-name" id="u2Name" data-noi18n></div><p id="meHint" class="prof-hint"></p></div>
+                <button type="button" id="btnOut" class="ghost-btn sign-btn">Sign out</button>
+                <div class="we-ways"><button type="button" class="gold-btn" data-way="new">New account</button><button type="button" class="ghost-btn" data-way="in">Sign in</button></div>
               </section>
               <!-- (v0.32) the notification bar (07r_notice.js): what waits for the player, stacked; and under it how much of every kind of
                    cosmetic they have unlocked, each with a badge when something in it is new (07r_custom.js) -->
@@ -366,18 +372,17 @@
         <!-- step 1½: how you and your table look — shown once to each player; Customize opens it again -->
         <div id="lb-look" class="lb-card hidden">
           <div class="lb-row-head"><button class="lb-back" data-lookback>Back</button><h2>Customize</h2></div>
-          <!-- (v0.29) one full page, like the page for a game with bots: a live picture of the table, then a card for each kind
-               of choice — the same boxes as in the table's Settings (07r_custom.js) -->
-          <div class="cz">
-            <!-- (v0.32) the owner's four columns for a computer, in his order; a narrower window puts the two of a half under each other;
-                 on a phone H.Custom.lay puts the panels one after the other (07r_custom.js) -->
-            <div class="cz-half">
-              <div class="cz-col">
+          <!-- (v0.37) a picture of the table that stays in sight, a row of seven tabs, and the one that is open: only that one is made
+               (07r_custom.js). On a computer the picture and the tabs stand on one side, as a list that says what is worn. In the Tabs
+               menu the whole of it (#czRoot) is moved into the main menu's tab Customize -->
+          <div class="cz" id="czRoot" data-at="avatar">
+            <div class="cz-side">
               <div class="cz-pic"><div id="lookStage"></div></div>
-              <section data-p="worn" class="cz-card"><h3>Frame, banner and title</h3><div data-cz="worn"></div></section>
-              </div>
-              <div class="cz-col">
-              <section data-p="you" class="cz-card cz-you"><h3>Your avatar</h3>
+              <nav class="cz-tabs" role="tablist" aria-label="Customize"></nav>
+            </div>
+            <div class="cz-main">
+              <div class="cz-hd"><h3></h3><span class="cz-of"></span></div>
+              <section data-p="you" data-pane="avatar" class="cz-pane cz-you">
               <div class="lb-label hc"><span>Ready-made avatars</span><span class="cnt" data-cnt="avatar" data-noi18n></span></div>
               <div id="avGrid" class="av-grid" role="listbox" aria-label="Ready-made avatars"></div>
               <div class="lb-label hc"><span>Your own avatar</span><span class="cnt" data-cnt="wear" data-noi18n></span></div>
@@ -397,21 +402,9 @@
                 <div class="set-row"><span class="set-lab">Other players' photos</span><div class="seg" id="segPhotos"><button data-v="0">Hide</button><button data-v="1" class="on">Show</button></div></div>
               </div>
               </section>
-              </div>
-            </div>
-            <div class="cz-half">
-              <div class="cz-col">
-              <section data-p="cards" class="cz-card"><h3 class="hc"><span>Cards</span><span class="cnt" data-cnt="deck" data-noi18n></span></h3><div data-cz="cards"></div></section>
-              <section data-p="effects" class="cz-card"><h3>Win effect and slam style</h3><div data-cz="effects"></div></section>
-              </div>
-              <div class="cz-col">
-              <section data-p="tables" class="cz-card tbl-sec"><h3>Tables</h3><div data-cz="tables"></div></section>
-              <section data-p="accent" class="cz-card"><h3 class="hc"><span>Accent</span><span class="cnt" data-cnt="colour" data-noi18n></span></h3><div data-cz="accent"></div></section>
-              <section data-p="teams" class="cz-card"><h3 class="hc"><span>Team colours</span><span class="cnt" data-cnt="team" data-noi18n></span></h3><div data-cz="teams"></div></section>
-              </div>
+              <div class="cz-pane" data-pane="x" hidden></div>
             </div>
           </div>
-          <div id="lookSync"></div>
           <p id="lookNote" class="look-note"></p>
           <button id="btnLookDone" class="gold-btn big">Continue</button>
         </div>
@@ -461,6 +454,7 @@
             <div id="offRows" class="host-rows hidden">
               <div class="set-row"><span class="set-lab">Guide</span><div class="seg" id="segGuide"><button data-v="0" class="on" data-tip="Guide: Off" data-desc="The game is played without notes.">Off</button><button data-v="1" data-tip="Guide: On" data-desc="Short notes explain the game while you play. They never play or choose for you.">On</button></div></div>
               <div class="set-row"><span class="set-lab">Friends can watch</span><div class="seg" id="segWatch"><button data-v="0" class="on" data-tip="Friends can watch: Off" data-desc="Nobody else sees this game.">Off</button><button data-v="1" data-tip="Friends can watch: On" data-desc="Your friends see this game in their Friends list and can watch it while you play. You need to be signed in and online.">On</button></div></div>
+              <div class="set-row" id="rowRated"><span class="set-lab">Rated game</span><div class="seg" id="segRated"><button data-v="0" class="on" data-tip="Rated game: Off" data-desc="The game does not count for your rating.">Off</button><button data-v="1" data-tip="Rated game: On" data-desc="The game counts for your rating, a little less than a game against people. Only against Expert or Unforgiving bots, with the settings of rated play. 3 games a day for each game mode.">On</button></div></div>
               <div class="set-row"><span class="set-lab">Action timers</span><div class="seg" id="segTimers"><button data-v="0" class="on" data-tip="Action timers: Off" data-desc="The game never plays a card for you: take all the time you like.">Off</button><button data-v="1" data-tip="Action timers: On" data-desc="You have as long for each move as in an online game. When the time is up, the game plays for you.">On</button></div></div>
               <div class="set-row"><span class="set-lab">Bot speed</span><div class="seg" id="segSpeed"><button data-v="fast" data-tip="Bot speed: Fast" data-desc="The bots think less. The deal, the cards and the results always move at the same speed.">Fast</button><button data-v="normal" class="on" data-tip="Bot speed: Normal" data-desc="The bots think as long as they always have.">Normal</button><button data-v="relaxed" data-tip="Bot speed: Relaxed" data-desc="The bots think a little longer. The deal, the cards and the results always move at the same speed.">Relaxed</button></div></div>
             </div>
