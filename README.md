@@ -1,10 +1,10 @@
-# Emirati Hokm v0.37
+# Emirati Hokm v0.38
 
 Emirati Majlis card games: Hokm for four or six players, Trix for four, and Check for three to ten.
 
-- `public/` — the game itself (a static page)
-- `worker/index.js` — the game's server: every online table is one Cloudflare Durable Object
-- `wrangler.jsonc` — how Cloudflare deploys the two together
-- `public/config.js` — the site's own settings (accounts, the "Yo" list). Keep your copy when updating.
+Play at https://emiratihokm.app
 
-Set-up notes: `CLOUDFLARE.md` (hosting) and `SETUP.md` (accounts and leaderboards).
+- `worker/index.js`: the game's tables, as a regional game server runs them
+- `region/`: how such a server is set up
+
+What changed in each version: see the issues of this repository.
